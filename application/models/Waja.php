@@ -81,15 +81,15 @@ class WAJA extends CI_Model {
 			if ($postdata['worked'] != NULL) {
 				$wajaBand = $this->getWajaWorked($this->location_list, $band, $postdata);
 				foreach ($wajaBand as $line) {
-					$bandWaja[$line->col_state][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAJA", "")\'>W</a></div>';
-					$prefectures[$line->col_state]['count']++;
+					$bandWaja[$line->COL_STATE][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAJA", "")\'>W</a></div>';
+					$prefectures[$line->COL_STATE]['count']++;
 				}
 			}
 			if ($postdata['confirmed'] != NULL) {
 				$wajaBand = $this->getWajaConfirmed($this->location_list, $band, $postdata);
 				foreach ($wajaBand as $line) {
-					$bandWaja[$line->col_state][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAJA", "'.$qsl.'")\'>C</a></div>';
-					$prefectures[$line->col_state]['count']++;
+					$bandWaja[$line->COL_STATE][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAJA", "'.$qsl.'")\'>C</a></div>';
+					$prefectures[$line->COL_STATE]['count']++;
 				}
 			}
 		}
@@ -98,7 +98,7 @@ class WAJA extends CI_Model {
 		if ($postdata['worked'] == NULL) {
 			$wajaBand = $this->getWajaWorked($this->location_list, $postdata['band'], $postdata);
 			foreach ($wajaBand as $line) {
-				unset($bandWaja[$line->col_state]);
+				unset($bandWaja[$line->COL_STATE]);
 			}
 		}
 
@@ -106,7 +106,7 @@ class WAJA extends CI_Model {
 		if ($postdata['confirmed'] == NULL) {
 			$wajaBand = $this->getWajaConfirmed($this->location_list, $postdata['band'], $postdata);
 			foreach ($wajaBand as $line) {
-				unset($bandWaja[$line->col_state]);
+				unset($bandWaja[$line->COL_STATE]);
 			}
 		}
 
@@ -131,11 +131,11 @@ class WAJA extends CI_Model {
 	 */
 	function getWajaWorked($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct LPAD(col_state, 2, '0') AS col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct LPAD(COL_STATE, 2, '0') AS COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -145,10 +145,10 @@ class WAJA extends CI_Model {
 
 		$sql .= " and not exists (select 1 from ". $this->config->item('table_name') .
 			" where station_id in (". $location_list . ")" .
-			" and col_state = thcv.col_state";
+			" and COL_STATE = thcv.COL_STATE";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -168,11 +168,11 @@ class WAJA extends CI_Model {
 	 */
 	function getWajaConfirmed($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct LPAD(col_state, 2, '0') AS col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct LPAD(COL_STATE, 2, '0') AS COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -207,11 +207,11 @@ class WAJA extends CI_Model {
 
 	function getSummaryByBand($band, $postdata, $location_list) {
 		$bindings=[];
-		$sql = "SELECT count(distinct thcv.col_state) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct thcv.COL_STATE) as count FROM " . $this->config->item('table_name') . " thcv";
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		} else if ($band == 'All') {
@@ -221,16 +221,16 @@ class WAJA extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")";
-			$sql .= " and thcv.col_prop_mode !='SAT'";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")";
+			$sql .= " and thcv.COL_PROP_MODE !='SAT'";
 		} else {
-			$sql .= " and thcv.col_prop_mode !='SAT'";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and thcv.COL_PROP_MODE !='SAT'";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -244,26 +244,26 @@ class WAJA extends CI_Model {
 
 	function getSummaryByBandConfirmed($band, $postdata, $location_list) {
 		$bindings=[];
-		$sql = "SELECT count(distinct thcv.col_state) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct thcv.COL_STATE) as count FROM " . $this->config->item('table_name') . " thcv";
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[]=$band;
 		} else if ($band == 'All') {
 			$this->load->model('bands');
 			$bandslots = $this->bands->get_worked_bands('waja');
 			$bandslots_list = "'".implode("','",$bandslots)."'";
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")";
-			$sql .= " and thcv.col_prop_mode !='SAT'";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")";
+			$sql .= " and thcv.COL_PROP_MODE !='SAT'";
 		} else {
-			$sql .= " and thcv.col_prop_mode !='SAT'";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and thcv.COL_PROP_MODE !='SAT'";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}

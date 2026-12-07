@@ -177,7 +177,7 @@ class Dayswithqso_model extends CI_Model
 
 		$location_list = "'".implode("','",$logbooks_locations_array)."'";
 
-        $sql = "select distinct cast(col_time_on as date) as date from "
+        $sql = "select distinct cast(COL_TIME_ON as date) as date from "
             .$this->config->item('table_name'). " thcv
             where station_id in (" . $location_list . ") order by date asc";
 
@@ -201,9 +201,9 @@ class Dayswithqso_model extends CI_Model
 	    $location_list = "'".implode("','",$logbooks_locations_array)."'";
 	    $bindings=[];
 
-	    $sql = "select count(1) as qsos, date_format(col_time_on,'%Y-%c-%e') as date from "
+	    $sql = "select count(1) as qsos, date_format(COL_TIME_ON,'%Y-%c-%e') as date from "
 		    .$this->config->item('table_name'). " thcv
-		    where station_id in (" . $location_list . ") and col_time_on >= ? and col_time_on <= ? group by date_format(col_time_on,'%Y-%c-%e')";
+		    where station_id in (" . $location_list . ") and COL_TIME_ON >= ? and COL_TIME_ON <= ? group by date_format(COL_TIME_ON,'%Y-%c-%e')";
 	    $bindings[]=$yr.'-01-01 00:00:00';
 	    $bindings[]=$yr.'-12-31 23:59:59';
 
@@ -225,8 +225,8 @@ class Dayswithqso_model extends CI_Model
 
 		$location_list = "'".implode("','",$logbooks_locations_array)."'";
 
-        $sql = "SELECT DAYNAME(col_time_off) AS weekday, COUNT(*) AS qsos FROM " . $this->config->item('table_name')
-				. " WHERE WEEKDAY(col_time_off) BETWEEN 0 AND 6 AND station_id in (" . $location_list . ")"
+        $sql = "SELECT DAYNAME(COL_TIME_OFF) AS weekday, COUNT(*) AS qsos FROM " . $this->config->item('table_name')
+				. " WHERE WEEKDAY(COL_TIME_OFF) BETWEEN 0 AND 6 AND station_id in (" . $location_list . ")"
 				. " GROUP BY weekday ORDER BY FIELD(weekday, 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')";
 
         $query = $this->db->query($sql);
@@ -247,9 +247,9 @@ class Dayswithqso_model extends CI_Model
 
 		$location_list = "'".implode("','",$logbooks_locations_array)."'";
 
-        $sql = "SELECT MONTHNAME(col_time_off) AS month, COUNT(*) AS qsos
+        $sql = "SELECT MONTHNAME(COL_TIME_OFF) AS month, COUNT(*) AS qsos
         FROM " . $this->config->item('table_name') . "
-					WHERE MONTH(col_time_off) BETWEEN 1 AND 12
+					WHERE MONTH(COL_TIME_OFF) BETWEEN 1 AND 12
 					AND station_id IN (" . $location_list . ")
 					GROUP BY month
 					ORDER BY FIELD(month, 'January', 'February', 'March', 'April', 'May', 'June',

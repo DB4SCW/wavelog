@@ -66,21 +66,21 @@ class Wabtool extends CI_Controller {
 			// confirmation letters, one per QSL system:
 			// Q = QSL card, L = LoTW, E = eQSL, Z = QRZ.com, C = Clublog
 			$letters = '';
-			if ($qso->col_qsl_rcvd === 'Y') { $letters .= 'Q'; }
-			if ($qso->col_lotw_qsl_rcvd === 'Y') { $letters .= 'L'; }
-			if ($qso->col_eqsl_qsl_rcvd === 'Y') { $letters .= 'E'; }
+			if ($qso->COL_QSL_RCVD === 'Y') { $letters .= 'Q'; }
+			if ($qso->COL_LOTW_QSL_RCVD === 'Y') { $letters .= 'L'; }
+			if ($qso->COL_EQSL_QSL_RCVD === 'Y') { $letters .= 'E'; }
 			if ($qso->qrz === 'Y') { $letters .= 'Z'; }
 			if ($qso->clublog === 'Y') { $letters .= 'C'; }
 
 			$rows[] = array(
-				'id' => (int)$qso->col_primary_key,
-				'callsign' => $qso->col_call,
+				'id' => (int)$qso->COL_PRIMARY_KEY,
+				'callsign' => $qso->COL_CALL,
 				// sat QSOs: show the satellite instead of the bare 'SAT' band
-				'band' => ($qso->col_sat_name !== null && $qso->col_sat_name !== '') ? $qso->col_sat_name : $qso->col_band,
-				'datetime' => date($custom_date_format . ' H:i', strtotime($qso->col_time_on)),
-				'ts' => strtotime($qso->col_time_on), // ordering key for the client-side sort
-				'grid' => strtoupper(substr(trim($qso->col_gridsquare), 0, 8)),
-				'square' => $this->resolveGrid($qso->col_gridsquare)['square'],
+				'band' => ($qso->COL_SAT_NAME !== null && $qso->COL_SAT_NAME !== '') ? $qso->COL_SAT_NAME : $qso->COL_BAND,
+				'datetime' => date($custom_date_format . ' H:i', strtotime($qso->COL_TIME_ON)),
+				'ts' => strtotime($qso->COL_TIME_ON), // ordering key for the client-side sort
+				'grid' => strtoupper(substr(trim($qso->COL_GRIDSQUARE), 0, 8)),
+				'square' => $this->resolveGrid($qso->COL_GRIDSQUARE)['square'],
 				'station' => $qso->station_profile_name,
 				'confirmed' => $letters,
 			);
@@ -126,12 +126,12 @@ class Wabtool extends CI_Controller {
 
 		$idsBySquare = array();
 		foreach ($qsos as $qso) {
-			$resolved = $this->resolveGrid($qso->col_gridsquare);
+			$resolved = $this->resolveGrid($qso->COL_GRIDSQUARE);
 			if ($resolved === null || $resolved['square'] === null) {
 				$skipped++;
 				continue;
 			}
-			$idsBySquare[$resolved['square']][] = (int)$qso->col_primary_key;
+			$idsBySquare[$resolved['square']][] = (int)$qso->COL_PRIMARY_KEY;
 		}
 
 		$updated = 0;

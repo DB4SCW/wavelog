@@ -41,11 +41,11 @@ class Zonechecker extends CI_Controller {
 	 * @return \Generator Yields one stdClass per QSO (see db_unbuffered_rows())
 	 */
 	function getQsos($station_id) {
-		$sql = 'select distinct col_country, col_call, col_dxcc, col_time_on, station_profile.station_profile_name, col_primary_key, col_cqz, col_ituz, col_gridsquare, col_band
+		$sql = 'select distinct COL_COUNTRY, COL_CALL, COL_DXCC, COL_TIME_ON, station_profile.station_profile_name, COL_PRIMARY_KEY, COL_CQZ, COL_ITUZ, COL_GRIDSQUARE, COL_BAND
 			from ' . $this->config->item('table_name') . '
 			join station_profile on ' . $this->config->item('table_name') . '.station_id = station_profile.station_id
 			where station_profile.user_id = ?
-			and length(col_gridsquare) >= 6';
+			and length(COL_GRIDSQUARE) >= 6';
 		$params[] = $this->session->userdata('user_id');
 
 		if ($station_id && is_numeric($station_id)) {
@@ -53,7 +53,7 @@ class Zonechecker extends CI_Controller {
 			$params[] = $station_id;
 		}
 
-		$sql .= ' order by station_profile.station_profile_name asc, col_time_on desc';
+		$sql .= ' order by station_profile.station_profile_name asc, COL_TIME_ON desc';
 
 		$this->load->helper('db');
 		return db_unbuffered_rows($sql, $params);
@@ -92,7 +92,7 @@ class Zonechecker extends CI_Controller {
 
 		foreach ($this->getQsos($de) as $qso) {
 			$i++;
-			$gridsquare = $qso->col_gridsquare;
+			$gridsquare = $qso->COL_GRIDSQUARE;
 
 			// Check cache first - avoid redundant gridsquare->zone conversions
 			if (!isset($this->gridsquareCache[$gridsquare])) {
@@ -110,15 +110,15 @@ class Zonechecker extends CI_Controller {
 					continue;
 				}
 
-				if ($qso->col_ituz != $zone['itu_zone_number']) {
+				if ($qso->COL_ITUZ != $zone['itu_zone_number']) {
 					$result[] = [
-						'id' => $qso->col_primary_key,
-						'qso_date' => $qso->col_time_on,
-						'callsign' => $qso->col_call,
+						'id' => $qso->COL_PRIMARY_KEY,
+						'qso_date' => $qso->COL_TIME_ON,
+						'callsign' => $qso->COL_CALL,
 						'station_profile' => $qso->station_profile_name,
-						'ituzone' => $qso->col_ituz,
-						'gridsquare' => $qso->col_gridsquare,
-						'band' => $qso->col_band,
+						'ituzone' => $qso->COL_ITUZ,
+						'gridsquare' => $qso->COL_GRIDSQUARE,
+						'band' => $qso->COL_BAND,
 						'itugeo' => $zone['itu_zone_number'],
 						'zone_type' => 'ITU',
 					];
@@ -129,15 +129,15 @@ class Zonechecker extends CI_Controller {
 					continue;
 				}
 
-				if ($qso->col_cqz != $zone['cq_zone_number']) {
+				if ($qso->COL_CQZ != $zone['cq_zone_number']) {
 					$result[] = [
-						'id' => $qso->col_primary_key,
-						'qso_date' => $qso->col_time_on,
-						'callsign' => $qso->col_call,
+						'id' => $qso->COL_PRIMARY_KEY,
+						'qso_date' => $qso->COL_TIME_ON,
+						'callsign' => $qso->COL_CALL,
 						'station_profile' => $qso->station_profile_name,
-						'cqzone' => $qso->col_cqz,
-						'gridsquare' => $qso->col_gridsquare,
-						'band' => $qso->col_band,
+						'cqzone' => $qso->COL_CQZ,
+						'gridsquare' => $qso->COL_GRIDSQUARE,
+						'band' => $qso->COL_BAND,
 						'cqgeo' => $zone['cq_zone_number'],
 						'zone_type' => 'CQ',
 					];

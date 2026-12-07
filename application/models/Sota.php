@@ -121,14 +121,14 @@ class Sota extends CI_Model {
 
 		$band = $postdata['band'] ?? 'All';
 		if ($band == 'All') {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		}
 		else if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[] = $band;
 		} else {
 			$sql .= " AND thcv.COL_BAND = ?";
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 			$bindings[] = $band;
 		}
 
@@ -198,14 +198,14 @@ class Sota extends CI_Model {
 
 		$band = $postdata['band'] ?? 'All';
 		if ($band == 'All') {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		}
 		else if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[] = $band;
 		} else {
 			$sql .= " AND thcv.COL_BAND = ?";
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 			$bindings[] = $band;
 		}
 

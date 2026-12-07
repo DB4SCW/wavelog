@@ -48,11 +48,11 @@ class CQ extends CI_Model{
 
 		foreach ($cqdata as $cq) {
 			// Skip if this band is not in our requested bands list
-			if (!isset($validBands[$cq->col_band])) {
+			if (!isset($validBands[$cq->COL_BAND])) {
 				continue;
 			}
 
-			$cqZ[$cq->col_cqz]['count']++; // Count each cq zone
+			$cqZ[$cq->COL_CQZ]['count']++; // Count each cq zone
 
 			// Check if confirmed based on the confirmation types selected in postdata
 			$isConfirmed = false;
@@ -79,33 +79,33 @@ class CQ extends CI_Model{
 			}
 
 			if ($isConfirmed) {
-				$bandCq[$cq->col_cqz][$cq->col_band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->col_cqz) . '","' . $cq->col_band . '","All", "All","'. $postdata['mode'] . '","CQZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
+				$bandCq[$cq->COL_CQZ][$cq->COL_BAND] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->COL_CQZ) . '","' . $cq->COL_BAND . '","All", "All","'. $postdata['mode'] . '","CQZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
 				// Track confirmed zones for summary
-				if (!isset($confirmedZones[$cq->col_band][$cq->col_cqz])) {
-					$confirmedZones[$cq->col_band][$cq->col_cqz] = true;
-					$summary['confirmed'][$cq->col_band]++;
+				if (!isset($confirmedZones[$cq->COL_BAND][$cq->COL_CQZ])) {
+					$confirmedZones[$cq->COL_BAND][$cq->COL_CQZ] = true;
+					$summary['confirmed'][$cq->COL_BAND]++;
 				}
 			} else {
 				if ($postdata['worked'] != NULL) {
-					$bandCq[$cq->col_cqz][$cq->col_band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->col_cqz) . '","' . $cq->col_band . '","All", "All","'. $postdata['mode'] . '","CQZone","")\'>W</a></div>';
+					$bandCq[$cq->COL_CQZ][$cq->COL_BAND] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->COL_CQZ) . '","' . $cq->COL_BAND . '","All", "All","'. $postdata['mode'] . '","CQZone","")\'>W</a></div>';
 				}
 			}
 
 			// Track worked zones for summary
-			if (!isset($workedZones[$cq->col_band][$cq->col_cqz])) {
-				$workedZones[$cq->col_band][$cq->col_cqz] = true;
-				$summary['worked'][$cq->col_band]++;
+			if (!isset($workedZones[$cq->COL_BAND][$cq->COL_CQZ])) {
+				$workedZones[$cq->COL_BAND][$cq->COL_CQZ] = true;
+				$summary['worked'][$cq->COL_BAND]++;
 			}
 		}
 
 		if ($postdata['band'] == 'SAT') {
 			foreach ($cqdata_sat as $cq) {
 				// Skip if this band is not in our requested bands list
-				if (!isset($validBands[$cq->col_band])) {
+				if (!isset($validBands[$cq->COL_BAND])) {
 					continue;
 				}
 
-				$cqZ[$cq->col_cqz]['count']++; // Count each cq zone
+				$cqZ[$cq->COL_CQZ]['count']++; // Count each cq zone
 
 				// Check if confirmed based on the confirmation types selected in postdata
 				$isConfirmed = false;
@@ -132,22 +132,22 @@ class CQ extends CI_Model{
 				}
 
 				if ($isConfirmed) {
-					$bandCq[$cq->col_cqz][$cq->col_band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->col_cqz) . '","' . $cq->col_band . '","All", "All","'. $postdata['mode'] . '","CQZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
+					$bandCq[$cq->COL_CQZ][$cq->COL_BAND] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->COL_CQZ) . '","' . $cq->COL_BAND . '","All", "All","'. $postdata['mode'] . '","CQZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
 					// Track confirmed zones for summary
-					if (!isset($confirmedZones[$cq->col_band][$cq->col_cqz])) {
-						$confirmedZones[$cq->col_band][$cq->col_cqz] = true;
-						$summary['confirmed'][$cq->col_band]++;
+					if (!isset($confirmedZones[$cq->COL_BAND][$cq->COL_CQZ])) {
+						$confirmedZones[$cq->COL_BAND][$cq->COL_CQZ] = true;
+						$summary['confirmed'][$cq->COL_BAND]++;
 					}
 				} else {
 					if ($postdata['worked'] != NULL) {
-						$bandCq[$cq->col_cqz][$cq->col_band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->col_cqz) . '","' . $cq->col_band . '","All", "All","'. $postdata['mode'] . '","CQZone","")\'>W</a></div>';
+						$bandCq[$cq->COL_CQZ][$cq->COL_BAND] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $cq->COL_CQZ) . '","' . $cq->COL_BAND . '","All", "All","'. $postdata['mode'] . '","CQZone","")\'>W</a></div>';
 					}
 				}
 
 				// Track worked zones for summary
-				if (!isset($workedZones[$cq->col_band][$cq->col_cqz])) {
-					$workedZones[$cq->col_band][$cq->col_cqz] = true;
-					$summary['worked'][$cq->col_band]++;
+				if (!isset($workedZones[$cq->COL_BAND][$cq->COL_CQZ])) {
+					$workedZones[$cq->COL_BAND][$cq->COL_CQZ] = true;
+					$summary['worked'][$cq->COL_BAND]++;
 				}
 			}
 		}
@@ -249,34 +249,34 @@ class CQ extends CI_Model{
 
 	function getCqZoneData($location_list, $postdata) {
 		$bindings=[];
-		$sql = "SELECT thcv.col_cqz, thcv.col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_CQZ, thcv.COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
-			where station_id in (" . $location_list . ") and col_cqz <= 40 and col_cqz <> ''";
+			where station_id in (" . $location_list . ") and COL_CQZ <= 40 and COL_CQZ <> ''";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
 
 		if ($postdata['datefrom'] != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$bindings[]=$postdata['datefrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateto'] != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$bindings[]=$postdata['dateto'] . ' 23:59:59';
 		}
 
-		$sql .= " and (col_prop_mode != 'SAT' or col_prop_mode is NULL)";
+		$sql .= " and (COL_PROP_MODE != 'SAT' or COL_PROP_MODE is NULL)";
 
-		$sql .= " GROUP BY thcv.col_cqz, thcv.col_band";
+		$sql .= " GROUP BY thcv.COL_CQZ, thcv.COL_BAND";
 
 		$query = $this->db->query($sql,$bindings);
 
@@ -285,34 +285,34 @@ class CQ extends CI_Model{
 
 	function getCqZoneDataSat($location_list, $postdata) {
 		$bindings=[];
-		$sql = "SELECT thcv.col_cqz, 'SAT' as col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_CQZ, 'SAT' as COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
-			where station_id in (" . $location_list . ") and col_cqz <= 40 and col_cqz <> ''";
+			where station_id in (" . $location_list . ") and COL_CQZ <= 40 and COL_CQZ <> ''";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
 
 		if ($postdata['datefrom'] != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$bindings[]=$postdata['datefrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateto'] != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$bindings[]=$postdata['dateto'] . ' 23:59:59';
 		}
 
-		$sql .= " and col_prop_mode = 'SAT'";
+		$sql .= " and COL_PROP_MODE = 'SAT'";
 
-		$sql .= " GROUP BY thcv.col_cqz";
+		$sql .= " GROUP BY thcv.COL_CQZ";
 
 		$query = $this->db->query($sql,$bindings);
 

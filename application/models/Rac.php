@@ -37,15 +37,15 @@ class rac extends CI_Model {
 			if ($postdata['worked'] != NULL) {
 				$racBand = $this->getracWorked($location_list, $band, $postdata);
 				foreach ($racBand as $line) {
-					$bandrac[$line->col_state][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","RAC", "")\'>W</a></div>';
-					$states[$line->col_state]['count']++;
+					$bandrac[$line->COL_STATE][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","RAC", "")\'>W</a></div>';
+					$states[$line->COL_STATE]['count']++;
 				}
 			}
 			if ($postdata['confirmed'] != NULL) {
 				$racBand = $this->getracConfirmed($location_list, $band, $postdata);
 				foreach ($racBand as $line) {
-					$bandrac[$line->col_state][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","RAC", "'.$qsl.'")\'>C</a></div>';
-					$states[$line->col_state]['count']++;
+					$bandrac[$line->COL_STATE][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","RAC", "'.$qsl.'")\'>C</a></div>';
+					$states[$line->COL_STATE]['count']++;
 				}
 			}
 		}
@@ -54,7 +54,7 @@ class rac extends CI_Model {
 		if ($postdata['worked'] == NULL) {
 			$racBand = $this->getracWorked($location_list, $postdata['band'], $postdata);
 			foreach ($racBand as $line) {
-				unset($bandrac[$line->col_state]);
+				unset($bandrac[$line->COL_STATE]);
 			}
 		}
 
@@ -62,7 +62,7 @@ class rac extends CI_Model {
 		if ($postdata['confirmed'] == NULL) {
 			$racBand = $this->getracConfirmed($location_list, $postdata['band'], $postdata);
 			foreach ($racBand as $line) {
-				unset($bandrac[$line->col_state]);
+				unset($bandrac[$line->COL_STATE]);
 			}
 		}
 
@@ -113,12 +113,12 @@ class rac extends CI_Model {
 
 	function getSummaryByBand($band, $postdata, $location_list) {
 		$bindings=[];
-		$sql = "SELECT count(distinct thcv.col_state) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct thcv.COL_STATE) as count FROM " . $this->config->item('table_name') . " thcv";
 
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[]=$band;
 		} else if ($band == 'All') {
 			$this->load->model('bands');
@@ -127,16 +127,16 @@ class rac extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")" .
-				" and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")" .
+				" and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -150,12 +150,12 @@ class rac extends CI_Model {
 
 	function getSummaryByBandConfirmed($band, $postdata, $location_list) {
 		$bindings=[];
-		$sql = "SELECT count(distinct thcv.col_state) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct thcv.COL_STATE) as count FROM " . $this->config->item('table_name') . " thcv";
 
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[]=$band;
 		} else if ($band == 'All') {
 			$this->load->model('bands');
@@ -164,16 +164,16 @@ class rac extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")" .
-				" and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")" .
+				" and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -193,11 +193,11 @@ class rac extends CI_Model {
 	 */
 	function getracWorked($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -208,10 +208,10 @@ class rac extends CI_Model {
 
 		$sql .= " and not exists (select 1 from ". $this->config->item('table_name') .
 			" where station_id in (". $location_list . ")" .
-			" and col_state = thcv.col_state";
+			" and COL_STATE = thcv.COL_STATE";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -235,11 +235,11 @@ class rac extends CI_Model {
 	 */
 	function getracConfirmed($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}

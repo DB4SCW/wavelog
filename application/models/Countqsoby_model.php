@@ -30,41 +30,41 @@ class Countqsoby_model extends CI_Model
 		} else {
 			switch ($type) {
 				case 'dxcc':
-					$group = 'col_dxcc';
-					$where = "col_dxcc IS NOT NULL AND col_dxcc > 0";
+					$group = 'COL_DXCC';
+					$where = "COL_DXCC IS NOT NULL AND COL_DXCC > 0";
 					$name_select = ', dxcc_entities.name AS group_name, dxcc_entities.prefix AS group_prefix, dxcc_entities.end AS group_end';
 					$name_group = ', dxcc_entities.name, dxcc_entities.prefix, dxcc_entities.end';
 					$join = ' LEFT OUTER JOIN dxcc_entities ON dxcc_entities.adif = ' . $table . '.COL_DXCC';
 					break;
 				case 'sota':
-					$group = 'col_sota_ref';
-					$where = 'LENGTH(col_sota_ref) > 0';
+					$group = 'COL_SOTA_REF';
+					$where = 'LENGTH(COL_SOTA_REF) > 0';
 					$name_select = $name_group = $join = '';
 					break;
 				case 'iota':
-					$group = 'UPPER(col_iota)';
-					$where = 'LENGTH(col_iota) > 0';
+					$group = 'UPPER(COL_IOTA)';
+					$where = 'LENGTH(COL_IOTA) > 0';
 					$name_select = $name_group = $join = '';
 					break;
 				case 'wwff':
-					$group = 'col_wwff_ref';
-					$where = 'LENGTH(col_wwff_ref) > 0';
+					$group = 'COL_WWFF_REF';
+					$where = 'LENGTH(COL_WWFF_REF) > 0';
 					$name_select = $name_group = $join = '';
 					break;
 				case 'itu':
-					$group = 'col_ituz';
-					$where = 'LENGTH(col_ituz) > 0';
+					$group = 'COL_ITUZ';
+					$where = 'LENGTH(COL_ITUZ) > 0';
 					$name_select = $name_group = $join = '';
 					break;
 				case 'cq':
-					$group = 'col_cqz';
-					$where = 'LENGTH(col_cqz) > 0';
+					$group = 'COL_CQZ';
+					$where = 'LENGTH(COL_CQZ) > 0';
 					$name_select = $name_group = $join = '';
 					break;
 				default:
 					$type = 'grid';
-					$group = 'UPPER(SUBSTRING(col_gridsquare,1,4))';
-					$where = 'LENGTH(col_gridsquare) > 0';
+					$group = 'UPPER(SUBSTRING(COL_GRIDSQUARE,1,4))';
+					$where = 'LENGTH(COL_GRIDSQUARE) > 0';
 					$name_select = $name_group = $join = '';
 			}
 
@@ -274,19 +274,19 @@ class Countqsoby_model extends CI_Model
 	private function confirm_condition($clean) {
 		$sql = '';
 		if (($clean['qsl'] ?? '') === 'true') {
-			$sql .= " or col_qsl_rcvd = 'Y'";
+			$sql .= " or COL_QSL_RCVD = 'Y'";
 		}
 		if (($clean['lotw'] ?? '') === 'true') {
-			$sql .= " or col_lotw_qsl_rcvd = 'Y'";
+			$sql .= " or COL_LOTW_QSL_RCVD = 'Y'";
 		}
 		if (($clean['eqsl'] ?? '') === 'true') {
-			$sql .= " or col_eqsl_qsl_rcvd = 'Y'";
+			$sql .= " or COL_EQSL_QSL_RCVD = 'Y'";
 		}
 		if (($clean['qrz'] ?? '') === 'true') {
-			$sql .= " or col_qrzcom_qso_download_status = 'Y'";
+			$sql .= " or COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y'";
 		}
 		if (($clean['clublog'] ?? '') === 'true') {
-			$sql .= " or col_clublog_qso_download_status = 'Y'";
+			$sql .= " or COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y'";
 		}
 		return $sql === '' ? '1=0' : '(' . substr($sql, 4) . ')';
 	}
@@ -301,17 +301,17 @@ class Countqsoby_model extends CI_Model
 		$band = strtoupper($clean['band'] ?? 'All');
 
 		if ($band == 'SAT') {
-			$sql .= " AND col_prop_mode = 'SAT'";
+			$sql .= " AND COL_PROP_MODE = 'SAT'";
 			if (($clean['sat'] ?? 'All') != 'All') {
-				$sql .= ' AND col_sat_name = ?';
+				$sql .= ' AND COL_SAT_NAME = ?';
 				$params[] = $clean['sat'];
 			}
 		} elseif ($band != 'ALL') {
-			$sql .= " AND (col_prop_mode != 'SAT' OR col_prop_mode IS NULL)";
-			$sql .= ' AND col_band = ?';
+			$sql .= " AND (COL_PROP_MODE != 'SAT' OR COL_PROP_MODE IS NULL)";
+			$sql .= ' AND COL_BAND = ?';
 			$params[] = $clean['band'];
 		} else {
-			$sql .= " AND (col_prop_mode != 'SAT' OR col_prop_mode IS NULL)";
+			$sql .= " AND (COL_PROP_MODE != 'SAT' OR COL_PROP_MODE IS NULL)";
 		}
 
 		if (($clean['orbit'] ?? 'All') != 'All') {
@@ -321,25 +321,25 @@ class Countqsoby_model extends CI_Model
 
 		$propagation = $clean['propagation'] ?? 'All';
 		if ($propagation == 'None') {			// Empty Propmode
-			$sql .= " AND (TRIM(col_prop_mode) = '' OR col_prop_mode IS NULL)";
+			$sql .= " AND (TRIM(COL_PROP_MODE) = '' OR COL_PROP_MODE IS NULL)";
 		} elseif ($propagation != 'All') {		// Propmode set, take care of it
-			$sql .= ' AND col_prop_mode = ?';
+			$sql .= ' AND COL_PROP_MODE = ?';
 			$params[] = $propagation;
 		}
 
 		if (!empty($clean['mode']) && $clean['mode'] != 'All') {
-			$sql .= ' AND (col_mode = ? OR col_submode = ?)';
+			$sql .= ' AND (COL_MODE = ? OR COL_SUBMODE = ?)';
 			$params[] = $clean['mode'];
 			$params[] = $clean['mode'];
 		}
 
 		if (!empty($clean['dateFrom'])) {
-			$sql .= ' AND col_time_on >= ?';
+			$sql .= ' AND COL_TIME_ON >= ?';
 			$params[] = $clean['dateFrom'] . ' 00:00:00';
 		}
 
 		if (!empty($clean['dateTo'])) {
-			$sql .= ' AND col_time_on <= ?';
+			$sql .= ' AND COL_TIME_ON <= ?';
 			$params[] = $clean['dateTo'] . ' 23:59:59';
 		}
 	}
@@ -428,7 +428,7 @@ class Countqsoby_model extends CI_Model
 			FROM $table
 			INNER JOIN station_profile ON station_profile.station_id = $table.station_id
 			LEFT OUTER JOIN dxcc_entities ON dxcc_entities.adif = $table.COL_DXCC
-			LEFT OUTER JOIN lotw_users ON lotw_users.callsign = $table.col_call
+			LEFT OUTER JOIN lotw_users ON lotw_users.callsign = $table.COL_CALL
 			LEFT OUTER JOIN satellite
 				ON $table.COL_PROP_MODE = 'SAT'
 				AND ($table.COL_SAT_NAME = satellite.name
@@ -450,27 +450,27 @@ class Countqsoby_model extends CI_Model
 				$params[] = (int) $group;
 				break;
 			case 'dxcc':
-				$sql .= ' AND col_dxcc = ?';
+				$sql .= ' AND COL_DXCC = ?';
 				$params[] = $group;
 				break;
 			case 'sota':
-				$sql .= ' AND col_sota_ref = ?';
+				$sql .= ' AND COL_SOTA_REF = ?';
 				$params[] = $group;
 				break;
 			case 'iota':
-				$sql .= ' AND UPPER(col_iota) = ?';
+				$sql .= ' AND UPPER(COL_IOTA) = ?';
 				$params[] = $group;
 				break;
 			case 'wwff':
-				$sql .= ' AND col_wwff_ref = ?';
+				$sql .= ' AND COL_WWFF_REF = ?';
 				$params[] = $group;
 				break;
 			case 'itu':
-				$sql .= ' AND col_ituz = ?';
+				$sql .= ' AND COL_ITUZ = ?';
 				$params[] = $group;
 				break;
 			case 'cq':
-				$sql .= ' AND col_cqz = ?';
+				$sql .= ' AND COL_CQZ = ?';
 				$params[] = $group;
 				break;
 			case 'pota':
@@ -478,7 +478,7 @@ class Countqsoby_model extends CI_Model
 				$params[] = $group;
 				break;
 			default:
-				$sql .= ' AND UPPER(SUBSTRING(col_gridsquare,1,4)) = ?';
+				$sql .= ' AND UPPER(SUBSTRING(COL_GRIDSQUARE,1,4)) = ?';
 				$params[] = $group;
 		}
 

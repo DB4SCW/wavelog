@@ -37,15 +37,15 @@ class helvetia_model extends CI_Model {
 			if ($postdata['worked'] != NULL) {
 				$helvetiaBand = $this->gethelvetiaWorked($location_list, $band, $postdata);
 				foreach ($helvetiaBand as $line) {
-					$bandhelvetia[$line->col_state][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","helvetia", "")\'>W</a></div>';
-					$states[$line->col_state]['count']++;
+					$bandhelvetia[$line->COL_STATE][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","helvetia", "")\'>W</a></div>';
+					$states[$line->COL_STATE]['count']++;
 				}
 			}
 			if ($postdata['confirmed'] != NULL) {
 				$helvetiaBand = $this->gethelvetiaConfirmed($location_list, $band, $postdata);
 				foreach ($helvetiaBand as $line) {
-					$bandhelvetia[$line->col_state][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","helvetia", "'.$qsl.'")\'>C</a></div>';
-					$states[$line->col_state]['count']++;
+					$bandhelvetia[$line->COL_STATE][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","helvetia", "'.$qsl.'")\'>C</a></div>';
+					$states[$line->COL_STATE]['count']++;
 				}
 			}
 		}
@@ -54,7 +54,7 @@ class helvetia_model extends CI_Model {
 		if ($postdata['worked'] == NULL) {
 			$helvetiaBand = $this->gethelvetiaWorked($location_list, $postdata['band'], $postdata);
 			foreach ($helvetiaBand as $line) {
-				unset($bandhelvetia[$line->col_state]);
+				unset($bandhelvetia[$line->COL_STATE]);
 			}
 		}
 
@@ -62,7 +62,7 @@ class helvetia_model extends CI_Model {
 		if ($postdata['confirmed'] == NULL) {
 			$helvetiaBand = $this->gethelvetiaConfirmed($location_list, $postdata['band'], $postdata);
 			foreach ($helvetiaBand as $line) {
-				unset($bandhelvetia[$line->col_state]);
+				unset($bandhelvetia[$line->COL_STATE]);
 			}
 		}
 
@@ -114,12 +114,12 @@ class helvetia_model extends CI_Model {
 	function getSummaryByBand($band, $postdata, $location_list) {
 		$binding=[];
 
-		$sql = "SELECT count(distinct thcv.col_state) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct thcv.COL_STATE) as count FROM " . $this->config->item('table_name') . " thcv";
 
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = 'SAT'";
+			$sql .= " and thcv.COL_PROP_MODE = 'SAT'";
 		} else if ($band == 'All') {
 			$this->load->model('bands');
 
@@ -127,16 +127,16 @@ class helvetia_model extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")" .
-				" and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")" .
+				" and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$binding[] = $band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $postdata['mode'];
 			$binding[] = $postdata['mode'];
 		}
@@ -150,12 +150,12 @@ class helvetia_model extends CI_Model {
 
 	function getSummaryByBandConfirmed($band, $postdata, $location_list) {
 		$binding=[];
-		$sql = "SELECT count(distinct thcv.col_state) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct thcv.COL_STATE) as count FROM " . $this->config->item('table_name') . " thcv";
 
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode ='SAT'";
+			$sql .= " and thcv.COL_PROP_MODE ='SAT'";
 		} else if ($band == 'All') {
 			$this->load->model('bands');
 
@@ -163,16 +163,16 @@ class helvetia_model extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")" .
-				" and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")" .
+				" and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$binding[] = $band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $postdata['mode'];
 			$binding[] = $postdata['mode'];
 		}
@@ -192,11 +192,11 @@ class helvetia_model extends CI_Model {
 	 */
 	function gethelvetiaWorked($location_list, $band, $postdata) {
 		$binding=[];
-		$sql = "SELECT distinct col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $postdata['mode'];
 			$binding[] = $postdata['mode'];
 		}
@@ -207,10 +207,10 @@ class helvetia_model extends CI_Model {
 
 		$sql .= " and not exists (select 1 from ". $this->config->item('table_name') .
 			" where station_id in (". $location_list . ")" .
-			" and col_state = thcv.col_state";
+			" and COL_STATE = thcv.COL_STATE";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $postdata['mode'];
 			$binding[] = $postdata['mode'];
 		}
@@ -234,11 +234,11 @@ class helvetia_model extends CI_Model {
 	 */
 	function gethelvetiaConfirmed($location_list, $band, $postdata) {
 		$binding=[];
-		$sql = "SELECT distinct col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $postdata['mode'];
 			$binding[] = $postdata['mode'];
 		}

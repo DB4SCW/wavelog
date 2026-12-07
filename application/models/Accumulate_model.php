@@ -63,9 +63,9 @@ class Accumulate_model extends CI_Model
 
 		// Build the year/month selection
 		if ($period == "year") {
-			$year_expr = "YEAR(col_time_on)";
+			$year_expr = "YEAR(COL_TIME_ON)";
 		} else if ($period == "month") {
-			$year_expr = "DATE_FORMAT(col_time_on, '%Y-%m')";
+			$year_expr = "DATE_FORMAT(COL_TIME_ON, '%Y-%m')";
 		} else {
 			log_message('error', 'Invalid period specified in get_accumulated_by_column_fast: ' . $period);
 			return [];
@@ -118,27 +118,27 @@ class Accumulate_model extends CI_Model
 
 		// Normal band/propmode handling
 		if ($band == 'SAT') {
-			$sql .= "and col_prop_mode = ?";
+			$sql .= "and COL_PROP_MODE = ?";
 			$binding[] = $band;
 		} else {
 			if ($band != 'All') {
-				$sql .= "and col_band = ?";
+				$sql .= "and COL_BAND = ?";
 				$binding[] = $band;
 			}
 			if ($propmode == 'NoSAT') {
-				$sql .= "and col_prop_mode !='SAT'";
+				$sql .= "and COL_PROP_MODE !='SAT'";
 			} elseif ($propmode == 'None') {
-				$sql .= "and (trim(col_prop_mode)='' or col_prop_mode is null)";
+				$sql .= "and (trim(COL_PROP_MODE)='' or COL_PROP_MODE is null)";
 			} elseif ($propmode == 'All') {
 				// No Prop-Filter
 			} else {
-				$sql .= "and col_prop_mode = ?";
+				$sql .= "and COL_PROP_MODE = ?";
 				$binding[] = $propmode;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= "and (col_mode = ? or col_submode = ?)";
+			$sql .= "and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
@@ -152,9 +152,9 @@ class Accumulate_model extends CI_Model
 		$filter_sql = $filter_conditions['sql'];
 
 		if ($period == "year") {
-			$sql = "select year(thcv.col_time_on) year";
+			$sql = "select year(thcv.COL_TIME_ON) year";
 		} else if ($period == "month") {
-			$sql = "select date_format(col_time_on, '%Y-%m') year";
+			$sql = "select date_format(COL_TIME_ON, '%Y-%m') year";
 		} else {
 			log_message('error', 'Invalid period specified in get_accumulated_by_column_slow: ' . $period);
 			return [];
@@ -167,9 +167,9 @@ class Accumulate_model extends CI_Model
 				from (select distinct ";
 
 		if ($period == "year") {
-			$sql .= "year(col_time_on)";
+			$sql .= "year(COL_TIME_ON)";
 		} else if ($period == "month") {
-			$sql .= "date_format(col_time_on, '%Y-%m')";
+			$sql .= "date_format(COL_TIME_ON, '%Y-%m')";
 		}
 
 		$sql .= " year, " . $column . "
@@ -187,9 +187,9 @@ class Accumulate_model extends CI_Model
 	where not exists (select 1 from " . $this->config->item('table_name') . " where";
 
 		if ($period == "year") {
-			$sql .= " year(col_time_on) < year";;
+			$sql .= " year(COL_TIME_ON) < year";;
 		} else if ($period == "month") {
-			$sql .= " date_format(col_time_on, '%Y-%m') < year";;
+			$sql .= " date_format(COL_TIME_ON, '%Y-%m') < year";;
 		}
 
 		$sql .= " and " . $column . " = x." . $column;
@@ -205,9 +205,9 @@ class Accumulate_model extends CI_Model
 			order by year";
 
 		if ($period == "year") {
-			$sql .= " ) y on year(thcv.col_time_on) = y.year";
+			$sql .= " ) y on year(thcv.COL_TIME_ON) = y.year";
 		} else if ($period == "month") {
-			$sql .= " ) y on date_format(col_time_on, '%Y-%m') = y.year";
+			$sql .= " ) y on date_format(COL_TIME_ON, '%Y-%m') = y.year";
 		}
 
 		$sql .= " where station_id in (" . $location_list . ")";
@@ -219,11 +219,11 @@ class Accumulate_model extends CI_Model
 		$sql .= " " . $filter_sql;
 
 		if ($period == "year") {
-			$sql .= " group by year(thcv.col_time_on), y.tot
-				order by year(thcv.col_time_on)";
+			$sql .= " group by year(thcv.COL_TIME_ON), y.tot
+				order by year(thcv.COL_TIME_ON)";
 		} else if ($period == "month") {
-			$sql .= " group by date_format(col_time_on, '%Y-%m'), y.tot
-				order by date_format(col_time_on, '%Y-%m')";
+			$sql .= " group by date_format(COL_TIME_ON, '%Y-%m'), y.tot
+				order by date_format(COL_TIME_ON, '%Y-%m')";
 		}
 
 		// Triplicate bindings for the three filter locations
@@ -246,27 +246,27 @@ class Accumulate_model extends CI_Model
 	function get_accumulated_dxcc($band, $mode, $propmode, $period, $location_list) {
 		$where_condition = "COL_DXCC > 0";
 		$where_check = "COL_DXCC > 0";
-		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'col_dxcc', $where_condition, $where_check, $where_condition);
+		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'COL_DXCC', $where_condition, $where_check, $where_condition);
 	}
 
 	function get_accumulated_waja($band, $mode, $propmode, $period, $location_list) {
-		$where_condition = "COL_DXCC in ('339') and trim(coalesce(col_state,'')) != ''";
+		$where_condition = "COL_DXCC in ('339') and trim(coalesce(COL_STATE,'')) != ''";
 		$where_check = "COL_DXCC in ('339')";
-		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'col_state', $where_condition, $where_check);
+		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'COL_STATE', $where_condition, $where_check);
 	}
 
 	function get_accumulated_was($band, $mode, $propmode, $period, $location_list) {
 		$where_condition = "COL_DXCC in ('291', '6', '110') and COL_STATE in ('AK','AL','AR','AZ','CA','CO','CT','DE','FL','GA','HI','IA','ID','IL','IN','KS','KY','LA','MA','MD','ME','MI','MN','MO','MS','MT','NC','ND','NE','NH','NJ','NM','NV','NY','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VA','VT','WA','WI','WV','WY')";
-		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'col_state', $where_condition, $where_condition);
+		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'COL_STATE', $where_condition, $where_condition);
 	}
 
 	function get_accumulated_iota($band, $mode, $propmode, $period, $location_list) {
 		$where_condition = "COL_IOTA > ''";
-		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'col_iota', $where_condition, $where_condition);
+		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'COL_IOTA', $where_condition, $where_condition);
 	}
 
 	function get_accumulated_waz($band, $mode, $propmode, $period, $location_list) {
-		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'col_cqz', 'col_cqz between 1 and 40', 'col_cqz between 1 and 40');
+		return $this->get_accumulated_by_column($band, $mode, $propmode, $period, $location_list, 'COL_CQZ', 'COL_CQZ between 1 and 40', 'COL_CQZ between 1 and 40');
 	}
 
     function get_accumulated_vucc($band, $mode, $propmode, $period, $location_list) {
@@ -289,16 +289,16 @@ class Accumulate_model extends CI_Model
 		$filter_sql = $filter_conditions['sql'];
 
 		$sql = "WITH firstseen AS (
-			SELECT substr(col_gridsquare,1,4) as grid, ";
+			SELECT substr(COL_GRIDSQUARE,1,4) as grid, ";
 
 		if ($period == "year") {
-			$sql .= "MIN(year(col_time_on)) year";
+			$sql .= "MIN(year(COL_TIME_ON)) year";
 		} else if ($period == "month") {
-			$sql .= "MIN(date_format(col_time_on, '%Y-%m')) year";
+			$sql .= "MIN(date_format(COL_TIME_ON, '%Y-%m')) year";
 		}
 
 		$sql .= " from " . $this->config->item('table_name') . " thcv
-			where coalesce(col_gridsquare, '') <> ''
+			where coalesce(COL_GRIDSQUARE, '') <> ''
 			and station_id in (" . $location_list . ")
 			" . $filter_sql . "
 			GROUP BY 1
@@ -307,9 +307,9 @@ class Accumulate_model extends CI_Model
 			from (
 				select TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(COL_VUCC_GRIDS, ',', x.x), ',',-1)) as grid, ";
 		if ($period == "year") {
-			$sql .= "MIN(year(col_time_on)) year";
+			$sql .= "MIN(year(COL_TIME_ON)) year";
 		} else if ($period == "month") {
-			$sql .= "MIN(date_format(col_time_on, '%Y-%m')) year";
+			$sql .= "MIN(date_format(COL_TIME_ON, '%Y-%m')) year";
 		}
 
 		$sql .= " from " . $this->config->item('table_name') . " thcv
@@ -347,9 +347,9 @@ class Accumulate_model extends CI_Model
 		$filter_sql = $filter_conditions['sql'];
 
 		if ($period == "year") {
-			$sql = "select year(thcv.col_time_on) year";
+			$sql = "select year(thcv.COL_TIME_ON) year";
 		} else if ($period == "month") {
-			$sql = "select date_format(col_time_on, '%Y-%m') year";
+			$sql = "select date_format(COL_TIME_ON, '%Y-%m') year";
 		} else {
 			log_message('error', 'Invalid period specified in slowVuccQuery: ' . $period);
 			return [];
@@ -358,16 +358,16 @@ class Accumulate_model extends CI_Model
 		$sql .= ", coalesce(y.tot, 0) tot
 			from " . $this->config->item('table_name') . " thcv
 			left outer join (
-				select count(substr(col_gridsquare,1,4)) as tot, year
+				select count(substr(COL_GRIDSQUARE,1,4)) as tot, year
 				from (select distinct ";
 
 		if ($period == "year") {
-			$sql .= "year(col_time_on)";
+			$sql .= "year(COL_TIME_ON)";
 		} else if ($period == "month") {
-			$sql .= "date_format(col_time_on, '%Y-%m')";
+			$sql .= "date_format(COL_TIME_ON, '%Y-%m')";
 		}
 
-		$sql .= " year, substr(col_gridsquare,1,4) as col_gridsquare
+		$sql .= " year, substr(COL_GRIDSQUARE,1,4) as COL_GRIDSQUARE
 			from " . $this->config->item('table_name') .
 			" where station_id in (" . $location_list . ")"
 			. $filter_sql . "
@@ -376,31 +376,31 @@ class Accumulate_model extends CI_Model
 	where not exists (select 1 from " . $this->config->item('table_name') . " where";
 
 		if ($period == "year") {
-			$sql .= " year(col_time_on) < year";;
+			$sql .= " year(COL_TIME_ON) < year";;
 		} else if ($period == "month") {
-			$sql .= " date_format(col_time_on, '%Y-%m') < year";;
+			$sql .= " date_format(COL_TIME_ON, '%Y-%m') < year";;
 		}
 
-		$sql .= " and substr(col_gridsquare,1,4) = substr(x.col_gridsquare,1,4)"
+		$sql .= " and substr(COL_GRIDSQUARE,1,4) = substr(x.COL_GRIDSQUARE,1,4)"
 			. $filter_sql . "
 			and station_id in (" . $location_list . "))
 			group by year
 			order by year";
 
 		if ($period == "year") {
-			$sql .= " ) y on year(thcv.col_time_on) = y.year";
+			$sql .= " ) y on year(thcv.COL_TIME_ON) = y.year";
 		} else if ($period == "month") {
-			$sql .= " ) y on date_format(col_time_on, '%Y-%m') = y.year";
+			$sql .= " ) y on date_format(COL_TIME_ON, '%Y-%m') = y.year";
 		}
 
 		$sql .= " where station_id in (" . $location_list . ")" . $filter_sql;
 
 		if ($period == "year") {
-			$sql .= " group by year(thcv.col_time_on), y.tot
-				order by year(thcv.col_time_on)";
+			$sql .= " group by year(thcv.COL_TIME_ON), y.tot
+				order by year(thcv.COL_TIME_ON)";
 		} else if ($period == "month") {
-			$sql .= " group by date_format(col_time_on, '%Y-%m'), y.tot
-				order by date_format(col_time_on, '%Y-%m')";
+			$sql .= " group by date_format(COL_TIME_ON, '%Y-%m'), y.tot
+				order by date_format(COL_TIME_ON, '%Y-%m')";
 		}
 
 		// Triplicate bindings for the three filter locations

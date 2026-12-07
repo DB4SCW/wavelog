@@ -22,13 +22,13 @@ class Distancerecords_model extends CI_Model {
 		}
 		$sql = 'SELECT t1.sat, displayname AS sat_displayname, t1.distance, t2.COL_TIME_ON AS time, t2.COL_CALL AS callsign, t2.COL_GRIDSQUARE AS grid, t2.COL_MODE AS mode, t2.COL_PRIMARY_KEY AS primarykey, t2.station_gridsquare AS mygrid
 			FROM (
-				SELECT MAX(col_distance) AS distance, COL_SAT_NAME AS sat
+				SELECT MAX(COL_DISTANCE) AS distance, COL_SAT_NAME AS sat
 					FROM '.$this->config->item('table_name').'
 					WHERE station_id IN ('.implode(', ', $logbooks_locations_array).')
 					AND COALESCE(COL_SAT_NAME, "") <> ""
 					AND COL_DISTANCE IS NOT NULL
 					AND COL_GRIDSQUARE IS NOT NULL
-					GROUP BY col_sat_name
+					GROUP BY COL_SAT_NAME
 			) t1
 			LEFT JOIN (
 				SELECT COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_GRIDSQUARE, COL_MODE, COL_SAT_NAME, COL_DISTANCE, station_gridsquare, ROW_NUMBER() OVER (PARTITION BY COL_SAT_NAME, COL_DISTANCE ORDER BY COL_TIME_ON asc) AS rn
@@ -55,13 +55,13 @@ class Distancerecords_model extends CI_Model {
 			return null;
 		}
 		// First get max distance per sat
-		$sql = 'SELECT MAX(col_distance) AS distance, COL_SAT_NAME AS sat
+		$sql = 'SELECT MAX(COL_DISTANCE) AS distance, COL_SAT_NAME AS sat
 			FROM '.$this->config->item('table_name').'
 			WHERE station_id IN ('.implode(', ', $logbooks_locations_array).')
 			AND COALESCE(COL_SAT_NAME, "") <> ""
 			AND COL_DISTANCE IS NOT NULL
 			AND COL_GRIDSQUARE IS NOT NULL
-			GROUP BY col_sat_name
+			GROUP BY COL_SAT_NAME
 			ORDER BY distance DESC;';
 		$query = $this->db->query($sql);
 
@@ -93,7 +93,7 @@ class Distancerecords_model extends CI_Model {
 		$this->db->select('*, satellite.displayname AS sat_displayname');
 		$this->db->join('station_profile', 'station_profile.station_id = '.$this->config->item('table_name').'.station_id');
 		$this->db->join('satellite', 'satellite.name = '.$this->config->item('table_name').'.COL_SAT_NAME');
-		$this->db->join('dxcc_entities', $this->config->item('table_name') . '.col_dxcc = dxcc_entities.adif', 'left outer');
+		$this->db->join('dxcc_entities', $this->config->item('table_name') . '.COL_DXCC = dxcc_entities.adif', 'left outer');
 		$this->db->where('COL_SAT_NAME', $sat);
 		$this->db->where_in($this->config->item('table_name').'.station_id', $logbooks_locations_array);
 		$this->db->order_by("COL_DISTANCE", "desc");

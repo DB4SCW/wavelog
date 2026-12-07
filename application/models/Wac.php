@@ -15,27 +15,27 @@ class Wac extends CI_Model{
 	 */
 	function getWacData($location_list, $postdata) {
 		$bindings = [];
-		$sql = "SELECT thcv.col_cont, thcv.col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_CONT, thcv.COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
 		WHERE station_id IN (" . $location_list . ")
-		AND thcv.col_cont IN ('AF', 'EU', 'AS', 'SA', 'NA', 'OC', 'AN')
-		AND thcv.col_cont != ''";
+		AND thcv.COL_CONT IN ('AF', 'EU', 'AS', 'SA', 'NA', 'OC', 'AN')
+		AND thcv.COL_CONT != ''";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
-		$sql .= " AND (thcv.col_prop_mode != 'SAT' or thcv.col_prop_mode is NULL)";
+		$sql .= " AND (thcv.COL_PROP_MODE != 'SAT' or thcv.COL_PROP_MODE is NULL)";
 
-		$sql .= " GROUP BY thcv.col_cont, thcv.col_band";
+		$sql .= " GROUP BY thcv.COL_CONT, thcv.COL_BAND";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -46,37 +46,37 @@ class Wac extends CI_Model{
 	 */
 	function getWacDataSat($location_list, $postdata) {
 		$bindings = [];
-		$sql = "SELECT thcv.col_cont, 'SAT' as col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_CONT, 'SAT' as COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
 		LEFT JOIN satellite on thcv.COL_SAT_NAME = satellite.name
 		WHERE station_id IN (" . $location_list . ")
-		AND thcv.col_cont IN ('AF', 'EU', 'AS', 'SA', 'NA', 'OC', 'AN')
-		AND thcv.col_cont != ''";
+		AND thcv.COL_CONT IN ('AF', 'EU', 'AS', 'SA', 'NA', 'OC', 'AN')
+		AND thcv.COL_CONT != ''";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
 		// Satellite filter
 		if ($postdata['sat'] != 'All') {
-			$sql .= " AND thcv.col_sat_name = ?";
+			$sql .= " AND thcv.COL_SAT_NAME = ?";
 			$bindings[] = $postdata['sat'];
 		}
 
 		// Orbit filter
 		$sql .= $this->addOrbitToQuery($postdata, $bindings);
 
-		$sql .= " AND thcv.col_prop_mode = 'SAT'";
+		$sql .= " AND thcv.COL_PROP_MODE = 'SAT'";
 
-		$sql .= " GROUP BY thcv.col_cont";
+		$sql .= " GROUP BY thcv.COL_CONT";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -122,15 +122,15 @@ class Wac extends CI_Model{
 		// Process regular band data
 		foreach ($wacData as $wac) {
 			// Skip if this band is not in our requested bands list
-			if (!isset($validBands[$wac->col_band])) {
+			if (!isset($validBands[$wac->COL_BAND])) {
 				continue;
 			}
 
 			// Track worked status for this continent
-			if (!isset($continentWorkedStatus[$wac->col_cont])) {
-				$continentWorkedStatus[$wac->col_cont] = 0;
+			if (!isset($continentWorkedStatus[$wac->COL_CONT])) {
+				$continentWorkedStatus[$wac->COL_CONT] = 0;
 			}
-			$continentWorkedStatus[$wac->col_cont]++;
+			$continentWorkedStatus[$wac->COL_CONT]++;
 
 			// Check if confirmed based on the confirmation types selected in postdata
 			$isConfirmed = false;
@@ -157,20 +157,20 @@ class Wac extends CI_Model{
 			}
 
 			if ($isConfirmed) {
-				$wacMatrix[$wac->col_cont][$wac->col_band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->col_cont) . '","' . $wac->col_band . '","All", "All","'. $postdata['mode'] . '","WAC","'.$qsl.'","","")\'>'.$confirmationLetters.'</a></div>';
+				$wacMatrix[$wac->COL_CONT][$wac->COL_BAND] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->COL_CONT) . '","' . $wac->COL_BAND . '","All", "All","'. $postdata['mode'] . '","WAC","'.$qsl.'","","")\'>'.$confirmationLetters.'</a></div>';
 				// Track confirmed continents for summary
-				if (!isset($confirmedContinents[$wac->col_band][$wac->col_cont])) {
-					$confirmedContinents[$wac->col_band][$wac->col_cont] = true;
-					$summary['confirmed'][$wac->col_band]++;
+				if (!isset($confirmedContinents[$wac->COL_BAND][$wac->COL_CONT])) {
+					$confirmedContinents[$wac->COL_BAND][$wac->COL_CONT] = true;
+					$summary['confirmed'][$wac->COL_BAND]++;
 				}
 			} else {
-				$wacMatrix[$wac->col_cont][$wac->col_band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->col_cont) . '","' . $wac->col_band . '","All", "All","'. $postdata['mode'] . '","WAC","","","")\'>W</a></div>';
+				$wacMatrix[$wac->COL_CONT][$wac->COL_BAND] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->COL_CONT) . '","' . $wac->COL_BAND . '","All", "All","'. $postdata['mode'] . '","WAC","","","")\'>W</a></div>';
 			}
 
 			// Track worked continents for summary
-			if (!isset($workedContinents[$wac->col_band][$wac->col_cont])) {
-				$workedContinents[$wac->col_band][$wac->col_cont] = true;
-				$summary['worked'][$wac->col_band]++;
+			if (!isset($workedContinents[$wac->COL_BAND][$wac->COL_CONT])) {
+				$workedContinents[$wac->COL_BAND][$wac->COL_CONT] = true;
+				$summary['worked'][$wac->COL_BAND]++;
 			}
 		}
 
@@ -181,10 +181,10 @@ class Wac extends CI_Model{
 
 				foreach ($wacDataSat as $wac) {
 					// Track worked status for this continent
-					if (!isset($continentWorkedStatus[$wac->col_cont])) {
-						$continentWorkedStatus[$wac->col_cont] = 0;
+					if (!isset($continentWorkedStatus[$wac->COL_CONT])) {
+						$continentWorkedStatus[$wac->COL_CONT] = 0;
 					}
-					$continentWorkedStatus[$wac->col_cont]++;
+					$continentWorkedStatus[$wac->COL_CONT]++;
 
 					// Check if confirmed based on the confirmation types selected in postdata
 					$isConfirmed = false;
@@ -211,21 +211,21 @@ class Wac extends CI_Model{
 					}
 
 					if ($isConfirmed) {
-						$wacMatrix[$wac->col_cont]['SAT'] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->col_cont) . '","SAT",'.js_escape($postdata['sat']).', '.js_escape($postdata['orbit']).','. js_escape($postdata['mode']) . ',"WAC",'.js_escape($qsl).',"","")\'>'.$confirmationLetters.'</a></div>';
+						$wacMatrix[$wac->COL_CONT]['SAT'] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->COL_CONT) . '","SAT",'.js_escape($postdata['sat']).', '.js_escape($postdata['orbit']).','. js_escape($postdata['mode']) . ',"WAC",'.js_escape($qsl).',"","")\'>'.$confirmationLetters.'</a></div>';
 						// Track confirmed continents for summary
-						if (!isset($confirmedContinents['SAT'][$wac->col_cont])) {
-							$confirmedContinents['SAT'][$wac->col_cont] = true;
+						if (!isset($confirmedContinents['SAT'][$wac->COL_CONT])) {
+							$confirmedContinents['SAT'][$wac->COL_CONT] = true;
 							$summary['confirmed']['SAT']++;
 						}
 					} else {
 						if ($postdata['worked'] != NULL) {
-							$wacMatrix[$wac->col_cont]['SAT'] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->col_cont) . '","SAT",'.js_escape($postdata['sat']).', '.js_escape($postdata['orbit']).','. js_escape($postdata['mode']) . ',"WAC","","","")\'>W</a></div>';
+							$wacMatrix[$wac->COL_CONT]['SAT'] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $wac->COL_CONT) . '","SAT",'.js_escape($postdata['sat']).', '.js_escape($postdata['orbit']).','. js_escape($postdata['mode']) . ',"WAC","","","")\'>W</a></div>';
 						}
 					}
 
 					// Track worked continents for summary
-					if (!isset($workedContinents['SAT'][$wac->col_cont])) {
-						$workedContinents['SAT'][$wac->col_cont] = true;
+					if (!isset($workedContinents['SAT'][$wac->COL_CONT])) {
+						$workedContinents['SAT'][$wac->COL_CONT] = true;
 						$summary['worked']['SAT']++;
 					}
 				}

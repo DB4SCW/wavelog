@@ -953,7 +953,7 @@ class User_Model extends CI_Model {
 			$qsocount_join =
 				" LEFT JOIN (
 					SELECT sp.user_id,
-						COUNT(l.col_primary_key) AS qsocount,
+						COUNT(l.COL_PRIMARY_KEY) AS qsocount,
 						MAX(l.COL_TIME_ON)      AS lastqso
 					FROM station_profile sp
 					JOIN " . $this->config->item('table_name') . " l ON l.station_id = sp.station_id
@@ -1011,7 +1011,7 @@ class User_Model extends CI_Model {
 	}
 
 	function get_last_op($userid,$lastqso) {
-		$sql="SELECT log.COL_OPERATOR FROM ". $this->config->item('table_name') ." log INNER JOIN station_profile sp ON (log.station_id=sp.station_id) where sp.user_id=? AND col_time_on=? ORDER BY col_time_on DESC LIMIT 1";
+		$sql="SELECT log.COL_OPERATOR FROM ". $this->config->item('table_name') ." log INNER JOIN station_profile sp ON (log.station_id=sp.station_id) where sp.user_id=? AND COL_TIME_ON=? ORDER BY COL_TIME_ON DESC LIMIT 1";
 		$resu=$this->db->query($sql,array($userid,$lastqso));
 		return $resu->result()[0]->COL_OPERATOR ?? '';
 	}

@@ -300,7 +300,7 @@ if (typeof window.DX_WATERFALL_FIELD_MAP === 'undefined') {
                           <option value =""></option>
                           <?php
                           foreach($iota as $i){
-                              echo '<option value=' . $i->tag . '>' . $i->tag . ' - ' . $i->name . '</option>';
+                              echo '<option value=' . $i->Tag . '>' . $i->Tag . ' - ' . $i->Name . '</option>';
                           }
                           ?>
                       </select>
@@ -581,7 +581,7 @@ if (typeof window.DX_WATERFALL_FIELD_MAP === 'undefined') {
 
                         <?php
                         foreach($iota as $i){
-                            echo '<option value=' . $i->tag . '>' . $i->tag . ' - ' . $i->name . '</option>';
+                            echo '<option value=' . $i->Tag . '>' . $i->Tag . ' - ' . $i->Name . '</option>';
                         }
                         ?>
 

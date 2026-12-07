@@ -100,7 +100,7 @@ class Countychecker extends CI_Controller {
 				$this->loadCountyDatasets();
 			}
 
-			$gridsquare = $qso->col_gridsquare;
+			$gridsquare = $qso->COL_GRIDSQUARE;
 
 			// Check cache first - avoid redundant gridsquare->county conversions
 			if (!isset($this->gridsquareCache[$gridsquare])) {
@@ -111,9 +111,9 @@ class Countychecker extends CI_Controller {
 
 			// COL_CNTY is "STATE,COUNTY" (ADIF); fall back to COL_STATE when
 			// the county was logged without the state prefix.
-			$parts = explode(',', (string)$qso->col_cnty, 2);
+			$parts = explode(',', (string)$qso->COL_CNTY, 2);
 			$logged_county = trim($parts[count($parts) - 1]);
-			$logged_state = strtoupper(trim(count($parts) == 2 ? $parts[0] : (string)$qso->col_state));
+			$logged_state = strtoupper(trim(count($parts) == 2 ? $parts[0] : (string)$qso->COL_STATE));
 
 			// Gridsquare invalid or resolved to water/nowhere with a county polygon
 			if ($derived['county'] === null) {
@@ -137,21 +137,21 @@ class Countychecker extends CI_Controller {
 					break;
 				}
 				$result[] = [
-					'id' => $qso->col_primary_key,
-					'qso_date' => $qso->col_time_on,
-					'callsign' => $qso->col_call,
+					'id' => $qso->COL_PRIMARY_KEY,
+					'qso_date' => $qso->COL_TIME_ON,
+					'callsign' => $qso->COL_CALL,
 					'station_profile' => $qso->station_profile_name,
-					'gridsquare' => $qso->col_gridsquare,
-					'band' => $qso->col_band,
+					'gridsquare' => $qso->COL_GRIDSQUARE,
+					'band' => $qso->COL_BAND,
 					'logged_state' => $logged_state,
 					'logged_county' => $logged_county,
 					'derived_state' => $county['state'],
 					'derived_county' => $county['county'],
 					'lotw_lastupload' => $qso->lastupload,
-					'qsl_rcvd' => $qso->col_qsl_rcvd,
-					'qslrdate' => $qso->col_qslrdate,
-					'lotw_rcvd' => $qso->col_lotw_qsl_rcvd,
-					'lotwrdate' => $qso->col_lotw_qslrdate,
+					'qsl_rcvd' => $qso->COL_QSL_RCVD,
+					'qslrdate' => $qso->COL_QSLRDATE,
+					'lotw_rcvd' => $qso->COL_LOTW_QSL_RCVD,
+					'lotwrdate' => $qso->COL_LOTW_QSLRDATE,
 				];
 			}
 		}

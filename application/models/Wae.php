@@ -122,12 +122,12 @@ class WAE extends CI_Model {
 
 		foreach ($waeData as $wae) {
 			// Skip if this band is not in our requested bands list
-			if (!isset($validBands[$wae->col_band])) {
+			if (!isset($validBands[$wae->COL_BAND])) {
 				continue;
 			}
 
 			// Use region only if it's a valid WAE region, otherwise use DXCC
-			$entityKey = (!empty($wae->col_region) && in_array($wae->col_region, $this->validWaeRegions)) ? $wae->col_region : (string)$wae->dxcc;
+			$entityKey = (!empty($wae->COL_REGION) && in_array($wae->COL_REGION, $this->validWaeRegions)) ? $wae->COL_REGION : (string)$wae->dxcc;
 
 			// Track worked status for this entity
 			if (!isset($entityWorkedStatus[$entityKey])) {
@@ -160,22 +160,22 @@ class WAE extends CI_Model {
 			}
 
 			if ($isConfirmed) {
-				$dxccMatrix[$entityKey][$wae->col_band] = '<div class="bg-success awardsBgSuccess" additional_successinfo=">C<"><a href=\'javascript:displayContacts("'.$entityKey.'","'. $wae->col_band . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","'. $postdata['mode'] . '","WAE","'.$qsl.'","'.$postdata['dateFrom'].'","'.$postdata['dateTo'].'")\'>'.$confirmationLetters.'</a></div>';
+				$dxccMatrix[$entityKey][$wae->COL_BAND] = '<div class="bg-success awardsBgSuccess" additional_successinfo=">C<"><a href=\'javascript:displayContacts("'.$entityKey.'","'. $wae->COL_BAND . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","'. $postdata['mode'] . '","WAE","'.$qsl.'","'.$postdata['dateFrom'].'","'.$postdata['dateTo'].'")\'>'.$confirmationLetters.'</a></div>';
 				// Track confirmed entities for summary
-				if (!isset($confirmedEntities[$wae->col_band][$entityKey])) {
-					$confirmedEntities[$wae->col_band][$entityKey] = true;
-					$summary['confirmed'][$wae->col_band]++;
+				if (!isset($confirmedEntities[$wae->COL_BAND][$entityKey])) {
+					$confirmedEntities[$wae->COL_BAND][$entityKey] = true;
+					$summary['confirmed'][$wae->COL_BAND]++;
 				}
 			} else {
 				if ($postdata['worked'] != NULL) {
-					$dxccMatrix[$entityKey][$wae->col_band] = '<div class="bg-danger awardsBgWarning" ><a href=\'javascript:displayContacts("'.$entityKey.'","'. $wae->col_band . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","'. $postdata['mode'] . '","WAE", "", "'.$postdata['dateFrom'].'", "'.$postdata['dateTo'].'")\'>W</a></div>';
+					$dxccMatrix[$entityKey][$wae->COL_BAND] = '<div class="bg-danger awardsBgWarning" ><a href=\'javascript:displayContacts("'.$entityKey.'","'. $wae->COL_BAND . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","'. $postdata['mode'] . '","WAE", "", "'.$postdata['dateFrom'].'", "'.$postdata['dateTo'].'")\'>W</a></div>';
 				}
 			}
 
 			// Track worked entities for summary
-			if (!isset($workedEntities[$wae->col_band][$entityKey])) {
-				$workedEntities[$wae->col_band][$entityKey] = true;
-				$summary['worked'][$wae->col_band]++;
+			if (!isset($workedEntities[$wae->COL_BAND][$entityKey])) {
+				$workedEntities[$wae->COL_BAND][$entityKey] = true;
+				$summary['worked'][$wae->COL_BAND]++;
 			}
 		}
 
@@ -188,7 +188,7 @@ class WAE extends CI_Model {
 				}
 
 				// Use region only if it's a valid WAE region, otherwise use DXCC
-				$entityKey = (!empty($wae->col_region) && in_array($wae->col_region, $this->validWaeRegions)) ? $wae->col_region : (string)$wae->dxcc;
+				$entityKey = (!empty($wae->COL_REGION) && in_array($wae->COL_REGION, $this->validWaeRegions)) ? $wae->COL_REGION : (string)$wae->dxcc;
 
 				// Track worked status for this entity
 				if (!isset($entityWorkedStatus[$entityKey])) {
@@ -312,46 +312,46 @@ class WAE extends CI_Model {
 	function getWaeData($location_list, $postdata) {
 		$bindings = [];
 		$sql = "SELECT
-					COALESCE(thcv.col_region, CAST(thcv.col_dxcc AS CHAR)) as entity_key,
-					thcv.col_dxcc as dxcc,
-					thcv.col_region,
-					thcv.col_band,
-					MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-					MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-					MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+					COALESCE(thcv.COL_REGION, CAST(thcv.COL_DXCC AS CHAR)) as entity_key,
+					thcv.COL_DXCC as dxcc,
+					thcv.COL_REGION,
+					thcv.COL_BAND,
+					MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+					MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+					MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 					MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 					MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 				FROM " . $this->config->item('table_name') . " thcv
-				JOIN dxcc_entities d ON thcv.col_dxcc = d.adif
+				JOIN dxcc_entities d ON thcv.COL_DXCC = d.adif
 				WHERE station_id IN (" . $location_list . ")";
 
 		// Filter for European DXCC entities and WAE regions
-		$sql .= " AND thcv.col_dxcc IN (" . $this->eucountries . ") AND d.end IS NULL";
+		$sql .= " AND thcv.COL_DXCC IN (" . $this->eucountries . ") AND d.end IS NULL";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
 		// Date filters
 		if ($postdata['dateFrom'] != NULL) {
-			$sql .= " AND thcv.col_time_on >= ?";
+			$sql .= " AND thcv.COL_TIME_ON >= ?";
 			$bindings[] = $postdata['dateFrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateTo'] != NULL) {
-			$sql .= " AND thcv.col_time_on <= ?";
+			$sql .= " AND thcv.COL_TIME_ON <= ?";
 			$bindings[] = $postdata['dateTo'] . ' 23:59:59';
 		}
 
-		$sql .= " AND (thcv.col_prop_mode != 'SAT' or thcv.col_prop_mode is NULL)";
+		$sql .= " AND (thcv.COL_PROP_MODE != 'SAT' or thcv.COL_PROP_MODE is NULL)";
 
 		// Orbit filter
 		$sql .= $this->addOrbitToQuery($postdata, $bindings);
 
-		$sql .= " GROUP BY COALESCE(thcv.col_region, CAST(thcv.col_dxcc AS CHAR)), thcv.col_dxcc, thcv.col_region, thcv.col_band";
+		$sql .= " GROUP BY COALESCE(thcv.COL_REGION, CAST(thcv.COL_DXCC AS CHAR)), thcv.COL_DXCC, thcv.COL_REGION, thcv.COL_BAND";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -360,53 +360,53 @@ class WAE extends CI_Model {
 	function getWaeDataSat($location_list, $postdata) {
 		$bindings = [];
 		$sql = "SELECT
-					COALESCE(thcv.col_region, CAST(thcv.col_dxcc AS CHAR)) as entity_key,
-					thcv.col_dxcc as dxcc,
-					thcv.col_region,
-					'SAT' as col_band,
-					MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-					MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-					MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+					COALESCE(thcv.COL_REGION, CAST(thcv.COL_DXCC AS CHAR)) as entity_key,
+					thcv.COL_DXCC as dxcc,
+					thcv.COL_REGION,
+					'SAT' as COL_BAND,
+					MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+					MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+					MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 					MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 					MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 				FROM " . $this->config->item('table_name') . " thcv
-				JOIN dxcc_entities d ON thcv.col_dxcc = d.adif
+				JOIN dxcc_entities d ON thcv.COL_DXCC = d.adif
 				LEFT JOIN satellite ON thcv.COL_SAT_NAME = satellite.name
 				WHERE station_id IN (" . $location_list . ")";
 
 		// Filter for European DXCC entities and WAE regions
-		$sql .= " AND thcv.col_dxcc IN (" . $this->eucountries . ") AND d.end IS NULL";
+		$sql .= " AND thcv.COL_DXCC IN (" . $this->eucountries . ") AND d.end IS NULL";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
 		// Date filters
 		if ($postdata['dateFrom'] != NULL) {
-			$sql .= " AND thcv.col_time_on >= ?";
+			$sql .= " AND thcv.COL_TIME_ON >= ?";
 			$bindings[] = $postdata['dateFrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateTo'] != NULL) {
-			$sql .= " AND thcv.col_time_on <= ?";
+			$sql .= " AND thcv.COL_TIME_ON <= ?";
 			$bindings[] = $postdata['dateTo'] . ' 23:59:59';
 		}
 
 		// Satellite filter
 		if ($postdata['sat'] != 'All') {
-			$sql .= " AND thcv.col_sat_name = ?";
+			$sql .= " AND thcv.COL_SAT_NAME = ?";
 			$bindings[] = $postdata['sat'];
 		}
 
 		// Orbit filter
 		$sql .= $this->addOrbitToQuery($postdata, $bindings);
 
-		$sql .= " AND thcv.col_prop_mode = 'SAT'";
+		$sql .= " AND thcv.COL_PROP_MODE = 'SAT'";
 
-		$sql .= " GROUP BY COALESCE(thcv.col_region, CAST(thcv.col_dxcc AS CHAR)), thcv.col_dxcc, thcv.col_region";
+		$sql .= " GROUP BY COALESCE(thcv.COL_REGION, CAST(thcv.COL_DXCC AS CHAR)), thcv.COL_DXCC, thcv.COL_REGION";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -430,35 +430,35 @@ class WAE extends CI_Model {
 			from dxcc_entities";
 
 		if ($postdata['notworked'] == NULL) {
-			$sql .= " join (select col_dxcc, col_region from " . $this->config->item('table_name') . " thcv
+			$sql .= " join (select COL_DXCC, COL_REGION from " . $this->config->item('table_name') . " thcv
 			LEFT JOIN satellite on thcv.COL_SAT_NAME = satellite.name
 						where station_id in (" . $location_list . ")";
-			$sql .= " and col_dxcc in ( ". $this->eucountries . ") and coalesce(col_region, '') = ''";
+			$sql .= " and COL_DXCC in ( ". $this->eucountries . ") and coalesce(COL_REGION, '') = ''";
 
 			if ($postdata['band'] != 'All') {
 				if ($postdata['band'] == 'SAT') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$bindings[] = $postdata['band'];
 					if ($postdata['sat'] != 'All') {
-						$sql .= " and col_sat_name = ?";
+						$sql .= " and COL_SAT_NAME = ?";
 						$bindings[] = $postdata['sat'];
 					}
 				} else {
-					$sql .= " and (col_prop_mode !='SAT' or col_prop_mode is NULL)";
-					$sql .= " and col_band = ?";
+					$sql .= " and (COL_PROP_MODE !='SAT' or COL_PROP_MODE is NULL)";
+					$sql .= " and COL_BAND = ?";
 					$bindings[] = $postdata['band'];
 				}
 			}
 
 			if ($postdata['mode'] != 'All') {
-				$sql .= " and (col_mode = ? or col_submode = ?)";
+				$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 				$bindings[] = $postdata['mode'];
 				$bindings[] = $postdata['mode'];
 			}
 
 			$sql .= $this->addOrbitToQuery($postdata, $bindings);
 
-			$sql .= ' group by col_dxcc, col_region) x on dxcc_entities.adif = x.col_dxcc';
+			$sql .= ' group by COL_DXCC, COL_REGION) x on dxcc_entities.adif = x.COL_DXCC';
 		}
 
 		$sql .= " where 1 = 1";

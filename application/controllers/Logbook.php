@@ -1192,9 +1192,9 @@ class Logbook extends CI_Controller {
 			dxcc_entities.name
 			FROM ".$this->config->item('table_name')." qsos
 			JOIN `station_profile` ON `station_profile`.`station_id` = qsos.`station_id`
-			LEFT OUTER JOIN `dxcc_entities` ON qsos.`col_dxcc` = `dxcc_entities`.`adif`
-			LEFT OUTER JOIN `lotw_users` ON `lotw_users`.`callsign` = qsos.`col_call`
-			LEFT OUTER JOIN satellite ON qsos.col_prop_mode='SAT' and qsos.COL_SAT_NAME = COALESCE(NULLIF(satellite.name, ''), NULLIF(satellite.displayname, ''))
+			LEFT OUTER JOIN `dxcc_entities` ON qsos.`COL_DXCC` = `dxcc_entities`.`adif`
+			LEFT OUTER JOIN `lotw_users` ON `lotw_users`.`callsign` = qsos.`COL_CALL`
+			LEFT OUTER JOIN satellite ON qsos.COL_PROP_MODE='SAT' and qsos.COL_SAT_NAME = COALESCE(NULLIF(satellite.name, ''), NULLIF(satellite.displayname, ''))
 			WHERE ( qsos.COL_CALL LIKE ? ESCAPE '!' OR qsos.COL_GRIDSQUARE LIKE ? ESCAPE '!' OR qsos.COL_VUCC_GRIDS LIKE ? ESCAPE '!')
 			AND station_profile.user_id = ?
 			" . $stationsactivelogonly_sql . "
@@ -1241,7 +1241,7 @@ class Logbook extends CI_Controller {
 		$binding = array();
 		$sql = 'select COL_CALL, COL_MODE, COL_SUBMODE, station_callsign, COL_SAT_NAME, COL_BAND, COL_TIME_ON, lotw_users.lastupload from ' . $this->config->item('table_name') .
 			' join station_profile on ' . $this->config->item('table_name') . '.station_id = station_profile.station_id
-			join lotw_users on ' . $this->config->item('table_name') . '.col_call = lotw_users.callsign
+			join lotw_users on ' . $this->config->item('table_name') . '.COL_CALL = lotw_users.callsign
 			where ' . $this->config->item('table_name') .'.station_id in ('. $location_list . ')';
 
 		if ($clean_station_id != 'All') {
@@ -1283,9 +1283,9 @@ class Logbook extends CI_Controller {
 
 		$location_list = "'".implode("','",$station_ids)."'";
 
-		$sql = 'select *, (select group_concat(distinct cqzone order by cqzone) from dxcc_master where countrycode = thcv.col_dxcc and cqzone <> \'\' order by cqzone asc) as correctcqzone from ' . $this->config->item('table_name') .
+		$sql = 'select *, (select group_concat(distinct CQZone order by CQZone) from dxcc_master where CountryCode = thcv.COL_DXCC and CQZone <> \'\' order by CQZone asc) as correctcqzone from ' . $this->config->item('table_name') .
 		' thcv join station_profile on thcv.station_id = station_profile.station_id where thcv.station_id in ('. $location_list . ')
-		and not exists (select 1 from dxcc_master where countrycode = thcv.col_dxcc and cqzone = col_cqz) and col_dxcc > 0
+		and not exists (select 1 from dxcc_master where CountryCode = thcv.COL_DXCC and CQZone = COL_CQZ) and COL_DXCC > 0
 		';
 
 		$params = [];
@@ -1295,7 +1295,7 @@ class Logbook extends CI_Controller {
 			$params[] = $clean_station_id;
 		}
 
-		$sql .= " order by thcv.col_time_on desc
+		$sql .= " order by thcv.COL_TIME_ON desc
 		limit 5000";
 
 		$query = $this->db->query($sql, $params);
@@ -1329,9 +1329,9 @@ class Logbook extends CI_Controller {
 
 		$location_list = "'".implode("','",$station_ids)."'";
 
-		$sql = "select *, (select group_concat(distinct ituzone order by ituzone) from dxcc_master where countrycode = thcv.col_dxcc and ituzone <> '' order by ituzone asc) as correctituzone from " . $this->config->item('table_name') .
+		$sql = "select *, (select group_concat(distinct ITUZone order by ITUZone) from dxcc_master where CountryCode = thcv.COL_DXCC and ITUZone <> '' order by ITUZone asc) as correctituzone from " . $this->config->item('table_name') .
 		" thcv join station_profile on thcv.station_id = station_profile.station_id where thcv.station_id in (". $location_list . ")
-		and not exists (select 1 from dxcc_master where countrycode = thcv.col_dxcc and ituzone = col_ituz) and col_dxcc > 0
+		and not exists (select 1 from dxcc_master where CountryCode = thcv.COL_DXCC and ITUZone = COL_ITUZ) and COL_DXCC > 0
 		";
 
 		$params = [];
@@ -1341,7 +1341,7 @@ class Logbook extends CI_Controller {
 			$params[] = $clean_station_id;
 		}
 
-		$sql .= " order by thcv.col_time_on desc
+		$sql .= " order by thcv.COL_TIME_ON desc
 		limit 5000";
 
 		$query = $this->db->query($sql, $params);

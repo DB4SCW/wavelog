@@ -130,7 +130,7 @@ class DXCC extends CI_Model {
 
 		foreach ($dxccData as $dxcc) {
 			// Skip if this band is not in our requested bands list
-			if (!isset($validBands[$dxcc->col_band])) {
+			if (!isset($validBands[$dxcc->COL_BAND])) {
 				continue;
 			}
 
@@ -165,39 +165,39 @@ class DXCC extends CI_Model {
 			}
 
 			if ($isConfirmed) {
-				$dxccMatrix[$dxcc->dxcc][$dxcc->col_band] = '<div class="bg-success awardsBgSuccess" additional_successinfo=">C<"><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->col_band . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","' . $postdata['mode'] . '","DXCC2","'.$qsl.'","'.$postdata['dateFrom'].'","'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>'.$confirmationLetters.'</a></div>';
+				$dxccMatrix[$dxcc->dxcc][$dxcc->COL_BAND] = '<div class="bg-success awardsBgSuccess" additional_successinfo=">C<"><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->COL_BAND . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","' . $postdata['mode'] . '","DXCC2","'.$qsl.'","'.$postdata['dateFrom'].'","'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>'.$confirmationLetters.'</a></div>';
 				// Track confirmed DXCCs for summary
-				if (!isset($confirmedDxccs[$dxcc->col_band][$dxcc->dxcc])) {
-					$confirmedDxccs[$dxcc->col_band][$dxcc->dxcc] = true;
-					$summary['confirmed'][$dxcc->col_band]++;
+				if (!isset($confirmedDxccs[$dxcc->COL_BAND][$dxcc->dxcc])) {
+					$confirmedDxccs[$dxcc->COL_BAND][$dxcc->dxcc] = true;
+					$summary['confirmed'][$dxcc->COL_BAND]++;
 					$summary['confirmed']['Slots']++;
 
 					// Track by continent
 					if (isset($dxccContinentLookup[$dxcc->dxcc])) {
 						$continent = $dxccContinentLookup[$dxcc->dxcc];
-						if (!isset($continentCounters['confirmed'][$continent][$dxcc->col_band][$dxcc->dxcc])) {
-							$continentCounters['confirmed'][$continent][$dxcc->col_band][$dxcc->dxcc] = true;
+						if (!isset($continentCounters['confirmed'][$continent][$dxcc->COL_BAND][$dxcc->dxcc])) {
+							$continentCounters['confirmed'][$continent][$dxcc->COL_BAND][$dxcc->dxcc] = true;
 						}
 					}
 
 				}
 			} else {
 				if ($postdata['worked'] != NULL) {
-					$dxccMatrix[$dxcc->dxcc][$dxcc->col_band] = '<div class="bg-danger awardsBgWarning" ><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->col_band . '","'. $postdata['sat'] . '","' . $postdata['orbit'] . '","'. $postdata['mode'] . '","DXCC2", "", "'.$postdata['dateFrom'].'", "'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>W</a></div>';
+					$dxccMatrix[$dxcc->dxcc][$dxcc->COL_BAND] = '<div class="bg-danger awardsBgWarning" ><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->COL_BAND . '","'. $postdata['sat'] . '","' . $postdata['orbit'] . '","'. $postdata['mode'] . '","DXCC2", "", "'.$postdata['dateFrom'].'", "'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>W</a></div>';
 				}
 			}
 
 			// Track worked DXCCs for summary
-			if (!isset($workedDxccs[$dxcc->col_band][$dxcc->dxcc])) {
-				$workedDxccs[$dxcc->col_band][$dxcc->dxcc] = true;
-				$summary['worked'][$dxcc->col_band]++;
+			if (!isset($workedDxccs[$dxcc->COL_BAND][$dxcc->dxcc])) {
+				$workedDxccs[$dxcc->COL_BAND][$dxcc->dxcc] = true;
+				$summary['worked'][$dxcc->COL_BAND]++;
 				$summary['worked']['Slots']++;
 
 				// Track by continent
 				if (isset($dxccContinentLookup[$dxcc->dxcc])) {
 					$continent = $dxccContinentLookup[$dxcc->dxcc];
-					if (!isset($continentCounters['worked'][$continent][$dxcc->col_band][$dxcc->dxcc])) {
-						$continentCounters['worked'][$continent][$dxcc->col_band][$dxcc->dxcc] = true;
+					if (!isset($continentCounters['worked'][$continent][$dxcc->COL_BAND][$dxcc->dxcc])) {
+						$continentCounters['worked'][$continent][$dxcc->COL_BAND][$dxcc->dxcc] = true;
 					}
 				}
 
@@ -207,7 +207,7 @@ class DXCC extends CI_Model {
 		if ($postdata['band'] == 'SAT') {
 			foreach ($dxccDataSat as $dxcc) {
 				// Skip if this band is not in our requested bands list
-				if (!isset($validBands[$dxcc->col_band])) {
+				if (!isset($validBands[$dxcc->COL_BAND])) {
 					continue;
 				}
 
@@ -245,36 +245,36 @@ class DXCC extends CI_Model {
 				}
 
 				if ($isConfirmed) {
-					$dxccMatrix[$dxccKey][$dxcc->col_band] = '<div class="bg-success awardsBgSuccess" additional_successinfo=">C<"><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->col_band . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","' . $postdata['mode'] . '","DXCC2","'.$qsl.'","'.$postdata['dateFrom'].'","'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>'.$confirmationLetters.'</a></div>';
+					$dxccMatrix[$dxccKey][$dxcc->COL_BAND] = '<div class="bg-success awardsBgSuccess" additional_successinfo=">C<"><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->COL_BAND . '","'. $postdata['sat'] . '","'. $postdata['orbit'] . '","' . $postdata['mode'] . '","DXCC2","'.$qsl.'","'.$postdata['dateFrom'].'","'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>'.$confirmationLetters.'</a></div>';
 					// Track confirmed DXCCs for summary
-					if (!isset($confirmedDxccs[$dxcc->col_band][$dxccKey])) {
-						$confirmedDxccs[$dxcc->col_band][$dxccKey] = true;
-						$summary['confirmed'][$dxcc->col_band]++;
+					if (!isset($confirmedDxccs[$dxcc->COL_BAND][$dxccKey])) {
+						$confirmedDxccs[$dxcc->COL_BAND][$dxccKey] = true;
+						$summary['confirmed'][$dxcc->COL_BAND]++;
 
 						// Track by continent
 						if (isset($dxccContinentLookup[$dxccKey])) {
 							$continent = $dxccContinentLookup[$dxccKey];
-							if (!isset($continentCounters['confirmed'][$continent][$dxcc->col_band][$dxccKey])) {
-								$continentCounters['confirmed'][$continent][$dxcc->col_band][$dxccKey] = true;
+							if (!isset($continentCounters['confirmed'][$continent][$dxcc->COL_BAND][$dxccKey])) {
+								$continentCounters['confirmed'][$continent][$dxcc->COL_BAND][$dxccKey] = true;
 							}
 						}
 					}
 				} else {
 					if ($postdata['worked'] != NULL) {
-						$dxccMatrix[$dxccKey][$dxcc->col_band] = '<div class="bg-danger awardsBgWarning" ><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->col_band . '","'. $postdata['sat'] . '","' . $postdata['orbit'] . '","'. $postdata['mode'] . '","DXCC2", "", "'.$postdata['dateFrom'].'", "'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>W</a></div>';
+						$dxccMatrix[$dxccKey][$dxcc->COL_BAND] = '<div class="bg-danger awardsBgWarning" ><a href=\'javascript:displayContacts("'.$dxcc->dxcc.'","'. $dxcc->COL_BAND . '","'. $postdata['sat'] . '","' . $postdata['orbit'] . '","'. $postdata['mode'] . '","DXCC2", "", "'.$postdata['dateFrom'].'", "'.$postdata['dateTo'].'","'.$postdata['prop_mode'].'")\'>W</a></div>';
 					}
 				}
 
 				// Track worked DXCCs for summary
-				if (!isset($workedDxccs[$dxcc->col_band][$dxccKey])) {
-					$workedDxccs[$dxcc->col_band][$dxccKey] = true;
-					$summary['worked'][$dxcc->col_band]++;
+				if (!isset($workedDxccs[$dxcc->COL_BAND][$dxccKey])) {
+					$workedDxccs[$dxcc->COL_BAND][$dxccKey] = true;
+					$summary['worked'][$dxcc->COL_BAND]++;
 
 					// Track by continent
 					if (isset($dxccContinentLookup[$dxccKey])) {
 						$continent = $dxccContinentLookup[$dxccKey];
-						if (!isset($continentCounters['worked'][$continent][$dxcc->col_band][$dxccKey])) {
-							$continentCounters['worked'][$continent][$dxcc->col_band][$dxccKey] = true;
+						if (!isset($continentCounters['worked'][$continent][$dxcc->COL_BAND][$dxccKey])) {
+							$continentCounters['worked'][$continent][$dxcc->COL_BAND][$dxccKey] = true;
 						}
 					}
 
@@ -459,35 +459,35 @@ class DXCC extends CI_Model {
 	 */
 	function getDxccData($location_list, $postdata) {
 		$bindings = [];
-		$sql = "SELECT thcv.col_dxcc as dxcc, thcv.col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_DXCC as dxcc, thcv.COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
-		join dxcc_entities on thcv.col_dxcc = dxcc_entities.adif
-		WHERE station_id IN (" . $location_list . ") AND thcv.col_dxcc > 0";
+		join dxcc_entities on thcv.COL_DXCC = dxcc_entities.adif
+		WHERE station_id IN (" . $location_list . ") AND thcv.COL_DXCC > 0";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
 		// Date filters
 		if ($postdata['dateFrom'] != NULL) {
-			$sql .= " AND thcv.col_time_on >= ?";
+			$sql .= " AND thcv.COL_TIME_ON >= ?";
 			$bindings[] = $postdata['dateFrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateTo'] != NULL) {
-			$sql .= " AND thcv.col_time_on <= ?";
+			$sql .= " AND thcv.COL_TIME_ON <= ?";
 			$bindings[] = $postdata['dateTo'] . ' 23:59:59';
 		}
 
-		$sql .= " and (thcv.col_prop_mode != 'SAT' or thcv.col_prop_mode is NULL)";
+		$sql .= " and (thcv.COL_PROP_MODE != 'SAT' or thcv.COL_PROP_MODE is NULL)";
 		$sql .= $this->addPropModeToQuery($postdata, $bindings);
 
 		// Continent filters
@@ -495,10 +495,10 @@ class DXCC extends CI_Model {
 
 		// Deleted DXCC filter
 		if ($postdata['includedeleted'] == NULL) {
-			$sql .= " AND (SELECT end FROM dxcc_entities d WHERE d.adif = thcv.col_dxcc) IS NULL";
+			$sql .= " AND (SELECT end FROM dxcc_entities d WHERE d.adif = thcv.COL_DXCC) IS NULL";
 		}
 
-		$sql .= " GROUP BY thcv.col_dxcc, thcv.col_band";
+		$sql .= " GROUP BY thcv.COL_DXCC, thcv.COL_BAND";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -506,38 +506,38 @@ class DXCC extends CI_Model {
 
 	function getDxccDataSat($location_list, $postdata) {
 		$bindings = [];
-		$sql = "SELECT thcv.col_dxcc as dxcc, 'SAT' as col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_DXCC as dxcc, 'SAT' as COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
-		join dxcc_entities on thcv.col_dxcc = dxcc_entities.adif
+		join dxcc_entities on thcv.COL_DXCC = dxcc_entities.adif
 		LEFT JOIN satellite on thcv.COL_SAT_NAME = satellite.name
-		WHERE station_id IN (" . $location_list . ") AND thcv.col_dxcc > 0";
+		WHERE station_id IN (" . $location_list . ") AND thcv.COL_DXCC > 0";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
 		// Date filters
 		if ($postdata['dateFrom'] != NULL) {
-			$sql .= " AND thcv.col_time_on >= ?";
+			$sql .= " AND thcv.COL_TIME_ON >= ?";
 			$bindings[] = $postdata['dateFrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateTo'] != NULL) {
-			$sql .= " AND thcv.col_time_on <= ?";
+			$sql .= " AND thcv.COL_TIME_ON <= ?";
 			$bindings[] = $postdata['dateTo'] . ' 23:59:59';
 		}
 
 		// Satellite filter
 		if ($postdata['sat'] != 'All') {
-			$sql .= " AND thcv.col_sat_name = ?";
+			$sql .= " AND thcv.COL_SAT_NAME = ?";
 			$bindings[] = $postdata['sat'];
 		}
 
@@ -549,13 +549,13 @@ class DXCC extends CI_Model {
 
 		// Deleted DXCC filter
 		if ($postdata['includedeleted'] == NULL) {
-			$sql .= " AND (SELECT end FROM dxcc_entities d WHERE d.adif = thcv.col_dxcc) IS NULL";
+			$sql .= " AND (SELECT end FROM dxcc_entities d WHERE d.adif = thcv.COL_DXCC) IS NULL";
 		}
 
-		$sql .= " and col_prop_mode = 'SAT'";
+		$sql .= " and COL_PROP_MODE = 'SAT'";
 		$sql .= $this->addPropModeToQuery($postdata, $bindings);
 
-		$sql .= " GROUP BY thcv.col_dxcc";
+		$sql .= " GROUP BY thcv.COL_DXCC";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -570,13 +570,13 @@ class DXCC extends CI_Model {
 		// Build confirmation condition
 		$confirmationConditions = [];
 		if (isset($postdata['qsl']) && $postdata['qsl'] == 1) {
-			$confirmationConditions[] = 'thcv.col_qsl_rcvd = \'Y\'';
+			$confirmationConditions[] = 'thcv.COL_QSL_RCVD = \'Y\'';
 		}
 		if (isset($postdata['lotw']) && $postdata['lotw'] == 1) {
-			$confirmationConditions[] = 'thcv.col_lotw_qsl_rcvd = \'Y\'';
+			$confirmationConditions[] = 'thcv.COL_LOTW_QSL_RCVD = \'Y\'';
 		}
 		if (isset($postdata['eqsl']) && $postdata['eqsl'] == 1) {
-			$confirmationConditions[] = 'thcv.col_eqsl_qsl_rcvd = \'Y\'';
+			$confirmationConditions[] = 'thcv.COL_EQSL_QSL_RCVD = \'Y\'';
 		}
 		if (isset($postdata['qrz']) && $postdata['qrz'] == 1) {
 			$confirmationConditions[] = 'thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS = \'Y\'';
@@ -589,45 +589,45 @@ class DXCC extends CI_Model {
 
 		// Base SQL - get unique DXCC counts per mode with confirmation status
 		$sql = "SELECT
-			COALESCE(NULLIF(thcv.col_submode, ''), thcv.col_mode) as mode,
-			COUNT(DISTINCT thcv.col_dxcc) as worked_count,
-			COUNT(DISTINCT CASE WHEN $confirmedCondition THEN thcv.col_dxcc END) as confirmed_count
+			COALESCE(NULLIF(thcv.COL_SUBMODE, ''), thcv.COL_MODE) as mode,
+			COUNT(DISTINCT thcv.COL_DXCC) as worked_count,
+			COUNT(DISTINCT CASE WHEN $confirmedCondition THEN thcv.COL_DXCC END) as confirmed_count
 		FROM " . $this->config->item('table_name') . " thcv
 		LEFT JOIN satellite ON thcv.COL_SAT_NAME = satellite.name
-		WHERE station_id IN (" . $location_list . ") AND thcv.col_dxcc > 0";
+		WHERE station_id IN (" . $location_list . ") AND thcv.COL_DXCC > 0";
 
 		// Mode filter
 		if ($postdata['mode'] != 'All') {
-			$sql .= " AND (thcv.col_mode = ? OR thcv.col_submode = ?)";
+			$sql .= " AND (thcv.COL_MODE = ? OR thcv.COL_SUBMODE = ?)";
 			$bindings[] = $postdata['mode'];
 			$bindings[] = $postdata['mode'];
 		}
 
 		// Date filters
 		if ($postdata['dateFrom'] != NULL) {
-			$sql .= " AND thcv.col_time_on >= ?";
+			$sql .= " AND thcv.COL_TIME_ON >= ?";
 			$bindings[] = $postdata['dateFrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateTo'] != NULL) {
-			$sql .= " AND thcv.col_time_on <= ?";
+			$sql .= " AND thcv.COL_TIME_ON <= ?";
 			$bindings[] = $postdata['dateTo'] . ' 23:59:59';
 		}
 
 		// Satellite filter
 		if ($postdata['band'] == 'SAT') {
-			$sql .= " AND thcv.col_prop_mode = 'SAT'";
+			$sql .= " AND thcv.COL_PROP_MODE = 'SAT'";
 			if ($postdata['sat'] != 'All') {
-				$sql .= " AND thcv.col_sat_name = ?";
+				$sql .= " AND thcv.COL_SAT_NAME = ?";
 				$bindings[] = $postdata['sat'];
 			}
 			$sql .= $this->addOrbitToQuery($postdata, $bindings);
 		} else if ($postdata['band'] != 'All') {
-			$sql .= " AND (thcv.col_prop_mode != 'SAT' OR thcv.col_prop_mode IS NULL)";
-			$sql .= " AND thcv.col_band = ?";
+			$sql .= " AND (thcv.COL_PROP_MODE != 'SAT' OR thcv.COL_PROP_MODE IS NULL)";
+			$sql .= " AND thcv.COL_BAND = ?";
 			$bindings[] = $postdata['band'];
 		} else {
-			$sql .= " AND (thcv.col_prop_mode != 'SAT' OR thcv.col_prop_mode IS NULL)";
+			$sql .= " AND (thcv.COL_PROP_MODE != 'SAT' OR thcv.COL_PROP_MODE IS NULL)";
 		}
 
 		// Continent filters
@@ -636,7 +636,7 @@ class DXCC extends CI_Model {
 
 		// Deleted DXCC filter
 		if ($postdata['includedeleted'] == NULL) {
-			$sql .= " AND (SELECT end FROM dxcc_entities d WHERE d.adif = thcv.col_dxcc) IS NULL";
+			$sql .= " AND (SELECT end FROM dxcc_entities d WHERE d.adif = thcv.COL_DXCC) IS NULL";
 		}
 
 		$sql .= " GROUP BY 1";
@@ -661,39 +661,39 @@ class DXCC extends CI_Model {
 			from dxcc_entities";
 
 		if ($postdata['notworked'] == NULL) {
-			$sql .= " join (select col_dxcc from " . $this->config->item('table_name') . " thcv
+			$sql .= " join (select COL_DXCC from " . $this->config->item('table_name') . " thcv
 			LEFT JOIN satellite on thcv.COL_SAT_NAME = satellite.name
-			where station_id in (" . $location_list . ") and col_dxcc > 0";
+			where station_id in (" . $location_list . ") and COL_DXCC > 0";
 
 			if ($postdata['band'] != 'All') {
 				if ($postdata['band'] == 'SAT') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$bindings[]=$postdata['band'];
 					if ($postdata['sat'] != 'All') {
-						$sql .= " and col_sat_name = ?";
+						$sql .= " and COL_SAT_NAME = ?";
 						$bindings[]=$postdata['sat'];
 					}
 				} else {
-					$sql .= " and col_prop_mode !='SAT'";
-					$sql .= " and col_band = ?";
+					$sql .= " and COL_PROP_MODE !='SAT'";
+					$sql .= " and COL_BAND = ?";
 					$bindings[]=$postdata['band'];
 				}
 			} else {
-				$sql.=" and (col_prop_mode != 'SAT' or col_prop_mode is null)";
+				$sql.=" and (COL_PROP_MODE != 'SAT' or COL_PROP_MODE is null)";
 			}
 
 			if ($postdata['dateFrom'] != NULL) {
-				$sql .= " and col_time_on >= ?";
+				$sql .= " and COL_TIME_ON >= ?";
 				$bindings[]=$postdata['dateFrom'] . ' 00:00:00';
 			}
 
 			if ($postdata['dateTo'] != NULL) {
-				$sql .= " and col_time_on <= ?";
+				$sql .= " and COL_TIME_ON <= ?";
 				$bindings[]=$postdata['dateTo'] . ' 23:59:59';
 			}
 
 			if ($postdata['mode'] != 'All') {
-				$sql .= " and (col_mode = ? or col_submode = ?)";
+				$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 				$bindings[]=$postdata['mode'];
 				$bindings[]=$postdata['mode'];
 			}
@@ -701,7 +701,7 @@ class DXCC extends CI_Model {
 			$sql .= $this->addOrbitToQuery($postdata, $bindings);
 			$sql .= $this->addPropModeToQuery($postdata, $bindings, '');
 
-			$sql .= ' group by col_dxcc) x on dxcc_entities.adif = x.col_dxcc';
+			$sql .= ' group by COL_DXCC) x on dxcc_entities.adif = x.COL_DXCC';
 		}
 
 		$sql .= " where 1 = 1";
@@ -776,7 +776,7 @@ class DXCC extends CI_Model {
 	function addPropModeToQuery($postdata,&$binding, $col_prefix = 'thcv.') {
 		$sql = '';
 		if (isset($postdata['prop_mode']) && $postdata['prop_mode'] != 'All' && $postdata['prop_mode'] != '') {
-			$sql .= ' AND ' . $col_prefix . 'col_prop_mode = ?';
+			$sql .= ' AND ' . $col_prefix . 'COL_PROP_MODE = ?';
 			$binding[]=$postdata['prop_mode'];
 		}
 
@@ -1123,7 +1123,7 @@ class DXCC extends CI_Model {
 
 	function getQsos($station_id) {
 		ini_set('memory_limit', '-1');
-		$sql = 'select distinct col_country, col_call, col_dxcc, date(col_time_on) date, station_profile.station_profile_name, col_primary_key, col_gridsquare, col_band
+		$sql = 'select distinct COL_COUNTRY, COL_CALL, COL_DXCC, date(COL_TIME_ON) date, station_profile.station_profile_name, COL_PRIMARY_KEY, COL_GRIDSQUARE, COL_BAND
 			from ' . $this->config->item('table_name') . '
 			join station_profile on ' . $this->config->item('table_name') . '.station_id = station_profile.station_id
 			where station_profile.user_id = ?';

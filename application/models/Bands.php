@@ -251,13 +251,13 @@ class Bands extends CI_Model {
 		$location_list = "'".implode("','",$this->logbooks_locations_array)."'";
 
 		// get all worked sats from database
-		$sql = "SELECT distinct col_sat_name FROM ".$this->config->item('table_name')." WHERE station_id in (" . $location_list . ") and coalesce(col_sat_name, '') <> '' ORDER BY col_sat_name";
+		$sql = "SELECT distinct COL_SAT_NAME FROM ".$this->config->item('table_name')." WHERE station_id in (" . $location_list . ") and coalesce(COL_SAT_NAME, '') <> '' ORDER BY COL_SAT_NAME";
 
 		$data = $this->db->query($sql);
 
 		$worked_sats = array();
 		foreach($data->result() as $row){
-			array_push($worked_sats, $row->col_sat_name);
+			array_push($worked_sats, $row->COL_SAT_NAME);
 		}
 
 		return $worked_sats;

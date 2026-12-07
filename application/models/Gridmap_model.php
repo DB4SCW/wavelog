@@ -22,43 +22,43 @@ class Gridmap_model extends CI_Model {
 			.$location_list.') AND COL_GRIDSQUARE != ""';
 
 		if ($call != '' && $call != '*') {
-			$sql .= " and col_call = ?";
+			$sql .= " and COL_CALL = ?";
 			$binding[] = $call;
 		}
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ? ";
+				$sql .= " and COL_PROP_MODE = ? ";
 				$binding[] = $band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$binding[] = $sat;
 				}
 			} else {
 				if ($propagation == 'None') {
-					$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+					$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 				} elseif ($propagation == 'NoSAT') {
-					$sql .= " and col_prop_mode != 'SAT'";
+					$sql .= " and COL_PROP_MODE != 'SAT'";
 				} elseif ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$binding[] = $propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		} else {
 			if ($propagation == 'None') {
-				$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+				$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 			} elseif ($propagation == 'NoSAT') {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 			} elseif ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
@@ -69,12 +69,12 @@ class Gridmap_model extends CI_Model {
 		}
 
 		if ($datefrom != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$binding[] = $datefrom . ' 00:00:00';
 		}
 
 		if ($dateto != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$binding[] = $dateto . ' 23:59:59';
 		}
 
@@ -109,54 +109,54 @@ class Gridmap_model extends CI_Model {
 			.$location_list.') AND COL_GRIDSQUARE != ""';
 
 		if ($call != '' && $call != '*') {
-			$sql .= " and col_call = ?";
+			$sql .= " and COL_CALL = ?";
 			$binding[] = $call;
 		}
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$binding[] = $sat;
 				}
 			} else {
 				if ($propagation == 'None') {
-					$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+					$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 				} elseif ($propagation == 'NoSAT') {
-					$sql .= " and col_prop_mode != 'SAT'";
+					$sql .= " and COL_PROP_MODE != 'SAT'";
 				} elseif ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$binding[] = $propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		} else {
 			if ($propagation == 'None') {
-				$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+				$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 			} elseif ($propagation == 'NoSAT') {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 			} elseif ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
 
 		if ($datefrom != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$binding[] = $datefrom . ' 00:00:00';
 		}
 
 		if ($dateto != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$binding[] = $dateto . ' 23:59:59';
 		}
 
@@ -192,54 +192,54 @@ class Gridmap_model extends CI_Model {
 			.$location_list.') AND COL_VUCC_GRIDS != ""';
 
 		if ($call != '' && $call != '*') {
-			$sql .= " and col_call = ?";
+			$sql .= " and COL_CALL = ?";
 			$binding[] = $call;
 		}
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$binding[] = $sat;
 				}
 			} else {
 				if ($propagation == 'None') {
-					$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+					$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 				} elseif ($propagation == 'NoSAT') {
-					$sql .= " and col_prop_mode != 'SAT'";
+					$sql .= " and COL_PROP_MODE != 'SAT'";
 				} elseif ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$binding[] = $propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		} else {
 			if ($propagation == 'None') {
-				$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+				$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 			} elseif ($propagation == 'NoSAT') {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 			} elseif ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
 
 		if ($datefrom != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$binding[] = $datefrom . ' 00:00:00';
 		}
 
 		if ($dateto != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$binding[] = $dateto . ' 23:59:59';
 		}
 
@@ -269,53 +269,53 @@ class Gridmap_model extends CI_Model {
 			.$location_list.') AND COL_VUCC_GRIDS != ""';
 
 		if ($call != '' && $call != '*') {
-			$sql .= " and col_call = ?";
+			$sql .= " and COL_CALL = ?";
 			$binding[] = $call;
 		}
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$binding[] = $sat;
 				}
 			} else {
 				if ($propagation == 'None') {
-					$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+					$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 				} elseif ($propagation == 'NoSAT') {
-					$sql .= " and col_prop_mode != 'SAT'";
+					$sql .= " and COL_PROP_MODE != 'SAT'";
 				} elseif ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$binding[] = $propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		} else {
 			if ($propagation == 'None') {
-				$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+				$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 			} elseif ($propagation == 'NoSAT') {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 			} elseif ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $propagation;
 			}
 		}
 
 		if ($datefrom != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$binding[] = $datefrom . ' 00:00:00';
 		}
 
 		if ($dateto != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$binding[] = $dateto . ' 23:59:59';
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
@@ -334,19 +334,19 @@ class Gridmap_model extends CI_Model {
 	function addQslToQuery($qsl, $lotw, $eqsl, $qrz) {
 		$sql = '';
 		if ($lotw == "true") {
-			$sql .= " or col_lotw_qsl_rcvd = 'Y'";
+			$sql .= " or COL_LOTW_QSL_RCVD = 'Y'";
 		}
 
 		if ($qsl == "true") {
-			$sql .= " or col_qsl_rcvd = 'Y'";
+			$sql .= " or COL_QSL_RCVD = 'Y'";
 		}
 
 		if ($eqsl == "true") {
-			$sql .= " or col_eqsl_qsl_rcvd = 'Y'";
+			$sql .= " or COL_EQSL_QSL_RCVD = 'Y'";
 		}
 
 		if ($qrz == "true") {
-			$sql .= " or col_qrzcom_qso_download_status = 'Y'";
+			$sql .= " or COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y'";
 		}
 
 		if ($sql != '') {

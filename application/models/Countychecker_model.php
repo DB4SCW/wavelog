@@ -13,14 +13,14 @@ class Countychecker_model extends CI_Model {
 	 * @return \Generator Yields one stdClass per QSO (see db_unbuffered_rows())
 	 */
 	public function getQsos($station_id, $county_dxccs) {
-		$sql = 'select col_call, col_dxcc, col_state, col_cnty, col_time_on, station_profile.station_profile_name, col_primary_key, col_gridsquare, col_band,
-				col_qsl_rcvd, col_qslrdate, col_lotw_qsl_rcvd, col_lotw_qslrdate, lotw_users.lastupload
+		$sql = 'select COL_CALL, COL_DXCC, COL_STATE, COL_CNTY, COL_TIME_ON, station_profile.station_profile_name, COL_PRIMARY_KEY, COL_GRIDSQUARE, COL_BAND,
+				COL_QSL_RCVD, COL_QSLRDATE, COL_LOTW_QSL_RCVD, COL_LOTW_QSLRDATE, lotw_users.lastupload
 			from ' . $this->config->item('table_name') . '
 			join station_profile on ' . $this->config->item('table_name') . '.station_id = station_profile.station_id
-			left outer join lotw_users on lotw_users.callsign = ' . $this->config->item('table_name') . '.col_call
+			left outer join lotw_users on lotw_users.callsign = ' . $this->config->item('table_name') . '.COL_CALL
 			where station_profile.user_id = ?
-			and length(col_gridsquare) >= 6
-			and col_dxcc in (' . implode(',', $county_dxccs) . ')';
+			and length(COL_GRIDSQUARE) >= 6
+			and COL_DXCC in (' . implode(',', $county_dxccs) . ')';
 		$params[] = $this->session->userdata('user_id');
 
 		if ($station_id && is_numeric($station_id)) {
@@ -28,7 +28,7 @@ class Countychecker_model extends CI_Model {
 			$params[] = $station_id;
 		}
 
-		$sql .= ' order by station_profile.station_profile_name asc, col_time_on desc';
+		$sql .= ' order by station_profile.station_profile_name asc, COL_TIME_ON desc';
 
 		$this->load->helper('db');
 		return db_unbuffered_rows($sql, $params);

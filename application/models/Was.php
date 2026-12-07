@@ -36,7 +36,7 @@ class was extends CI_Model {
 			if ($postdata['worked'] != NULL) {
 				$wasBand = $this->getWasWorked($location_list, $band, $postdata);
 				foreach ($wasBand as $line) {
-					$state = $this->normalizeState($line->col_state); // DC counts as MD
+					$state = $this->normalizeState($line->COL_STATE); // DC counts as MD
 					$bandWas[$state][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $state . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAS", "")\'>W</a></div>';
 					$states[$state]['count']++;
 				}
@@ -44,7 +44,7 @@ class was extends CI_Model {
 			if ($postdata['confirmed'] != NULL) {
 				$wasBand = $this->getWasConfirmed($location_list, $band, $postdata);
 				foreach ($wasBand as $line) {
-					$state = $this->normalizeState($line->col_state); // DC counts as MD
+					$state = $this->normalizeState($line->COL_STATE); // DC counts as MD
 					$bandWas[$state][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $state . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAS", "'.$qsl.'")\'>C</a></div>';
 					$states[$state]['count']++;
 				}
@@ -55,7 +55,7 @@ class was extends CI_Model {
 		if ($postdata['worked'] == NULL) {
 			$wasBand = $this->getWasWorked($location_list, $postdata['band'], $postdata);
 			foreach ($wasBand as $line) {
-				unset($bandWas[$line->col_state]);
+				unset($bandWas[$line->COL_STATE]);
 			}
 		}
 
@@ -63,7 +63,7 @@ class was extends CI_Model {
 		if ($postdata['confirmed'] == NULL) {
 			$wasBand = $this->getWasConfirmed($location_list, $postdata['band'], $postdata);
 			foreach ($wasBand as $line) {
-				unset($bandWas[$line->col_state]);
+				unset($bandWas[$line->COL_STATE]);
 			}
 		}
 
@@ -115,11 +115,11 @@ class was extends CI_Model {
 	function getSummaryByBand($band, $postdata, $location_list) {
 		$bindings=[];
 		// DC is combined with MD, so we use CASE to normalize
-		$sql = "SELECT count(distinct CASE WHEN thcv.col_state = 'DC' THEN 'MD' ELSE thcv.col_state END) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct CASE WHEN thcv.COL_STATE = 'DC' THEN 'MD' ELSE thcv.COL_STATE END) as count FROM " . $this->config->item('table_name') . " thcv";
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[]=$band;
 		} else if ($band == 'All') {
 			$this->load->model('bands');
@@ -128,16 +128,16 @@ class was extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")" .
-				" and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")" .
+				" and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -152,11 +152,11 @@ class was extends CI_Model {
 	function getSummaryByBandConfirmed($band, $postdata, $location_list) {
 		$bindings=[];
 		// DC is combined with MD, so we use CASE to normalize
-		$sql = "SELECT count(distinct CASE WHEN thcv.col_state = 'DC' THEN 'MD' ELSE thcv.col_state END) as count FROM " . $this->config->item('table_name') . " thcv";
+		$sql = "SELECT count(distinct CASE WHEN thcv.COL_STATE = 'DC' THEN 'MD' ELSE thcv.COL_STATE END) as count FROM " . $this->config->item('table_name') . " thcv";
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[]=$band;
 		} else if ($band == 'All') {
 			$this->load->model('bands');
@@ -165,16 +165,16 @@ class was extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")" .
-				" and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")" .
+				" and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -194,11 +194,11 @@ class was extends CI_Model {
 	 */
 	function getWasWorked($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -209,10 +209,10 @@ class was extends CI_Model {
 
 		$sql .= " and not exists (select 1 from ". $this->config->item('table_name') .
 			" where station_id in (". $location_list . ")" .
-			" and col_state = thcv.col_state";
+			" and COL_STATE = thcv.COL_STATE";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -236,11 +236,11 @@ class was extends CI_Model {
 	 */
 	function getWasConfirmed($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct col_state FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}

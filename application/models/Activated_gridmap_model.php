@@ -21,29 +21,29 @@ class Activated_gridmap_model extends CI_Model {
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$bindings[]=$sat;
 				}
 			} else {
 				if ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$bindings[]=$propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$bindings[]=$band;
 			}
 		} else {
 			if ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$mode;
 			$bindings[]=$mode;
 		}
@@ -73,29 +73,29 @@ class Activated_gridmap_model extends CI_Model {
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$bindings[]=$sat;
 				}
 			} else {
 				if ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$bindings[]=$propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$bindings[]=$band;
 			}
 		} else {
 			if ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$mode;
 			$bindings[]=$mode;
 		}
@@ -124,29 +124,29 @@ class Activated_gridmap_model extends CI_Model {
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$bindings[]=$sat;
 				}
 			} else {
 				if ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$bindings[]=$propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$bindings[]=$band;
 			}
 		} else {
 			if ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$mode;
 			$bindings[]=$mode;
 		}
@@ -178,29 +178,29 @@ class Activated_gridmap_model extends CI_Model {
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$bindings[]=$sat;
 				}
 			} else {
 				if ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$bindings[]=$propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$bindings[]=$band;
 			}
 		} else {
 			if ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[]=$propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$mode;
 			$bindings[]=$mode;
 		}
@@ -217,19 +217,19 @@ class Activated_gridmap_model extends CI_Model {
 	function addQslToQuery($qsl, $lotw, $eqsl, $qrz) {
 		$sql = '';
 		if ($lotw == "true") {
-			$sql .= " or col_lotw_qsl_sent = 'Y'";
+			$sql .= " or COL_LOTW_QSL_SENT = 'Y'";
 		}
 
 		if ($qsl == "true") {
-			$sql .= " or col_qsl_sent = 'Y'";
+			$sql .= " or COL_QSL_SENT = 'Y'";
 		}
 
 		if ($eqsl == "true") {
-			$sql .= " or col_eqsl_qsl_sent = 'Y'";
+			$sql .= " or COL_EQSL_QSL_SENT = 'Y'";
 		}
 
 		if ($qrz == "true") {
-			$sql .= " or col_qrzcom_qso_upload_status = 'Y'";
+			$sql .= " or COL_QRZCOM_QSO_UPLOAD_STATUS = 'Y'";
 		}
 		if ($sql != '') {
 			$sql='and (1=0 '.$sql.')';

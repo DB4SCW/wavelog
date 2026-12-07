@@ -109,10 +109,10 @@ if (!function_exists('clubaccess_filter_qso_ids')) {
 		$operator_callsign = $CI->session->userdata('operator_callsign');
 		$user_id = $CI->session->userdata('user_id');
 
-		$sql = "SELECT t.col_primary_key AS id"
+		$sql = "SELECT t.COL_PRIMARY_KEY AS id"
 			. " FROM " . $CI->config->item('table_name') . " t"
 			. " JOIN station_profile s ON t.station_id = s.station_id"
-			. " WHERE t.col_primary_key IN ? AND s.user_id = ? AND t.COL_OPERATOR = ?";
+			. " WHERE t.COL_PRIMARY_KEY IN ? AND s.user_id = ? AND t.COL_OPERATOR = ?";
 
 		$result = $CI->db->query($sql, [array_values($ids), $user_id, $operator_callsign])->result();
 

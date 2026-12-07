@@ -107,11 +107,11 @@
 		}
 
 		foreach ($modeunique as $mode) {
-			//if ($mode->col_submode == null) {
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				$modegrids[$mode->col_mode] = $mode->grids;
+			//if ($mode->COL_SUBMODE == null) {
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				$modegrids[$mode->COL_MODE] = $mode->grids;
 			} else {
-				$modegrids[$mode->col_submode] = $mode->grids;
+				$modegrids[$mode->COL_SUBMODE] = $mode->grids;
 			}
 		}
 
@@ -119,11 +119,11 @@
 		$workedQso = $this->getUniqueSatGrids($dateFrom, $dateTo);
 
 		foreach ($workedQso as $line) {
-			//if ($line->col_submode == null) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoView [$line->sat] [$line->col_mode] = $line->grids;
+			//if ($line->COL_SUBMODE == null) {
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoView [$line->sat] [$line->COL_MODE] = $line->grids;
 			} else {
-				$qsoView [$line->sat] [$line->col_submode] = $line->grids;
+				$qsoView [$line->sat] [$line->COL_SUBMODE] = $line->grids;
 			}
 		}
 
@@ -161,11 +161,11 @@
 		}
 
 		foreach ($modeunique as $mode) {
-			//if ($mode->col_submode == null) {
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				$modecalls[$mode->col_mode] = $mode->calls;
+			//if ($mode->COL_SUBMODE == null) {
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				$modecalls[$mode->COL_MODE] = $mode->calls;
 			} else {
-				$modecalls[$mode->col_submode] = $mode->calls;
+				$modecalls[$mode->COL_SUBMODE] = $mode->calls;
 			}
 		}
 
@@ -173,11 +173,11 @@
 		$workedQso = $this->getUniqueSatCallsigns($dateFrom, $dateTo);
 
 		foreach ($workedQso as $line) {
-			//if ($line->col_submode == null) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoView [$line->sat] [$line->col_mode] = $line->calls;
+			//if ($line->COL_SUBMODE == null) {
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoView [$line->sat] [$line->COL_MODE] = $line->calls;
 			} else {
-				$qsoView [$line->sat] [$line->col_submode] = $line->calls;
+				$qsoView [$line->sat] [$line->COL_SUBMODE] = $line->calls;
 			}
 		}
 
@@ -218,11 +218,11 @@
 		}
 
 		foreach ($modeunique as $mode) {
-			//if ($mode->col_submode == null) {
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				$modecalls[$mode->col_mode] = $mode->calls;
+			//if ($mode->COL_SUBMODE == null) {
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				$modecalls[$mode->COL_MODE] = $mode->calls;
 			} else {
-				$modecalls[$mode->col_submode] = $mode->calls;
+				$modecalls[$mode->COL_SUBMODE] = $mode->calls;
 			}
 		}
 
@@ -230,11 +230,11 @@
 		$workedQso = $this->getUniqueCallsigns($dateFrom, $dateTo);
 
 		foreach ($workedQso as $line) {
-			//if ($line->col_submode == null) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoView [$line->col_mode]  [$line->band] = $line->calls;
+			//if ($line->COL_SUBMODE == null) {
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoView [$line->COL_MODE]  [$line->band] = $line->calls;
 			} else {
-				$qsoView [$line->col_submode]  [$line->band] = $line->calls;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] = $line->calls;
 			}
 		}
 
@@ -255,9 +255,9 @@
 		}
 
 		// Select required columns without aggregation
-		$this->db->select('distinct col_gridsquare, col_vucc_grids, upper(col_sat_name) as sat', FALSE);
-		$this->db->where('col_prop_mode', 'SAT');
-		$this->db->where('coalesce(col_sat_name,"") != ""');
+		$this->db->select('distinct COL_GRIDSQUARE, COL_VUCC_GRIDS, upper(COL_SAT_NAME) as sat', FALSE);
+		$this->db->where('COL_PROP_MODE', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
 
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
@@ -276,16 +276,16 @@
 			}
 
 			// Process col_gridsquare
-			if (!empty($row->col_gridsquare)) {
-				$grid = strtoupper(substr(trim($row->col_gridsquare), 0, 4));
+			if (!empty($row->COL_GRIDSQUARE)) {
+				$grid = strtoupper(substr(trim($row->COL_GRIDSQUARE), 0, 4));
 				if ($grid !== '') {
 					$satGrids[$sat][$grid] = true;
 				}
 			}
 
 			// Process col_vucc_grids: comma-separated
-			if (!empty($row->col_vucc_grids)) {
-				$vuccParts = explode(',', $row->col_vucc_grids);
+			if (!empty($row->COL_VUCC_GRIDS)) {
+				$vuccParts = explode(',', $row->COL_VUCC_GRIDS);
 				foreach ($vuccParts as $part) {
 					$grid = strtoupper(substr(trim($part), 0, 4));
 					if ($grid !== '') {
@@ -317,12 +317,12 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls, upper(col_sat_name) as sat', FALSE);
-		$this->db->where('col_prop_mode', 'SAT');
-		$this->db->where('coalesce(col_sat_name,"") != ""');
+		$this->db->select('count(distinct COL_CALL) as calls, upper(COL_SAT_NAME) as sat', FALSE);
+		$this->db->where('COL_PROP_MODE', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('upper(col_sat_name)');
+		$this->db->group_by('upper(COL_SAT_NAME)');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -340,14 +340,14 @@
 
 		$this->db->distinct();
 		$this->db->select([
-			'col_gridsquare',
-			'col_vucc_grids',
-			'upper(col_sat_name) AS sat',
-			'col_mode',
-			'coalesce(col_submode, "") AS col_submode'
+			'COL_GRIDSQUARE',
+			'COL_VUCC_GRIDS',
+			'upper(COL_SAT_NAME) AS sat',
+			'COL_MODE',
+			'coalesce(COL_SUBMODE, "") AS COL_SUBMODE'
 		], FALSE);
-		$this->db->where('col_prop_mode', 'SAT');
-		$this->db->where('coalesce(col_sat_name,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
 
@@ -357,18 +357,18 @@
 		$comboGrids = [];
 
 		foreach($rows as $row) {
-			$key = $row->sat.'|'.$row->col_mode.'|'.$row->col_submode;
+			$key = $row->sat.'|'.$row->COL_MODE.'|'.$row->COL_SUBMODE;
 			if(!isset($comboGrids[$key])) {
 				$comboGrids[$key] = [];
 			}
 
-			if(!empty($row->col_gridsquare)) {
-				$grid = strtoupper(substr(trim($row->col_gridsquare), 0, 4));
+			if(!empty($row->COL_GRIDSQUARE)) {
+				$grid = strtoupper(substr(trim($row->COL_GRIDSQUARE), 0, 4));
 				if($grid) $comboGrids[$key][$grid] = true;
 			}
 
-			if(!empty($row->col_vucc_grids)) {
-				$grids = explode(',', $row->col_vucc_grids);
+			if(!empty($row->COL_VUCC_GRIDS)) {
+				$grids = explode(',', $row->COL_VUCC_GRIDS);
 				foreach($grids as $vuccgrid) {
 					$grid = strtoupper(substr(trim($vuccgrid), 0, 4));
 					if($grid) $comboGrids[$key][$grid] = true;
@@ -401,12 +401,12 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls, upper(col_sat_name) as sat, col_mode, coalesce(col_submode, "") col_submode', FALSE);
-		$this->db->where('col_prop_mode', 'SAT');
-		$this->db->where('coalesce(col_sat_name,"") != ""');
+		$this->db->select('count(distinct COL_CALL) as calls, upper(COL_SAT_NAME) as sat, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
+		$this->db->where('COL_PROP_MODE', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('upper(col_sat_name), col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('upper(COL_SAT_NAME), COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -423,10 +423,10 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls, lower(col_band) as band, col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('count(distinct COL_CALL) as calls, lower(COL_BAND) as band, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('lower(col_band), col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('lower(COL_BAND), COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -443,10 +443,10 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls, col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('count(distinct COL_CALL) as calls, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -463,12 +463,12 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct substr(col_gridsquare,1,4)) as grids, col_mode, coalesce(col_submode, "") col_submode', FALSE);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->select('count(distinct substr(COL_GRIDSQUARE,1,4)) as grids, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -485,12 +485,12 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls, col_mode, coalesce(col_submode, "") col_submode', FALSE);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->select('count(distinct COL_CALL) as calls, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -507,10 +507,10 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls, col_band as band', FALSE);
+		$this->db->select('count(distinct COL_CALL) as calls, COL_BAND as band', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('col_band');
+		$this->db->group_by('COL_BAND');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -525,10 +525,10 @@
 			return null;
 		}
 
-		$this->db->select('distinct col_gridsquare, col_vucc_grids', FALSE);
+		$this->db->select('distinct COL_GRIDSQUARE, COL_VUCC_GRIDS', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->db->where_in('station_id', $logbooks_locations_array);
 
 		$query = $this->db->get($this->config->item('table_name'));
@@ -537,14 +537,14 @@
 		$uniqueGrids = [];
 
 		foreach ($rows as $row) {
-			if (!empty($row->col_gridsquare)) {
-				$grid = strtoupper(substr(trim($row->col_gridsquare), 0, 4));
+			if (!empty($row->COL_GRIDSQUARE)) {
+				$grid = strtoupper(substr(trim($row->COL_GRIDSQUARE), 0, 4));
 				if ($grid !== '') {
 					$uniqueGrids[$grid] = true;
 				}
 			}
-			if (!empty($row->col_vucc_grids)) {
-				$grids = explode(',', $row->col_vucc_grids);
+			if (!empty($row->COL_VUCC_GRIDS)) {
+				$grids = explode(',', $row->COL_VUCC_GRIDS);
 				foreach ($grids as $g) {
 					$grid = strtoupper(substr(trim($g), 0, 4));
 					if ($grid !== '') {
@@ -567,10 +567,10 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls', FALSE);
+		$this->db->select('count(distinct COL_CALL) as calls', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->db->where_in('station_id', $logbooks_locations_array);
 
 		$query = $this->db->get($this->config->item('table_name'));
@@ -588,7 +588,7 @@
 
 		$bands = array();
 
-		$this->db->select('count(distinct col_call) as calls', FALSE);
+		$this->db->select('count(distinct COL_CALL) as calls', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
 
@@ -621,12 +621,12 @@
 		// Populating array with worked
 		$workedQso = $this->modeSatQso($dateFrom, $dateTo);
 		foreach ($workedQso as $line) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoView [$line->sat] [$line->col_mode] = $line->count;
-				$modetotal[$line->col_mode] += $line->count;
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoView [$line->sat] [$line->COL_MODE] = $line->count;
+				$modetotal[$line->COL_MODE] += $line->count;
 			} else {
-				$qsoView [$line->sat] [$line->col_submode] = $line->count;
-				$modetotal[$line->col_submode] += $line->count;
+				$qsoView [$line->sat] [$line->COL_SUBMODE] = $line->count;
+				$modetotal[$line->COL_SUBMODE] += $line->count;
 			}
 			$sattotal[$line->sat] += $line->count;
 		}
@@ -663,12 +663,12 @@
 		// Populating array with worked
 		$workedQso = $this->modeBandQso($dateFrom, $dateTo);
 		foreach ($workedQso as $line) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoView [$line->col_mode]  [$line->band] = $line->count;
-				$modetotal[$line->col_mode] += $line->count;
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoView [$line->COL_MODE]  [$line->band] = $line->count;
+				$modetotal[$line->COL_MODE] += $line->count;
 			} else {
-				$qsoView [$line->col_submode]  [$line->band] = $line->count;
-				$modetotal[$line->col_submode] += $line->count;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] = $line->count;
+				$modetotal[$line->COL_SUBMODE] += $line->count;
 			}
 			$bandtotal[$line->band] += $line->count;
 		}
@@ -709,20 +709,20 @@
 		// Populating array with numbers
 		$workedQso = $this->modeBandQsl($dateFrom, $dateTo);
 		foreach ($workedQso as $line) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoView [$line->col_mode]  [$line->band] ['qso'] = $line->qsos;
-				$qsoView [$line->col_mode]  [$line->band] ['qsl'] = $line->qsl;
-				$qsoView [$line->col_mode]  [$line->band] ['lotw'] = $line->lotw;
-				$qsoView [$line->col_mode]  [$line->band] ['qrz'] = $line->qrz;
-				$qsoView [$line->col_mode]  [$line->band] ['eqsl'] = $line->eqsl;
-				$qsoView [$line->col_mode]  [$line->band] ['clublog'] = $line->clublog;
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoView [$line->COL_MODE]  [$line->band] ['qso'] = $line->qsos;
+				$qsoView [$line->COL_MODE]  [$line->band] ['qsl'] = $line->qsl;
+				$qsoView [$line->COL_MODE]  [$line->band] ['lotw'] = $line->lotw;
+				$qsoView [$line->COL_MODE]  [$line->band] ['qrz'] = $line->qrz;
+				$qsoView [$line->COL_MODE]  [$line->band] ['eqsl'] = $line->eqsl;
+				$qsoView [$line->COL_MODE]  [$line->band] ['clublog'] = $line->clublog;
 			} else {
-				$qsoView [$line->col_submode]  [$line->band] ['qso'] = $line->qsos;
-				$qsoView [$line->col_submode]  [$line->band] ['qsl'] = $line->qsl;
-				$qsoView [$line->col_submode]  [$line->band] ['lotw'] = $line->lotw;
-				$qsoView [$line->col_submode]  [$line->band] ['qrz'] = $line->qrz;
-				$qsoView [$line->col_submode]  [$line->band] ['eqsl'] = $line->eqsl;
-				$qsoView [$line->col_submode]  [$line->band] ['clublog'] = $line->clublog;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] ['qso'] = $line->qsos;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] ['qsl'] = $line->qsl;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] ['lotw'] = $line->lotw;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] ['qrz'] = $line->qrz;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] ['eqsl'] = $line->eqsl;
+				$qsoView [$line->COL_SUBMODE]  [$line->band] ['clublog'] = $line->clublog;
 			}
 		}
 
@@ -741,20 +741,20 @@
 		// Populating array with numbers
 		$workedSatQso = $this->modeSatQsl($dateFrom, $dateTo);
 		foreach ($workedSatQso as $line) {
-			if ($line->col_submode == null || $line->col_submode == "") {
-				$qsoSatView [$line->col_mode]  [$line->sat] ['qso'] = $line->qsos;
-				$qsoSatView [$line->col_mode]  [$line->sat] ['qsl'] = $line->qsl;
-				$qsoSatView [$line->col_mode]  [$line->sat] ['lotw'] = $line->lotw;
-				$qsoSatView [$line->col_mode]  [$line->sat] ['qrz'] = $line->qrz;
-				$qsoSatView [$line->col_mode]  [$line->sat] ['eqsl'] = $line->eqsl;
-				$qsoSatView [$line->col_mode]  [$line->sat] ['clublog'] = $line->clublog;
+			if ($line->COL_SUBMODE == null || $line->COL_SUBMODE == "") {
+				$qsoSatView [$line->COL_MODE]  [$line->sat] ['qso'] = $line->qsos;
+				$qsoSatView [$line->COL_MODE]  [$line->sat] ['qsl'] = $line->qsl;
+				$qsoSatView [$line->COL_MODE]  [$line->sat] ['lotw'] = $line->lotw;
+				$qsoSatView [$line->COL_MODE]  [$line->sat] ['qrz'] = $line->qrz;
+				$qsoSatView [$line->COL_MODE]  [$line->sat] ['eqsl'] = $line->eqsl;
+				$qsoSatView [$line->COL_MODE]  [$line->sat] ['clublog'] = $line->clublog;
 			} else {
-				$qsoSatView [$line->col_submode]  [$line->sat] ['qso'] = $line->qsos;
-				$qsoSatView [$line->col_submode]  [$line->sat] ['qsl'] = $line->qsl;
-				$qsoSatView [$line->col_submode]  [$line->sat] ['lotw'] = $line->lotw;
-				$qsoSatView [$line->col_submode]  [$line->sat] ['qrz'] = $line->qrz;
-				$qsoSatView [$line->col_submode]  [$line->sat] ['eqsl'] = $line->eqsl;
-				$qsoSatView [$line->col_submode]  [$line->sat] ['clublog'] = $line->clublog;
+				$qsoSatView [$line->COL_SUBMODE]  [$line->sat] ['qso'] = $line->qsos;
+				$qsoSatView [$line->COL_SUBMODE]  [$line->sat] ['qsl'] = $line->qsl;
+				$qsoSatView [$line->COL_SUBMODE]  [$line->sat] ['lotw'] = $line->lotw;
+				$qsoSatView [$line->COL_SUBMODE]  [$line->sat] ['qrz'] = $line->qrz;
+				$qsoSatView [$line->COL_SUBMODE]  [$line->sat] ['eqsl'] = $line->eqsl;
+				$qsoSatView [$line->COL_SUBMODE]  [$line->sat] ['clublog'] = $line->clublog;
 			}
 		}
 
@@ -772,7 +772,7 @@
 			return null;
 		}
 
-		$sql = "select lower(col_band) as band, col_mode, coalesce(col_submode, '') col_submode,
+		$sql = "select lower(COL_BAND) as band, COL_MODE, coalesce(COL_SUBMODE, '') COL_SUBMODE,
 				count(1) qsos,
 				count(case when COL_QSL_RCVD='Y' then 1 end) qsl,
 				count(case when COL_EQSL_QSL_RCVD='Y' then 1 end) eqsl,
@@ -789,8 +789,8 @@
 			$sql.=" and COL_TIME_ON <= ? ";
 			$binding[]=$dateTo . ' 23:59:59';
 		}
-		$sql.=" and col_prop_mode <> 'SAT'
-		group by lower(col_band), col_mode, coalesce(col_submode, '')";
+		$sql.=" and COL_PROP_MODE <> 'SAT'
+		group by lower(COL_BAND), COL_MODE, coalesce(COL_SUBMODE, '')";
 
 		$result = $this->db->query($sql,$binding);
 		return $result->result();
@@ -804,7 +804,7 @@
 			return null;
 		}
 
-		$sql = "select upper(col_sat_name) as sat, col_mode, coalesce(col_submode, '') col_submode,
+		$sql = "select upper(COL_SAT_NAME) as sat, COL_MODE, coalesce(COL_SUBMODE, '') COL_SUBMODE,
 				count(1) qsos,
 				count(case when COL_QSL_RCVD='Y' then 1 end) qsl,
 				count(case when COL_EQSL_QSL_RCVD='Y' then 1 end) eqsl,
@@ -821,9 +821,9 @@
 			$sql.=" and COL_TIME_ON <= ? ";
 			$binding[]=$dateTo . ' 23:59:59';
 		}
-		$sql.=" and col_prop_mode = 'SAT'
-		and coalesce(col_sat_name, '') <> ''
-		group by upper(col_sat_name), col_mode, coalesce(col_submode, '')";
+		$sql.=" and COL_PROP_MODE = 'SAT'
+		and coalesce(COL_SAT_NAME, '') <> ''
+		group by upper(COL_SAT_NAME), COL_MODE, coalesce(COL_SUBMODE, '')";
 
 		$result = $this->db->query($sql,$binding);
 		return $result->result();
@@ -839,12 +839,12 @@
 
 		$bands = array();
 
-		$this->db->select('count(1) as count, upper(col_sat_name) as sat, col_mode, coalesce(col_submode, "") col_submode', FALSE);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->select('count(1) as count, upper(COL_SAT_NAME) as sat, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('upper(col_sat_name), col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('upper(COL_SAT_NAME), COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -859,10 +859,10 @@
 			return null;
 		}
 
-		$this->db->select('count(*) as count, lower(col_band) as band, col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('count(*) as count, lower(COL_BAND) as band, COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->group_by('lower(col_band), col_mode, coalesce(col_submode, "")');
+		$this->db->group_by('lower(COL_BAND), COL_MODE, coalesce(COL_SUBMODE, "")');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
@@ -879,10 +879,10 @@
 
 		$sats = array();
 
-		$this->db->select('distinct col_sat_name as satsort, upper(col_sat_name) as sat', FALSE);
+		$this->db->select('distinct COL_SAT_NAME as satsort, upper(COL_SAT_NAME) as sat', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->db->where_in('station_id', $logbooks_locations_array);
 		$this->db->order_by('satsort', 'asc');
 
@@ -904,7 +904,7 @@
 
 		$bands = array();
 
-		$this->db->select('distinct col_band+0 as bandsort, lower(col_band) as band', FALSE);
+		$this->db->select('distinct COL_BAND+0 as bandsort, lower(COL_BAND) as band', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
 		$this->db->order_by('bandsort', 'desc');
@@ -940,20 +940,20 @@
 
 		$modes = array();
 
-		$this->db->select('distinct col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('distinct COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
-		$this->db->where('coalesce(col_sat_name,"") != ""');
-		$this->db->where('col_prop_mode', 'SAT');
+		$this->db->where('coalesce(COL_SAT_NAME,"") != ""');
+		$this->db->where('COL_PROP_MODE', 'SAT');
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->order_by('col_mode, col_submode', 'ASC');
+		$this->db->order_by('COL_MODE, COL_SUBMODE', 'ASC');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
 		foreach($query->result() as $mode){
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				array_push($modes, $mode->col_mode);
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				array_push($modes, $mode->COL_MODE);
 			} else {
-				array_push($modes, $mode->col_submode);
+				array_push($modes, $mode->COL_SUBMODE);
 			}
 		}
 
@@ -970,18 +970,18 @@
 
 		$modes = array();
 
-		$this->db->select('distinct col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('distinct COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->filter_date_range($dateFrom, $dateTo);
 		$this->db->where_in('station_id', $logbooks_locations_array);
-		$this->db->order_by('col_mode, col_submode', 'ASC');
+		$this->db->order_by('COL_MODE, COL_SUBMODE', 'ASC');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
 		foreach($query->result() as $mode){
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				array_push($modes, $mode->col_mode);
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				array_push($modes, $mode->COL_MODE);
 			} else {
-				array_push($modes, $mode->col_submode);
+				array_push($modes, $mode->COL_SUBMODE);
 			}
 		}
 
@@ -1018,7 +1018,7 @@
 
 		$sql = "SELECT count(*) qsos, round(COL_ANT_EL) elevation FROM ".$this->config->item('table_name')."
 		LEFT JOIN satellite ON satellite.name = ".$this->config->item('table_name').".COL_SAT_NAME
-		where station_id in (" . implode(',',$logbooks_locations_array) . ") and coalesce(col_ant_el, '') <> ''";
+		where station_id in (" . implode(',',$logbooks_locations_array) . ") and coalesce(COL_ANT_EL, '') <> ''";
 		$sql.=" $where";		// must be appended before the date clauses -- its bindings were pushed onto $binding first
 		if (!empty($dateFrom)) {
 			$sql.=" and COL_TIME_ON >= ? ";
@@ -1029,7 +1029,7 @@
 			$binding[]=$dateTo . ' 23:59:59';
 		}
 		$sql.="
-		group by round(col_ant_el)
+		group by round(COL_ANT_EL)
 		order by elevation asc";
 
 		$result = $this->db->query($sql, $binding);
@@ -1080,7 +1080,7 @@
 		FROM ".$this->config->item('table_name')."
 		LEFT JOIN satellite ON satellite.name = ".$this->config->item('table_name').".COL_SAT_NAME
 		where station_id in (" . implode(',',$logbooks_locations_array) . ")
-		and coalesce(col_ant_az, '') <> ''";
+		and coalesce(COL_ANT_AZ, '') <> ''";
 		$sql.=" $where";		// must be appended before the date clauses -- its bindings were pushed onto $binding first
 		if (!empty($dateFrom)) {
 			$sql.=" and COL_TIME_ON >= ? ";
@@ -1091,7 +1091,7 @@
 			$binding[]=$dateTo . ' 23:59:59';
 		}
 		$sql.="
-		group by round(col_ant_az)
+		group by round(COL_ANT_AZ)
 		order by azimuth asc";
 
 		$result = $this->db->query($sql, $binding);
@@ -1104,7 +1104,7 @@
 		$this->db->select('*, satellite.displayname AS sat_displayname, satellite.name AS sat_name');
 		$this->db->join('station_profile', 'station_profile.station_id = '.$this->config->item('table_name').'.station_id');
 		$this->db->join('satellite', 'COALESCE(NULLIF(satellite.name, ""), satellite.displayname) = '.$this->config->item('table_name').'.COL_SAT_NAME');
-		$this->db->join('dxcc_entities', $this->config->item('table_name') . '.col_dxcc = dxcc_entities.adif', 'left outer');
+		$this->db->join('dxcc_entities', $this->config->item('table_name') . '.COL_DXCC = dxcc_entities.adif', 'left outer');
 		$this->db->where('COL_SAT_NAME', $sat);
 		if (($mode ?? '') != '') {
 			$this->db->group_start();
@@ -1131,24 +1131,24 @@
 			return null;
 		}
 
-		$sql = "select thcv.col_call, thcv.col_time_on, thcv.col_band, thcv.col_mode, thcv.col_submode, thcv.col_primary_key, thcv.col_vucc_grids, thcv.col_gridsquare, thcv.col_distance, thcv.col_state FROM ". $this->config->item('table_name') . " thcv";
+		$sql = "select thcv.COL_CALL, thcv.COL_TIME_ON, thcv.COL_BAND, thcv.COL_MODE, thcv.COL_SUBMODE, thcv.COL_PRIMARY_KEY, thcv.COL_VUCC_GRIDS, thcv.COL_GRIDSQUARE, thcv.COL_DISTANCE, thcv.COL_STATE FROM ". $this->config->item('table_name') . " thcv";
 
-		$sql .= " join (SELECT col_call, min(col_time_on) firstworked, col_band, min(col_primary_key) qsoid FROM ".$this->config->item('table_name');
+		$sql .= " join (SELECT COL_CALL, min(COL_TIME_ON) firstworked, COL_BAND, min(COL_PRIMARY_KEY) qsoid FROM ".$this->config->item('table_name');
 
-		$sql .= " where station_id in (" . implode(',',$logbooks_locations_array) . ") and col_prop_mode ='EME'";
+		$sql .= " where station_id in (" . implode(',',$logbooks_locations_array) . ") and COL_PROP_MODE ='EME'";
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
 
 		if ($band != 'All') {
-			$sql .= " and col_band = ?";
+			$sql .= " and COL_BAND = ?";
 			$binding[] = $band;
 		}
 
-		$sql .= " group by col_call, col_band order by firstworked) x on thcv.col_primary_key = x.qsoid";
+		$sql .= " group by COL_CALL, COL_BAND order by firstworked) x on thcv.COL_PRIMARY_KEY = x.qsoid";
 
 		$result = $this->db->query($sql, $binding);
 
@@ -1159,19 +1159,19 @@
 
 		$modes = array();
 
-		$this->db->select('distinct col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('distinct COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->db->join('station_profile', 'station_profile.station_id = '.$this->config->item('table_name').'.station_id');
 		$this->db->where('station_profile.user_id', $this->session->userdata('user_id'));
-		$this->db->where($this->config->item('table_name').'.col_prop_mode', 'EME');
-		$this->db->order_by('col_mode, col_submode', 'ASC');
+		$this->db->where($this->config->item('table_name').'.COL_PROP_MODE', 'EME');
+		$this->db->order_by('COL_MODE, COL_SUBMODE', 'ASC');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
 		foreach($query->result() as $mode){
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				array_push($modes, $mode->col_mode);
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				array_push($modes, $mode->COL_MODE);
 			} else {
-				array_push($modes, $mode->col_submode);
+				array_push($modes, $mode->COL_SUBMODE);
 			}
 		}
 

@@ -16,7 +16,7 @@ class Sig extends CI_Model {
 		$bandslots = $this->bands->get_worked_bands('sig');
 
 		$this->db->where_in("station_id", $logbooks_locations_array);
-		$this->db->where_in("col_band", $bandslots);
+		$this->db->where_in("COL_BAND", $bandslots);
 		$this->db->order_by("COL_SIG_INFO", "ASC");
 		$this->db->where('COL_SIG =', $type);
 
@@ -40,11 +40,11 @@ class Sig extends CI_Model {
 
 		$bandslots_list = "'".implode("','",$bandslots)."'";
 
-        $sql = "select col_sig, count(*) qsos, count(distinct col_sig_info) refs from " . $this->config->item('table_name') .
-                " where col_sig <> ''" .
+        $sql = "select COL_SIG, count(*) qsos, count(distinct COL_SIG_INFO) refs from " . $this->config->item('table_name') .
+                " where COL_SIG <> ''" .
                 " and station_id in (" . $location_list . ")" .
-				" and col_band in (" . $bandslots_list . ")" .
-                " group by col_sig";
+				" and COL_BAND in (" . $bandslots_list . ")" .
+                " group by COL_SIG";
 
         $query = $this->db->query($sql);
 

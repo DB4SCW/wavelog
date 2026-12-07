@@ -62,8 +62,8 @@ class Achievements_model extends CI_Model
 
 	private function collect_stats($station_ids) {
 		$table = $this->config->item('table_name');
-		$conf = "($table.col_lotw_qsl_rcvd = 'Y' OR $table.col_qsl_rcvd = 'Y')";
-		$mode_expr = "UPPER(COALESCE(NULLIF($table.col_submode, ''), $table.col_mode))";
+		$conf = "($table.COL_LOTW_QSL_RCVD = 'Y' OR $table.COL_QSL_RCVD = 'Y')";
+		$mode_expr = "UPPER(COALESCE(NULLIF($table.COL_SUBMODE, ''), $table.COL_MODE))";
 
 		// Totals
 		$params = array();
@@ -73,8 +73,8 @@ class Achievements_model extends CI_Model
 
 		// Streak: one row per day with a flag whether any QSO that day is confirmed
 		$params = array();
-		$rows = $this->db->query('SELECT CAST(col_time_on AS DATE) AS d, MAX(' . $conf . ') AS c FROM ' . $table
-			. ' WHERE col_time_on IS NOT NULL AND ' . $this->station_in($station_ids, $params)
+		$rows = $this->db->query('SELECT CAST(COL_TIME_ON AS DATE) AS d, MAX(' . $conf . ') AS c FROM ' . $table
+			. ' WHERE COL_TIME_ON IS NOT NULL AND ' . $this->station_in($station_ids, $params)
 			. ' GROUP BY d ORDER BY d ASC', $params)->result();
 		$days_all = array();
 		$days_conf = array();
@@ -95,7 +95,7 @@ class Achievements_model extends CI_Model
 		// Modes: canonical mode (submode wins), USB/LSB folded into SSB, FT4 into FT8
 		$params = array();
 		$rows = $this->db->query('SELECT ' . $mode_expr . ' AS m, COUNT(*) AS c, COALESCE(SUM(' . $conf . '), 0) AS cc,'
-			. ' MIN(col_time_on) AS f, MIN(CASE WHEN ' . $conf . ' THEN col_time_on END) AS fc FROM ' . $table
+			. ' MIN(COL_TIME_ON) AS f, MIN(CASE WHEN ' . $conf . ' THEN COL_TIME_ON END) AS fc FROM ' . $table
 			. ' WHERE ' . $this->station_in($station_ids, $params) . ' GROUP BY m', $params)->result();
 		$modes = array();
 		foreach ($rows as $row) {
@@ -118,8 +118,8 @@ class Achievements_model extends CI_Model
 
 		// Bands
 		$params = array();
-		$rows = $this->db->query('SELECT col_band AS b, MIN(col_time_on) AS f, MIN(CASE WHEN ' . $conf . ' THEN col_time_on END) AS fc FROM ' . $table
-			. " WHERE col_band IS NOT NULL AND col_band <> '' AND " . $this->station_in($station_ids, $params)
+		$rows = $this->db->query('SELECT COL_BAND AS b, MIN(COL_TIME_ON) AS f, MIN(CASE WHEN ' . $conf . ' THEN COL_TIME_ON END) AS fc FROM ' . $table
+			. " WHERE COL_BAND IS NOT NULL AND COL_BAND <> '' AND " . $this->station_in($station_ids, $params)
 			. ' GROUP BY b', $params)->result();
 		$bands = array();
 		foreach ($rows as $row) {
@@ -134,8 +134,8 @@ class Achievements_model extends CI_Model
 
 		// LoTW (definitionally confirmed, same for both variants)
 		$params = array();
-		$row = $this->db->query('SELECT MIN(col_lotw_qslrdate) AS d FROM ' . $table
-			. " WHERE col_lotw_qsl_rcvd = 'Y' AND " . $this->station_in($station_ids, $params), $params)->row();
+		$row = $this->db->query('SELECT MIN(COL_LOTW_QSLRDATE) AS d FROM ' . $table
+			. " WHERE COL_LOTW_QSL_RCVD = 'Y' AND " . $this->station_in($station_ids, $params), $params)->row();
 		$lotw_date = ($row && $row->d !== null) ? substr($row->d, 0, 10) : null;
 
 		return compact('totals', 'streak', 'nth', 'modes', 'bands', 'sat', 'lotw_date');
@@ -470,11 +470,11 @@ class Achievements_model extends CI_Model
 		}
 
 		$sql = 'SELECT ' . implode(', ', $columns) . ' FROM ('
-			. " SELECT CAST(col_time_on AS DATE) AS d, CASE WHEN $conf THEN 1 ELSE 0 END AS cf,"
-			. ' ROW_NUMBER() OVER (ORDER BY col_time_on, COL_PRIMARY_KEY) AS rn,'
-			. " COUNT(CASE WHEN $conf THEN 1 END) OVER (ORDER BY col_time_on, COL_PRIMARY_KEY ROWS UNBOUNDED PRECEDING) AS cr"
+			. " SELECT CAST(COL_TIME_ON AS DATE) AS d, CASE WHEN $conf THEN 1 ELSE 0 END AS cf,"
+			. ' ROW_NUMBER() OVER (ORDER BY COL_TIME_ON, COL_PRIMARY_KEY) AS rn,'
+			. " COUNT(CASE WHEN $conf THEN 1 END) OVER (ORDER BY COL_TIME_ON, COL_PRIMARY_KEY ROWS UNBOUNDED PRECEDING) AS cr"
 			. ' FROM ' . $table
-			. ' WHERE col_time_on IS NOT NULL AND ' . $this->station_in($station_ids, $params)
+			. ' WHERE COL_TIME_ON IS NOT NULL AND ' . $this->station_in($station_ids, $params)
 			. ') t';
 
 		$row = $this->db->query($sql, $params)->row();
@@ -503,7 +503,7 @@ class Achievements_model extends CI_Model
 	 */
 	private function sat_stats($station_ids, $conf) {
 		$table = $this->config->item('table_name');
-		$mode_expr = "UPPER(COALESCE(NULLIF($table.col_submode, ''), $table.col_mode))";
+		$mode_expr = "UPPER(COALESCE(NULLIF($table.COL_SUBMODE, ''), $table.COL_MODE))";
 		$fm = "$mode_expr = 'FM'";
 		$lin = "$mode_expr IN ('SSB','USB','LSB','CW')";
 		$leo = "satellite.orbit = 'LEO'";
@@ -511,20 +511,20 @@ class Achievements_model extends CI_Model
 
 		$sql = "SELECT
 				COUNT(*) AS total, COALESCE(SUM($conf), 0) AS total_c,
-				SUM(CASE WHEN $fm THEN 1 ELSE 0 END) AS fm_count, MIN(CASE WHEN $fm THEN $table.col_time_on END) AS fm_first,
-				SUM(CASE WHEN $fm AND $conf THEN 1 ELSE 0 END) AS fm_count_c, MIN(CASE WHEN $fm AND $conf THEN $table.col_time_on END) AS fm_first_c,
-				SUM(CASE WHEN $lin THEN 1 ELSE 0 END) AS lin_count, MIN(CASE WHEN $lin THEN $table.col_time_on END) AS lin_first,
-				SUM(CASE WHEN $lin AND $conf THEN 1 ELSE 0 END) AS lin_count_c, MIN(CASE WHEN $lin AND $conf THEN $table.col_time_on END) AS lin_first_c,
-				SUM(CASE WHEN $leo THEN 1 ELSE 0 END) AS leo_count, MIN(CASE WHEN $leo THEN $table.col_time_on END) AS leo_first,
-				SUM(CASE WHEN $leo AND $conf THEN 1 ELSE 0 END) AS leo_count_c, MIN(CASE WHEN $leo AND $conf THEN $table.col_time_on END) AS leo_first_c,
-				COUNT(DISTINCT CASE WHEN $leo THEN $table.col_sat_name END) AS leo_sats,
-				COUNT(DISTINCT CASE WHEN $leo AND $conf THEN $table.col_sat_name END) AS leo_sats_c
+				SUM(CASE WHEN $fm THEN 1 ELSE 0 END) AS fm_count, MIN(CASE WHEN $fm THEN $table.COL_TIME_ON END) AS fm_first,
+				SUM(CASE WHEN $fm AND $conf THEN 1 ELSE 0 END) AS fm_count_c, MIN(CASE WHEN $fm AND $conf THEN $table.COL_TIME_ON END) AS fm_first_c,
+				SUM(CASE WHEN $lin THEN 1 ELSE 0 END) AS lin_count, MIN(CASE WHEN $lin THEN $table.COL_TIME_ON END) AS lin_first,
+				SUM(CASE WHEN $lin AND $conf THEN 1 ELSE 0 END) AS lin_count_c, MIN(CASE WHEN $lin AND $conf THEN $table.COL_TIME_ON END) AS lin_first_c,
+				SUM(CASE WHEN $leo THEN 1 ELSE 0 END) AS leo_count, MIN(CASE WHEN $leo THEN $table.COL_TIME_ON END) AS leo_first,
+				SUM(CASE WHEN $leo AND $conf THEN 1 ELSE 0 END) AS leo_count_c, MIN(CASE WHEN $leo AND $conf THEN $table.COL_TIME_ON END) AS leo_first_c,
+				COUNT(DISTINCT CASE WHEN $leo THEN $table.COL_SAT_NAME END) AS leo_sats,
+				COUNT(DISTINCT CASE WHEN $leo AND $conf THEN $table.COL_SAT_NAME END) AS leo_sats_c
 			FROM $table
 			LEFT OUTER JOIN satellite
-				ON $table.col_prop_mode = 'SAT'
-				AND ($table.col_sat_name = satellite.name
-					OR (satellite.displayname != '' AND $table.col_sat_name = satellite.displayname))
-			WHERE $table.col_prop_mode = 'SAT' AND " . $this->station_in($station_ids, $params);
+				ON $table.COL_PROP_MODE = 'SAT'
+				AND ($table.COL_SAT_NAME = satellite.name
+					OR (satellite.displayname != '' AND $table.COL_SAT_NAME = satellite.displayname))
+			WHERE $table.COL_PROP_MODE = 'SAT' AND " . $this->station_in($station_ids, $params);
 		$row = $this->db->query($sql, $params)->row();
 
 		$make = fn($r, $suffix) => array(
@@ -550,7 +550,7 @@ class Achievements_model extends CI_Model
 	private function fingerprint($station_ids) {
 		$params = array();
 		$sql = 'SELECT COUNT(*) AS c, IFNULL(MAX(COL_PRIMARY_KEY), 0) AS m, IFNULL(SUM(COL_PRIMARY_KEY), 0) AS s,'
-			. " COALESCE(SUM(col_lotw_qsl_rcvd = 'Y'), 0) AS lotw, COALESCE(SUM(col_qsl_rcvd = 'Y'), 0) AS qsl FROM " . $this->config->item('table_name')
+			. " COALESCE(SUM(COL_LOTW_QSL_RCVD = 'Y'), 0) AS lotw, COALESCE(SUM(COL_QSL_RCVD = 'Y'), 0) AS qsl FROM " . $this->config->item('table_name')
 			. ' WHERE ' . $this->station_in($station_ids, $params);
 		$row = $this->db->query($sql, $params)->row();
 		return md5(implode(',', $station_ids) . '|' . $row->c . '|' . $row->m . '|' . $row->s . '|' . $row->lotw . '|' . $row->qsl);

@@ -44,36 +44,36 @@ class WPX extends CI_Model {
 		$bindings = [];
 		$sql = "select count(distinct wpx_prefix) wpxcount from (
 					SELECT
-				col_call,
+				COL_CALL,
 				CASE
 					/* case 1: /digit suffix → handle multi-digit prefixes correctly */
-					WHEN col_call REGEXP '/[0-9]$' THEN
+					WHEN COL_CALL REGEXP '/[0-9]$' THEN
 					CASE
 						/* If prefix has multiple digits, replace the last digit */
-						WHEN SUBSTRING_INDEX(col_call, '/', 1) REGEXP '^[0-9]?[A-Z]{1,3}[0-9]{2,}' THEN
+						WHEN SUBSTRING_INDEX(COL_CALL, '/', 1) REGEXP '^[0-9]?[A-Z]{1,3}[0-9]{2,}' THEN
 						CONCAT(
 							REGEXP_REPLACE(
-							SUBSTRING_INDEX(col_call, '/', 1),
+							SUBSTRING_INDEX(COL_CALL, '/', 1),
 							'^([0-9]?[A-Z]{1,3}[0-9]*)[0-9].*$',
 							CASE
 								WHEN VERSION() LIKE '%MariaDB%' THEN '\\\\1'
 								ELSE '$1'
 							END
 							),
-							SUBSTRING_INDEX(col_call, '/', -1)
+							SUBSTRING_INDEX(COL_CALL, '/', -1)
 						)
 						/* If prefix has single digit, replace it */
 						ELSE
 						CONCAT(
 							REGEXP_REPLACE(
-							SUBSTRING_INDEX(col_call, '/', 1),
+							SUBSTRING_INDEX(COL_CALL, '/', 1),
 							'^([0-9]?[A-Z]{1,3})[0-9].*$',
 							CASE
 								WHEN VERSION() LIKE '%MariaDB%' THEN '\\\\1'
 								ELSE '$1'
 							END
 							),
-							SUBSTRING_INDEX(col_call, '/', -1)
+							SUBSTRING_INDEX(COL_CALL, '/', -1)
 						)
 					END
 
@@ -90,7 +90,7 @@ class WPX extends CI_Model {
 				END AS wpx_prefix
 				FROM (
 				SELECT
-					col_call,
+					COL_CALL,
 					CASE
 					WHEN num_slashes >= 2 THEN left_part
 					WHEN num_slashes = 1 AND NOT (call_raw REGEXP '/[0-9]$') THEN
@@ -103,21 +103,21 @@ class WPX extends CI_Model {
 					END AS call_core
 				FROM (
 					SELECT
-					col_call,
-					UPPER(TRIM(col_call)) AS call_raw,
-					(LENGTH(UPPER(TRIM(col_call))) - LENGTH(REPLACE(UPPER(TRIM(col_call)), '/', ''))) AS num_slashes,
-					SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1) AS left_part,
-					SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1) AS right_part,
-					(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1) REGEXP '[0-9]') AS left_has_digit,
-					(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1) REGEXP '[0-9]') AS right_has_digit,
-					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1)) <= 3) AS left_short,
-					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1)) <= 3) AS right_short
+					COL_CALL,
+					UPPER(TRIM(COL_CALL)) AS call_raw,
+					(LENGTH(UPPER(TRIM(COL_CALL))) - LENGTH(REPLACE(UPPER(TRIM(COL_CALL)), '/', ''))) AS num_slashes,
+					SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1) AS left_part,
+					SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1) AS right_part,
+					(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1) REGEXP '[0-9]') AS left_has_digit,
+					(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1) REGEXP '[0-9]') AS right_has_digit,
+					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1)) <= 3) AS left_short,
+					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1)) <= 3) AS right_short
 					FROM ".$this->config->item('table_name')." thcv
 					left join satellite on thcv.COL_SAT_NAME = satellite.name
 						WHERE station_id in (" . $location_list . ") ";
 
 					if ($postdata['mode'] != 'All') {
-						$sql .= " and (col_mode = ? or col_submode = ?)";
+						$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 						$bindings[] = $postdata['mode'];
 						$bindings[] = $postdata['mode'];
 					}
@@ -129,7 +129,7 @@ class WPX extends CI_Model {
 
 					if ($band == 'SAT') {
 						if ($postdata['sat'] != 'All') {
-							$sql .= " and col_sat_name = ?";
+							$sql .= " and COL_SAT_NAME = ?";
 							$bindings[] = $postdata['sat'];
 						}
 					}
@@ -151,36 +151,36 @@ class WPX extends CI_Model {
 		$bindings=[];
 		$sql = "select count(distinct wpx_prefix) wpxcount from (
 					SELECT
-				col_call,
+				COL_CALL,
 				CASE
 					/* case 1: /digit suffix → handle multi-digit prefixes correctly */
-					WHEN col_call REGEXP '/[0-9]$' THEN
+					WHEN COL_CALL REGEXP '/[0-9]$' THEN
 					CASE
 						/* If prefix has multiple digits, replace the last digit */
-						WHEN SUBSTRING_INDEX(col_call, '/', 1) REGEXP '^[0-9]?[A-Z]{1,3}[0-9]{2,}' THEN
+						WHEN SUBSTRING_INDEX(COL_CALL, '/', 1) REGEXP '^[0-9]?[A-Z]{1,3}[0-9]{2,}' THEN
 						CONCAT(
 							REGEXP_REPLACE(
-							SUBSTRING_INDEX(col_call, '/', 1),
+							SUBSTRING_INDEX(COL_CALL, '/', 1),
 							'^([0-9]?[A-Z]{1,3}[0-9]*)[0-9].*$',
 							CASE
 								WHEN VERSION() LIKE '%MariaDB%' THEN '\\\\1'
 								ELSE '$1'
 							END
 							),
-							SUBSTRING_INDEX(col_call, '/', -1)
+							SUBSTRING_INDEX(COL_CALL, '/', -1)
 						)
 						/* If prefix has single digit, replace it */
 						ELSE
 						CONCAT(
 							REGEXP_REPLACE(
-							SUBSTRING_INDEX(col_call, '/', 1),
+							SUBSTRING_INDEX(COL_CALL, '/', 1),
 							'^([0-9]?[A-Z]{1,3})[0-9].*$',
 							CASE
 								WHEN VERSION() LIKE '%MariaDB%' THEN '\\\\1'
 								ELSE '$1'
 							END
 							),
-							SUBSTRING_INDEX(col_call, '/', -1)
+							SUBSTRING_INDEX(COL_CALL, '/', -1)
 						)
 					END
 
@@ -197,7 +197,7 @@ class WPX extends CI_Model {
 				END AS wpx_prefix
 				FROM (
 				SELECT
-					col_call,
+					COL_CALL,
 					CASE
 					WHEN num_slashes >= 2 THEN left_part
 					WHEN num_slashes = 1 AND NOT (call_raw REGEXP '/[0-9]$') THEN
@@ -210,15 +210,15 @@ class WPX extends CI_Model {
 					END AS call_core
 				FROM (
 					SELECT
-					col_call,
-					UPPER(TRIM(col_call)) AS call_raw,
-					(LENGTH(UPPER(TRIM(col_call))) - LENGTH(REPLACE(UPPER(TRIM(col_call)), '/', ''))) AS num_slashes,
-					SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1) AS left_part,
-					SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1) AS right_part,
-					(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1) REGEXP '[0-9]') AS left_has_digit,
-					(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1) REGEXP '[0-9]') AS right_has_digit,
-					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1)) <= 3) AS left_short,
-					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1)) <= 3) AS right_short
+					COL_CALL,
+					UPPER(TRIM(COL_CALL)) AS call_raw,
+					(LENGTH(UPPER(TRIM(COL_CALL))) - LENGTH(REPLACE(UPPER(TRIM(COL_CALL)), '/', ''))) AS num_slashes,
+					SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1) AS left_part,
+					SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1) AS right_part,
+					(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1) REGEXP '[0-9]') AS left_has_digit,
+					(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1) REGEXP '[0-9]') AS right_has_digit,
+					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1)) <= 3) AS left_short,
+					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1)) <= 3) AS right_short
 					FROM ".$this->config->item('table_name')." thcv
 					left join satellite on thcv.COL_SAT_NAME = satellite.name
 						WHERE station_id in (" . $location_list . ") ";
@@ -229,7 +229,7 @@ class WPX extends CI_Model {
 				$sql .= $this->addContinentsToQuery($postdata);
 
 				if ($postdata['mode'] != 'All') {
-					$sql .= " and (col_mode = ? or col_submode = ?)";
+					$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 					$bindings[]=$postdata['mode'];
 					$bindings[]=$postdata['mode'];
 				}
@@ -240,7 +240,7 @@ class WPX extends CI_Model {
 
 				if ($band == 'SAT') {
 						if ($postdata['sat'] != 'All') {
-							$sql .= " and col_sat_name = ?";
+							$sql .= " and COL_SAT_NAME = ?";
 							$bindings[] = $postdata['sat'];
 						}
 					}
@@ -262,34 +262,34 @@ class WPX extends CI_Model {
 	function addContinentsToQuery($postdata) {
 		$sql = '';
 		if ($postdata['Africa'] == NULL) {
-			$sql .= " and col_cont <> 'AF'";
+			$sql .= " and COL_CONT <> 'AF'";
 		}
 
 		if ($postdata['Europe'] == NULL) {
-			$sql .= " and col_cont <> 'EU'";
+			$sql .= " and COL_CONT <> 'EU'";
 		}
 
 		if ($postdata['Asia'] == NULL) {
-			$sql .= " and col_cont <> 'AS'";
+			$sql .= " and COL_CONT <> 'AS'";
 		}
 
 		if ($postdata['SouthAmerica'] == NULL) {
-			$sql .= " and col_cont <> 'SA'";
+			$sql .= " and COL_CONT <> 'SA'";
 		}
 
 		if ($postdata['NorthAmerica'] == NULL) {
-			$sql .= " and col_cont <> 'NA'";
+			$sql .= " and COL_CONT <> 'NA'";
 		}
 
 		if ($postdata['Oceania'] == NULL) {
-			$sql .= " and col_cont <> 'OC'";
+			$sql .= " and COL_CONT <> 'OC'";
 		}
 
 		if ($postdata['Antarctica'] == NULL) {
-			$sql .= " and col_cont <> 'AN'";
+			$sql .= " and COL_CONT <> 'AN'";
 		}
 		if (strlen($sql) > 0) {
-			$sql .= " and col_cont <> '' and col_cont IS NOT NULL";
+			$sql .= " and COL_CONT <> '' and COL_CONT IS NOT NULL";
 		}
 		return $sql;
 	}
@@ -315,58 +315,58 @@ class WPX extends CI_Model {
 		$location_list = "'".implode("','",$logbooks_locations_array)."'";
 
 		$bindings = [];
-		$sql = "select wpx_prefix, col_primary_key, col_call, col_time_on, col_band, col_mode, col_submode, col_sat_name,
-					col_lotw_qsl_rcvd, col_qsl_rcvd, col_eqsl_qsl_rcvd, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS
+		$sql = "select wpx_prefix, COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_BAND, COL_MODE, COL_SUBMODE, COL_SAT_NAME,
+					COL_LOTW_QSL_RCVD, COL_QSL_RCVD, COL_EQSL_QSL_RCVD, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS
 				from (
-				select wpx_prefix, col_primary_key, col_call, col_time_on, col_band, col_mode, col_submode, col_sat_name,
-				col_lotw_qsl_rcvd, col_qsl_rcvd, col_eqsl_qsl_rcvd, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
+				select wpx_prefix, COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_BAND, COL_MODE, COL_SUBMODE, COL_SAT_NAME,
+				COL_LOTW_QSL_RCVD, COL_QSL_RCVD, COL_EQSL_QSL_RCVD, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
 				ROW_NUMBER() OVER (
 					PARTITION BY wpx_prefix
 					ORDER BY
 						/* Prioritize confirmed contacts first */
 						CASE
-							WHEN col_lotw_qsl_rcvd = 'Y' OR
-								col_qsl_rcvd = 'Y' OR
-								col_eqsl_qsl_rcvd = 'Y' OR
+							WHEN COL_LOTW_QSL_RCVD = 'Y' OR
+								COL_QSL_RCVD = 'Y' OR
+								COL_EQSL_QSL_RCVD = 'Y' OR
 								COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y' OR
 								COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y'
 							THEN 0
 							ELSE 1
 						END,
 						/* Then by time */
-						col_time_on ASC
+						COL_TIME_ON ASC
 				) as rn  from (
-				SELECT col_primary_key, col_call, col_time_on, col_band, col_mode, col_submode, col_sat_name,
-				col_lotw_qsl_rcvd, col_qsl_rcvd, col_eqsl_qsl_rcvd, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
+				SELECT COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_BAND, COL_MODE, COL_SUBMODE, COL_SAT_NAME,
+				COL_LOTW_QSL_RCVD, COL_QSL_RCVD, COL_EQSL_QSL_RCVD, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
 				CASE
 					/* case 1: /digit suffix → handle multi-digit prefixes correctly */
-					WHEN col_call REGEXP '/[0-9]$' THEN
+					WHEN COL_CALL REGEXP '/[0-9]$' THEN
 					CASE
 						/* If prefix has multiple digits, replace the last digit */
-						WHEN SUBSTRING_INDEX(col_call, '/', 1) REGEXP '^[0-9]?[A-Z]{1,3}[0-9]{2,}' THEN
+						WHEN SUBSTRING_INDEX(COL_CALL, '/', 1) REGEXP '^[0-9]?[A-Z]{1,3}[0-9]{2,}' THEN
 						CONCAT(
 							REGEXP_REPLACE(
-							SUBSTRING_INDEX(col_call, '/', 1),
+							SUBSTRING_INDEX(COL_CALL, '/', 1),
 							'^([0-9]?[A-Z]{1,3}[0-9]*)[0-9].*$',
 							CASE
 								WHEN VERSION() LIKE '%MariaDB%' THEN '\\\\1'
 								ELSE '$1'
 							END
 							),
-							SUBSTRING_INDEX(col_call, '/', -1)
+							SUBSTRING_INDEX(COL_CALL, '/', -1)
 						)
 						/* If prefix has single digit, replace it */
 						ELSE
 						CONCAT(
 							REGEXP_REPLACE(
-							SUBSTRING_INDEX(col_call, '/', 1),
+							SUBSTRING_INDEX(COL_CALL, '/', 1),
 							'^([0-9]?[A-Z]{1,3})[0-9].*$',
 							CASE
 								WHEN VERSION() LIKE '%MariaDB%' THEN '\\\\1'
 								ELSE '$1'
 							END
 							),
-							SUBSTRING_INDEX(col_call, '/', -1)
+							SUBSTRING_INDEX(COL_CALL, '/', -1)
 						)
 					END
 
@@ -383,8 +383,8 @@ class WPX extends CI_Model {
 				END AS wpx_prefix
 				FROM (
 				SELECT
-					col_primary_key, col_call, col_time_on, col_band, col_mode, col_submode, col_sat_name,
-					col_lotw_qsl_rcvd, col_qsl_rcvd, col_eqsl_qsl_rcvd, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
+					COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_BAND, COL_MODE, COL_SUBMODE, COL_SAT_NAME,
+					COL_LOTW_QSL_RCVD, COL_QSL_RCVD, COL_EQSL_QSL_RCVD, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
 					CASE
 					WHEN num_slashes >= 2 THEN left_part
 					WHEN num_slashes = 1 AND NOT (call_raw REGEXP '/[0-9]$') THEN
@@ -397,21 +397,21 @@ class WPX extends CI_Model {
 					END AS call_core
 				FROM (
 					SELECT
-					col_primary_key, col_call, col_sat_name, col_time_on, col_band, col_mode, col_submode, col_lotw_qsl_rcvd, col_qsl_rcvd, col_eqsl_qsl_rcvd, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
-					UPPER(TRIM(col_call)) AS call_raw,
-					(LENGTH(UPPER(TRIM(col_call))) - LENGTH(REPLACE(UPPER(TRIM(col_call)), '/', ''))) AS num_slashes,
-					SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1) AS left_part,
-					SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1) AS right_part,
-					(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1) REGEXP '[0-9]') AS left_has_digit,
-					(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1) REGEXP '[0-9]') AS right_has_digit,
-					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', 1)) <= 3) AS left_short,
-					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(col_call)), '/', -1)) <= 3) AS right_short
+					COL_PRIMARY_KEY, COL_CALL, COL_SAT_NAME, COL_TIME_ON, COL_BAND, COL_MODE, COL_SUBMODE, COL_LOTW_QSL_RCVD, COL_QSL_RCVD, COL_EQSL_QSL_RCVD, COL_QRZCOM_QSO_DOWNLOAD_STATUS, COL_CLUBLOG_QSO_DOWNLOAD_STATUS,
+					UPPER(TRIM(COL_CALL)) AS call_raw,
+					(LENGTH(UPPER(TRIM(COL_CALL))) - LENGTH(REPLACE(UPPER(TRIM(COL_CALL)), '/', ''))) AS num_slashes,
+					SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1) AS left_part,
+					SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1) AS right_part,
+					(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1) REGEXP '[0-9]') AS left_has_digit,
+					(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1) REGEXP '[0-9]') AS right_has_digit,
+					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', 1)) <= 3) AS left_short,
+					(LENGTH(SUBSTRING_INDEX(UPPER(TRIM(COL_CALL)), '/', -1)) <= 3) AS right_short
 					FROM ".$this->config->item('table_name')." thcv
 					LEFT JOIN satellite on thcv.COL_SAT_NAME = satellite.name
 					WHERE station_id in (" . $location_list . ") ";
 
 					if ($postdata['mode'] != 'All') {
-						$sql .= " and (col_mode = ? or col_submode = ?)";
+						$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 						$bindings[] = $postdata['mode'];
 						$bindings[] = $postdata['mode'];
 					}
@@ -428,7 +428,7 @@ class WPX extends CI_Model {
 					$sql .= $this->addContinentsToQuery($postdata);
 
 					if ($postdata['sat'] != 'All') {
-						$sql .= " and col_sat_name = ?";
+						$sql .= " and COL_SAT_NAME = ?";
 						$bindings[] = $postdata['sat'];
 					}
 
@@ -459,13 +459,13 @@ class WPX extends CI_Model {
 			(($postdata['eqsl'] ?? '') != '') ) {
 			$sql .= ' and (';
 			if (($postdata['qsl'] ?? '') != '') {
-				array_push($qsl, "col_qsl_rcvd = 'Y'");
+				array_push($qsl, "COL_QSL_RCVD = 'Y'");
 			}
 			if (($postdata['lotw'] ?? '') != '') {
-				array_push($qsl, "col_lotw_qsl_rcvd = 'Y'");
+				array_push($qsl, "COL_LOTW_QSL_RCVD = 'Y'");
 			}
 			if (($postdata['eqsl'] ?? '') != '') {
-				array_push($qsl, "col_eqsl_qsl_rcvd = 'Y'");
+				array_push($qsl, "COL_EQSL_QSL_RCVD = 'Y'");
 			}
 			if (($postdata['qrz'] ?? '') != '') {
 				array_push($qsl, "COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y'");
@@ -491,14 +491,14 @@ class WPX extends CI_Model {
 	function addBandToQuery($band, &$binding) {
 		$sql = '';
 		if ($band == 'SAT') {
-			$sql .= " and col_prop_mode = ?";
+			$sql .= " and COL_PROP_MODE = ?";
 			$binding[] = $band;
 		} else {
 			if ($band == 'All' || $band == 'Total') {
-				$sql .=" and (col_prop_mode!='SAT' or col_prop_mode is null)";
+				$sql .=" and (COL_PROP_MODE!='SAT' or COL_PROP_MODE is null)";
 			} else {
-				$sql .=" and (col_prop_mode!='SAT' or col_prop_mode is null)";
-				$sql .= " and col_band = ?";
+				$sql .=" and (COL_PROP_MODE!='SAT' or COL_PROP_MODE is null)";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		}

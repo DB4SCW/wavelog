@@ -295,11 +295,11 @@ function write_waja_timeline($timeline_array, $custom_date_format, $bandselect, 
                 <td>' . $i-- . '</td>
                 <td>' . date($custom_date_format, $date_as_timestamp) . '</td>';
         if ($confirm) { write_confirm_cell($line, $custom_date_format); }
-        echo '                <td>' . html_escape($CI->Waja->jaPrefectures[$line->col_state]) . ' ('.html_escape($line->col_state).')</td>';
+        echo '                <td>' . html_escape($CI->Waja->jaPrefectures[$line->COL_STATE]) . ' ('.html_escape($line->COL_STATE).')</td>';
         if ($propmode == 'SAT' || $propmode == 'All') {
             echo '<td>'.html_escape($line->sat_name).'</td>';
         }
-        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->col_state) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>' . __("Show") . '</a></td>
+        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->COL_STATE) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>' . __("Show") . '</a></td>
                </tr>';
     }
     echo '</tfoot></table></div>';
@@ -330,11 +330,11 @@ function write_was_timeline($timeline_array, $custom_date_format, $bandselect, $
                 <td>' . $i-- . '</td>
                 <td>' . date($custom_date_format, $date_as_timestamp) . '</td>';
         if ($confirm) { write_confirm_cell($line, $custom_date_format); }
-        echo '                <td>' . html_escape($line->col_state) . '</td>';
+        echo '                <td>' . html_escape($line->COL_STATE) . '</td>';
         if ($propmode == 'SAT' || $propmode == 'All') {
            echo '<td>' . html_escape($line->sat_name) . '</td>';
         }
-        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->col_state) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>' . __("Show") . '</a></td>
+        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->COL_STATE) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>' . __("Show") . '</a></td>
               </tr>';
     }
     echo '</tbody></table>';
@@ -369,13 +369,13 @@ function write_iota_timeline($timeline_array, $custom_date_format, $bandselect, 
                 <td>' . $i-- . '</td>
                 <td>' . date($custom_date_format, $date_as_timestamp) . '</td>';
         if ($confirm) { write_confirm_cell($line, $custom_date_format); }
-        echo '                <td>' . html_escape($line->col_iota) . '</td>
-                <td>' . $line->name . '</td>
-                <td class="callsign">' . $line->prefix . '</td>';
+        echo '                <td>' . html_escape($line->COL_IOTA) . '</td>
+                <td>' . $line->Name . '</td>
+                <td class="callsign">' . $line->Prefix . '</td>';
         if ($propmode == 'SAT' || $propmode == 'All') {
            echo '<td>' . html_escape($line->sat_name) . '</td>';
         }
-        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->col_iota) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>' . __("Show") . '</a></td>
+        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->COL_IOTA) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>' . __("Show") . '</a></td>
                </tr>';
     }
     echo '</tfoot></table></div>';
@@ -406,11 +406,11 @@ function write_waz_timeline($timeline_array, $custom_date_format, $bandselect, $
                 <td>' . $i-- . '</td>
                 <td>' . date($custom_date_format, $date_as_timestamp) . '</td>';
         if ($confirm) { write_confirm_cell($line, $custom_date_format); }
-        echo '                <td>' . $line->col_cqz . '</td>';
+        echo '                <td>' . $line->COL_CQZ . '</td>';
         if ($propmode == 'SAT' || $propmode == 'All') {
            echo '<td>' . html_escape($line->sat_name) . '</td>';
         }
-        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->col_cqz) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>'.__("Show").'</a></td>
+        echo '  <td><a href=\'javascript:displayTimelineContacts(' . js_escape($line->COL_CQZ) . ',' . js_escape($bandselect) . ',' . js_escape($modeselect) . ',' . js_escape($propmode) . ',' . js_escape($award) . ')\'>'.__("Show").'</a></td>
                </tr>';
     }
     echo '</tfoot></table></div>';

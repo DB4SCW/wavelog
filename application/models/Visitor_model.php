@@ -32,7 +32,7 @@ class Visitor_model extends CI_Model {
 
 		if ($band != '') {
 			if ($band == 'SAT') {
-				$this->db->where($this->config->item('table_name').'.col_prop_mode', 'SAT');
+				$this->db->where($this->config->item('table_name').'.COL_PROP_MODE', 'SAT');
 				if ($orbit == 'LEO') {
 					$this->db->where('satellite.orbit', 'LEO');
 				} else if ($orbit == 'MEO') {
@@ -41,8 +41,8 @@ class Visitor_model extends CI_Model {
 					$this->db->where('satellite.orbit', 'GEO');
 				}
 			} else {
-				$this->db->where($this->config->item('table_name').'.col_prop_mode !="SAT"');
-				$this->db->where($this->config->item('table_name').'.col_band', $band);
+				$this->db->where($this->config->item('table_name').'.COL_PROP_MODE !="SAT"');
+				$this->db->where($this->config->item('table_name').'.COL_BAND', $band);
 			}
 		}
 
@@ -77,15 +77,15 @@ class Visitor_model extends CI_Model {
 		$userid = $this->stationsetup_model->public_slug_exists_userid($slug);
 		$band = $this->user_options_model->get_options('ExportMapOptions',array('option_name'=>'band','option_key'=>$slug), $userid)->row()->option_value ?? '';
 
-		$sql = "select max(col_time_on) lastqso from " . $this->config->item('table_name') .
+		$sql = "select max(COL_TIME_ON) lastqso from " . $this->config->item('table_name') .
 		" join station_profile on station_profile.station_id = " . $this->config->item('table_name') . ".station_id where 1 = 1";
 
 		if ($band != '') {
 			if ($band == 'SAT') {
-				$sql .= " and " . $this->config->item('table_name') . ".col_prop_mode = 'SAT'";
+				$sql .= " and " . $this->config->item('table_name') . ".COL_PROP_MODE = 'SAT'";
 			} else {
-				$sql .= " and " . $this->config->item('table_name') . ".col_prop_mode != 'SAT'";
-				$sql .= " and " . $this->config->item('table_name') . ".col_band = '". $band . "'";
+				$sql .= " and " . $this->config->item('table_name') . ".COL_PROP_MODE != 'SAT'";
+				$sql .= " and " . $this->config->item('table_name') . ".COL_BAND = '". $band . "'";
 			}
 		}
 

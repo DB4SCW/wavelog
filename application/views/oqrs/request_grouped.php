@@ -28,8 +28,8 @@ var lang_oqrs_invalid_date = "<?= __("Please enter a valid date."); ?>"; </scrip
                     echo '<td>'. $i++ .'</td>';
                     echo '<td><input class="form-control" type="date" name="date" value="" id="date" max="'.date('Y-m-d').'" required></td>';
                     echo '<td><input class="form-control qsotime" type="text" name="time" value="" id="time" maxlength="5" placeholder="hh:mm"></td>';
-                    echo '<td id="band">'. $qso->col_band .'</td>';
-                    echo '<td id="mode">'; echo $qso->col_submode == null ? strtoupper($qso->col_mode) : strtoupper($qso->col_submode);  echo '</td>';
+                    echo '<td id="band">'. $qso->COL_BAND .'</td>';
+                    echo '<td id="mode">'; echo $qso->COL_SUBMODE == null ? strtoupper($qso->COL_MODE) : strtoupper($qso->COL_SUBMODE);  echo '</td>';
                     echo '<td class="callsign">'. $qso->station_callsign .'</td>';
                     if ($showStationName == 'on'):
                         echo '<td>'. $qso->station_profile_name .'</td>';

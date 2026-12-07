@@ -67,23 +67,23 @@ class Calltester extends CI_Controller {
 		foreach ($callarray->result() as $call) {
 
             $i++;
-			$dxcc = $dxccobj->dxcc_lookup($call->col_call, $call->date);
+			$dxcc = $dxccobj->dxcc_lookup($call->COL_CALL, $call->date);
 
             $dxcc['adif'] = (isset($dxcc['adif'])) ? $dxcc['adif'] : 0;
             $dxcc['entity'] = (isset($dxcc['entity'])) ? $dxcc['entity'] : 'None';
 
-            if ($call->col_dxcc != $dxcc['adif']) {
+            if ($call->COL_DXCC != $dxcc['adif']) {
                 $result[] = array(
-                                'callsign'          => $call->col_call,
+                                'callsign'          => $call->COL_CALL,
 								'qso_date'          => $call->date,
 								'station_profile'   => $call->station_profile_name,
-								'gridsquare'        => $call->col_gridsquare,
-								'band'              => $call->col_band,
-                                'existing_dxcc'     => $call->col_country,
-                                'existing_adif'     => $call->col_dxcc,
+								'gridsquare'        => $call->COL_GRIDSQUARE,
+								'band'              => $call->COL_BAND,
+                                'existing_dxcc'     => $call->COL_COUNTRY,
+                                'existing_adif'     => $call->COL_DXCC,
                                 'result_country'    => ucwords(strtolower($dxcc['entity']), "- (/"),
                                 'result_adif'       => $dxcc['adif'],
-								'id' 			    => $call->col_primary_key,
+								'id' 			    => $call->COL_PRIMARY_KEY,
                             );
             }
         }
@@ -113,23 +113,23 @@ class Calltester extends CI_Controller {
 
 		foreach ($callarray->result() as $call) {
             $i++;
-            $dxcc = $this->dxcc->dxcc_lookup($call->col_call, $call->date);
+            $dxcc = $this->dxcc->dxcc_lookup($call->COL_CALL, $call->date);
 
             $dxcc['adif'] = (isset($dxcc['adif'])) ? $dxcc['adif'] : 0;
             $dxcc['entity'] = (isset($dxcc['entity'])) ? $dxcc['entity'] : 0;
 
-            if ($call->col_dxcc != $dxcc['adif']) {
+            if ($call->COL_DXCC != $dxcc['adif']) {
                 $result[] = array(
-                                'callsign'          => $call->col_call,
+                                'callsign'          => $call->COL_CALL,
 								'qso_date'          => $call->date,
 								'station_profile'   => $call->station_profile_name,
-								'gridsquare'        => $call->col_gridsquare,
-								'band'              => $call->col_band,
-                                'existing_dxcc'     => $call->col_country,
-                                'existing_adif'     => $call->col_dxcc,
+								'gridsquare'        => $call->COL_GRIDSQUARE,
+								'band'              => $call->COL_BAND,
+                                'existing_dxcc'     => $call->COL_COUNTRY,
+                                'existing_adif'     => $call->COL_DXCC,
                                 'result_country'    => ucwords(strtolower($dxcc['entity']), "- (/"),
                                 'result_adif'       => $dxcc['adif'],
-								'id' 			    => $call->col_primary_key,
+								'id' 			    => $call->COL_PRIMARY_KEY,
                             );
             }
         }

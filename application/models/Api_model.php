@@ -153,10 +153,10 @@ class API_Model extends CI_Model {
         $binding[] = $station_id;
 
         $sql = "
-            SELECT count(1) count, col_mode, col_submode
+            SELECT count(1) count, COL_MODE, COL_SUBMODE
 			FROM " . $this->config->item('table_name') . " qsos
 			WHERE qsos.station_id =  ?
-			group by col_mode, col_submode
+			group by COL_MODE, COL_SUBMODE
 		";
 
 		return $this->db->query($sql, $binding);
@@ -181,7 +181,7 @@ class API_Model extends CI_Model {
             SELECT count(1) count
 			FROM " . $this->config->item('table_name') . " qsos
 			WHERE qsos.station_id =  ?
-			and year(col_time_on) = year(now())
+			and year(COL_TIME_ON) = year(now())
 		";
 
 		return $this->db->query($sql, $binding);

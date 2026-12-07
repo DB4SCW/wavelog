@@ -191,9 +191,9 @@ if ($dxcc_list->result() > 0) {
 							<option value =""></option>
 							<?php
 								foreach($iota_list as $i){
-									echo '<option value='.$i->tag;
-									if(isset($iota) && $i->tag == $iota) { echo ' selected'; }
-									echo '>'.$i->tag.' - '.$i->name.'</option>';
+									echo '<option value='.$i->Tag;
+									if(isset($iota) && $i->Tag == $iota) { echo ' selected'; }
+									echo '>'.$i->Tag.' - '.$i->Name.'</option>';
 								}
 							?>
 						</select>

@@ -14,31 +14,31 @@ class Timeplotter_model extends CI_Model
             return;
         }
 
-        $this->db->select('time(col_time_on) time, col_call as callsign, col_band as band, col_mode as mode');
+        $this->db->select('time(COL_TIME_ON) time, COL_CALL as callsign, COL_BAND as band, COL_MODE as mode');
 
         if ($postdata['band'] != 'All') {
             if ($postdata['band'] == 'SAT') {
-                $this->db->where('col_prop_mode', $postdata['band']);
+                $this->db->where('COL_PROP_MODE', $postdata['band']);
             }
             else {
-                $this->db->where('col_band', $postdata['band']);
+                $this->db->where('COL_BAND', $postdata['band']);
             }
         }
 
         if ($postdata['dxcc'] != 'All') {
-            $this->db->where('col_dxcc', $postdata['dxcc']);
+            $this->db->where('COL_DXCC', $postdata['dxcc']);
         }
 
         if ($postdata['cqzone'] != 'All') {
-            $this->db->where('col_cqz', $postdata['cqzone']);
+            $this->db->where('COL_CQZ', $postdata['cqzone']);
         }
 
         if (!empty($postdata['mode']) && $postdata['mode'] != 'All') {
-            $this->db->where('col_mode', $postdata['mode']);
+            $this->db->where('COL_MODE', $postdata['mode']);
         }
 
         $this->db->where_in('station_id', $logbooks_locations_array);
-        $this->db->order_by('col_band', 'ASC');
+        $this->db->order_by('COL_BAND', 'ASC');
         $datearray = $this->db->get($this->config->item('table_name'));
         $this->plot($datearray->result_array());
     }

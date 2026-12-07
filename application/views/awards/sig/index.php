@@ -30,9 +30,9 @@
                 <tbody>
                 <?php foreach ($sig_types as $row) { ?>
                     <tr>
-                        <td><?php echo $row->col_sig; ?></td>
-                        <td><a href='sig_details?type="<?php echo $row->col_sig; ?>"'><?php echo $row->qsos; ?></a></td>
-                        <td><a href='sig_details?type="<?php echo $row->col_sig; ?>"'><?php echo $row->refs; ?></a></td>
+                        <td><?php echo $row->COL_SIG; ?></td>
+                        <td><a href='sig_details?type="<?php echo $row->COL_SIG; ?>"'><?php echo $row->qsos; ?></a></td>
+                        <td><a href='sig_details?type="<?php echo $row->COL_SIG; ?>"'><?php echo $row->refs; ?></a></td>
                     </tr>
                 <?php } ?>
                 </tbody>

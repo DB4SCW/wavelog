@@ -20,8 +20,8 @@ class Oqrs_model extends CI_Model {
 		$binding = [];
         $sql = 'select
         count(1) as count,
-        min(log.col_time_on) as mindate,
-        max(log.col_time_on) as maxdate
+        min(log.COL_TIME_ON) as mindate,
+        max(log.COL_TIME_ON) as maxdate
         from ' . $this->config->item('table_name') . ' log inner join station_profile on (station_profile.station_id=log.station_id and station_profile.oqrs=\'1\') where log.station_id = ?';
 		$binding[] = $station_id;
 
@@ -44,7 +44,7 @@ class Oqrs_model extends CI_Model {
 		// Populating array with worked band/mode combinations
 		$worked = $this->getQueryData($station_id, $callsign);
 		foreach ($worked as $w) {
-			$resultArray[$w->col_mode][$w->col_band] = '<i class="fa fa-check" aria-hidden="true"></i>';
+			$resultArray[$w->COL_MODE][$w->COL_BAND] = '<i class="fa fa-check" aria-hidden="true"></i>';
 		}
 
 		$result['qsocount'] = count($worked);
@@ -60,11 +60,11 @@ class Oqrs_model extends CI_Model {
 
 		$binding = [];
 
-		$sql = 'select lower(log.col_mode) col_mode, coalesce(log.col_submode, "") col_submode, log.col_band from ' . $this->config->item('table_name') . ' log inner join station_profile on (station_profile.station_id=log.station_id and station_profile.oqrs=\'1\') where log.station_id = ? and log.col_call = ? and log.col_prop_mode != "SAT"';
+		$sql = 'select lower(log.COL_MODE) COL_MODE, coalesce(log.COL_SUBMODE, "") COL_SUBMODE, log.COL_BAND from ' . $this->config->item('table_name') . ' log inner join station_profile on (station_profile.station_id=log.station_id and station_profile.oqrs=\'1\') where log.station_id = ? and log.COL_CALL = ? and log.COL_PROP_MODE != "SAT"';
 		$binding[] = $station_id;
 		$binding[] = $callsign;
 
-		$sql .= ' union all select lower(log.col_mode) col_mode, coalesce(log.col_submode, "") col_submode, "SAT" col_band from ' . $this->config->item('table_name') . ' log inner join station_profile on (station_profile.station_id=log.station_id and station_profile.oqrs=\'1\') where log.station_id = ? and log.col_call = ? and log.col_prop_mode = "SAT"';
+		$sql .= ' union all select lower(log.COL_MODE) COL_MODE, coalesce(log.COL_SUBMODE, "") COL_SUBMODE, "SAT" COL_BAND from ' . $this->config->item('table_name') . ' log inner join station_profile on (station_profile.station_id=log.station_id and station_profile.oqrs=\'1\') where log.station_id = ? and log.COL_CALL = ? and log.COL_PROP_MODE = "SAT"';
 		$binding[] = $station_id;
 		$binding[] = $callsign;
 
@@ -80,13 +80,13 @@ class Oqrs_model extends CI_Model {
 
         $binding = [];
 
-        $sql = 'select lower(col_mode) col_mode, coalesce(col_submode, "") col_submode, col_band, station_callsign, station_profile_name, l.station_id from ' . $this->config->item('table_name') . ' as l join station_profile on l.station_id = station_profile.station_id where station_profile.oqrs = "1" and l.col_call = ? and l.col_prop_mode != "SAT" and station_profile.user_id = ?';
+        $sql = 'select lower(COL_MODE) COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE, COL_BAND, station_callsign, station_profile_name, l.station_id from ' . $this->config->item('table_name') . ' as l join station_profile on l.station_id = station_profile.station_id where station_profile.oqrs = "1" and l.COL_CALL = ? and l.COL_PROP_MODE != "SAT" and station_profile.user_id = ?';
 		$binding[] = $callsign;
 		$binding[] = $userid;
 
-		$sql .= ' union all select lower(col_mode) col_mode, coalesce(col_submode, "") col_submode, "SAT" col_band, station_callsign, station_profile_name, l.station_id from ' .
+		$sql .= ' union all select lower(COL_MODE) COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE, "SAT" COL_BAND, station_callsign, station_profile_name, l.station_id from ' .
 			$this->config->item('table_name') . ' l' .
-			' join station_profile on l.station_id = station_profile.station_id where station_profile.oqrs = "1" and col_call = ? and col_prop_mode = "SAT" and station_profile.user_id = ?';
+			' join station_profile on l.station_id = station_profile.station_id where station_profile.oqrs = "1" and COL_CALL = ? and COL_PROP_MODE = "SAT" and station_profile.user_id = ?';
 		$binding[] = $callsign;
 		$binding[] = $userid;
 
@@ -128,7 +128,7 @@ class Oqrs_model extends CI_Model {
 	function getOqrsRequests($location_list) {
 		$sql = 'select * from oqrs
 				join station_profile on oqrs.station_id = station_profile.station_id
-				join ' . $this->config->item('table_name') . ' as l on oqrs.qsoid = l.col_primary_key
+				join ' . $this->config->item('table_name') . ' as l on oqrs.qsoid = l.COL_PRIMARY_KEY
 				where oqrs.station_id in (' . $location_list . ')';
 
         $query = $this->db->query($sql);
@@ -365,12 +365,12 @@ class Oqrs_model extends CI_Model {
 
 		$sql = 'select * from ' . $this->config->item('table_name') .
 		' log inner join station_profile on (station_profile.station_id=log.station_id and station_profile.oqrs=\'1\')
-		 where (log.col_band = ? or log.col_prop_mode = ?)
-		 and log.col_call = ?
-		 and log.col_time_on >= ?
-		 and log.col_time_on <= ?
-		 and (log.col_mode = ?
-		 or log.col_submode = ?)
+		 where (log.COL_BAND = ? or log.COL_PROP_MODE = ?)
+		 and log.COL_CALL = ?
+		 and log.COL_TIME_ON >= ?
+		 and log.COL_TIME_ON <= ?
+		 and (log.COL_MODE = ?
+		 or log.COL_SUBMODE = ?)
 		 and log.station_id = ?';
 
 		$binding[] = $qsodata['band'];
@@ -467,8 +467,8 @@ class Oqrs_model extends CI_Model {
 		$sql = 'select * from ' . $this->config->item('table_name') . ' thcv
 		 join station_profile on (thcv.station_id = station_profile.station_id and station_profile.oqrs=\'1\')
 		 left join oqrs on oqrs.qsoid = thcv.COL_PRIMARY_KEY
-		 where col_time_on >= ?
-		 AND col_time_on <= ?
+		 where COL_TIME_ON >= ?
+		 AND COL_TIME_ON <= ?
 		 and station_profile.user_id = ?';
 		$binding[] = $datetimeStart;
 		$binding[] = $dateTimeEnd;

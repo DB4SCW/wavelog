@@ -48,11 +48,11 @@ class ITU extends CI_Model{
 
 		foreach ($itudata as $itu) {
 			// Skip if this band is not in our requested bands list
-			if (!isset($validBands[$itu->col_band])) {
+			if (!isset($validBands[$itu->COL_BAND])) {
 				continue;
 			}
 
-			$ituZ[$itu->col_ituz]['count']++; // Count each itu zone
+			$ituZ[$itu->COL_ITUZ]['count']++; // Count each itu zone
 
 			// Check if confirmed based on the confirmation types selected in postdata
 			$isConfirmed = false;
@@ -79,33 +79,33 @@ class ITU extends CI_Model{
 			}
 
 			if ($isConfirmed) {
-				$bandItu[$itu->col_ituz][$itu->col_band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->col_ituz) . '","' . $itu->col_band . '","All", "All","'. $postdata['mode'] . '","ITUZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
+				$bandItu[$itu->COL_ITUZ][$itu->COL_BAND] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->COL_ITUZ) . '","' . $itu->COL_BAND . '","All", "All","'. $postdata['mode'] . '","ITUZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
 				// Track confirmed zones for summary
-				if (!isset($confirmedZones[$itu->col_band][$itu->col_ituz])) {
-					$confirmedZones[$itu->col_band][$itu->col_ituz] = true;
-					$summary['confirmed'][$itu->col_band]++;
+				if (!isset($confirmedZones[$itu->COL_BAND][$itu->COL_ITUZ])) {
+					$confirmedZones[$itu->COL_BAND][$itu->COL_ITUZ] = true;
+					$summary['confirmed'][$itu->COL_BAND]++;
 				}
 			} else {
 				if ($postdata['worked'] != NULL) {
-					$bandItu[$itu->col_ituz][$itu->col_band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->col_ituz) . '","' . $itu->col_band . '","All", "All","'. $postdata['mode'] . '","ITUZone","")\'>W</a></div>';
+					$bandItu[$itu->COL_ITUZ][$itu->COL_BAND] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->COL_ITUZ) . '","' . $itu->COL_BAND . '","All", "All","'. $postdata['mode'] . '","ITUZone","")\'>W</a></div>';
 				}
 			}
 
 			// Track worked zones for summary
-			if (!isset($workedZones[$itu->col_band][$itu->col_ituz])) {
-				$workedZones[$itu->col_band][$itu->col_ituz] = true;
-				$summary['worked'][$itu->col_band]++;
+			if (!isset($workedZones[$itu->COL_BAND][$itu->COL_ITUZ])) {
+				$workedZones[$itu->COL_BAND][$itu->COL_ITUZ] = true;
+				$summary['worked'][$itu->COL_BAND]++;
 			}
 		}
 
 		if ($postdata['band'] == 'SAT') {
 			foreach ($itudata_sat as $itu) {
 				// Skip if this band is not in our requested bands list
-				if (!isset($validBands[$itu->col_band])) {
+				if (!isset($validBands[$itu->COL_BAND])) {
 					continue;
 				}
 
-				$ituZ[$itu->col_ituz]['count']++; // Count each itu zone
+				$ituZ[$itu->COL_ITUZ]['count']++; // Count each itu zone
 
 				// Check if confirmed based on the confirmation types selected in postdata
 				$isConfirmed = false;
@@ -132,22 +132,22 @@ class ITU extends CI_Model{
 				}
 
 				if ($isConfirmed) {
-					$bandItu[$itu->col_ituz][$itu->col_band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->col_ituz) . '","' . $itu->col_band . '","All", "All","'. $postdata['mode'] . '","ITUZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
+					$bandItu[$itu->COL_ITUZ][$itu->COL_BAND] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->COL_ITUZ) . '","' . $itu->COL_BAND . '","All", "All","'. $postdata['mode'] . '","ITUZone","'.$qsl.'")\'>' . $confirmationLetters . '</a></div>';
 					// Track confirmed zones for summary
-					if (!isset($confirmedZones[$itu->col_band][$itu->col_ituz])) {
-						$confirmedZones[$itu->col_band][$itu->col_ituz] = true;
-						$summary['confirmed'][$itu->col_band]++;
+					if (!isset($confirmedZones[$itu->COL_BAND][$itu->COL_ITUZ])) {
+						$confirmedZones[$itu->COL_BAND][$itu->COL_ITUZ] = true;
+						$summary['confirmed'][$itu->COL_BAND]++;
 					}
 				} else {
 					if ($postdata['worked'] != NULL) {
-						$bandItu[$itu->col_ituz][$itu->col_band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->col_ituz) . '","' . $itu->col_band . '","All", "All","'. $postdata['mode'] . '","ITUZone","")\'>W</a></div>';
+						$bandItu[$itu->COL_ITUZ][$itu->COL_BAND] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . str_replace("&", "%26", $itu->COL_ITUZ) . '","' . $itu->COL_BAND . '","All", "All","'. $postdata['mode'] . '","ITUZone","")\'>W</a></div>';
 					}
 				}
 
 				// Track worked zones for summary
-				if (!isset($workedZones[$itu->col_band][$itu->col_ituz])) {
-					$workedZones[$itu->col_band][$itu->col_ituz] = true;
-					$summary['worked'][$itu->col_band]++;
+				if (!isset($workedZones[$itu->COL_BAND][$itu->COL_ITUZ])) {
+					$workedZones[$itu->COL_BAND][$itu->COL_ITUZ] = true;
+					$summary['worked'][$itu->COL_BAND]++;
 				}
 			}
 		}
@@ -238,34 +238,34 @@ class ITU extends CI_Model{
 
 	function getItuZoneData($location_list, $postdata) {
 		$bindings=[];
-		$sql = "SELECT thcv.col_ituz, thcv.col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_ITUZ, thcv.COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
-			where station_id in (" . $location_list . ") and col_ituz <= 90 and col_ituz <> ''";
+			where station_id in (" . $location_list . ") and COL_ITUZ <= 90 and COL_ITUZ <> ''";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
 
 		if ($postdata['datefrom'] != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$bindings[]=$postdata['datefrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateto'] != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$bindings[]=$postdata['dateto'] . ' 23:59:59';
 		}
 
-		$sql .= " and (col_prop_mode != 'SAT' or col_prop_mode is NULL)";
+		$sql .= " and (COL_PROP_MODE != 'SAT' or COL_PROP_MODE is NULL)";
 
-		$sql .= " GROUP BY thcv.col_ituz, thcv.col_band";
+		$sql .= " GROUP BY thcv.COL_ITUZ, thcv.COL_BAND";
 
 		$query = $this->db->query($sql,$bindings);
 
@@ -274,34 +274,34 @@ class ITU extends CI_Model{
 
 	function getItuZoneDataSat($location_list, $postdata) {
 		$bindings=[];
-		$sql = "SELECT thcv.col_ituz, 'SAT' as col_band,
-			MAX(case when thcv.col_lotw_qsl_rcvd ='Y' then 1 else 0 end) as lotw,
-			MAX(case when thcv.col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when thcv.col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
+		$sql = "SELECT thcv.COL_ITUZ, 'SAT' as COL_BAND,
+			MAX(case when thcv.COL_LOTW_QSL_RCVD ='Y' then 1 else 0 end) as lotw,
+			MAX(case when thcv.COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when thcv.COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
 			MAX(case when thcv.COL_QRZCOM_QSO_DOWNLOAD_STATUS= 'Y' then 1 else 0 end) as qrz,
 			MAX(case when thcv.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 		FROM " . $this->config->item('table_name') . " thcv
-			where station_id in (" . $location_list . ") and col_ituz <= 90 and col_ituz <> ''";
+			where station_id in (" . $location_list . ") and COL_ITUZ <= 90 and COL_ITUZ <> ''";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
 
 		if ($postdata['datefrom'] != NULL) {
-			$sql .= " and col_time_on >= ?";
+			$sql .= " and COL_TIME_ON >= ?";
 			$bindings[]=$postdata['datefrom'] . ' 00:00:00';
 		}
 
 		if ($postdata['dateto'] != NULL) {
-			$sql .= " and col_time_on <= ?";
+			$sql .= " and COL_TIME_ON <= ?";
 			$bindings[]=$postdata['dateto'] . ' 23:59:59';
 		}
 
-		$sql .= " and col_prop_mode = 'SAT'";
+		$sql .= " and COL_PROP_MODE = 'SAT'";
 
-		$sql .= " GROUP BY thcv.col_ituz";
+		$sql .= " GROUP BY thcv.COL_ITUZ";
 
 		$query = $this->db->query($sql,$bindings);
 

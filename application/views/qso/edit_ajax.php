@@ -353,7 +353,7 @@
                                             <select class="form-select" id="iota_ref_edit" name="iota_ref">
                                                 <option value=""></option>
                                                 <?php foreach ($iota as $i) { ?>
-                                                    <option value="<?= $i->tag; ?>" <?php if ($qso->COL_IOTA == $i->tag) echo "selected=\"selected\""; ?>><?= $i->tag . ' - ' . $i->name; ?></option>
+                                                    <option value="<?= $i->Tag; ?>" <?php if ($qso->COL_IOTA == $i->Tag) echo "selected=\"selected\""; ?>><?= $i->Tag . ' - ' . $i->Name; ?></option>
                                                 <?php } ?>
                                             </select>
                                         </div>

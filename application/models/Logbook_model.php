@@ -977,18 +977,18 @@ class Logbook_model extends CI_Model {
 		$binding = [];
 		$sql = "select * from " . $this->config->item('table_name') .
 			" where station_id in (" . $location_list . ")" .
-			" and (col_gridsquare like concat(?,'%')
-			or col_vucc_grids like concat('%',?,'%')";
+			" and (COL_GRIDSQUARE like concat(?,'%')
+			or COL_VUCC_GRIDS like concat('%',?,'%')";
 		$binding[] = $gridsquare;
 		$binding[] = $gridsquare;
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $band;
 			} else {
-				$sql .= " and col_prop_mode !='SAT'";
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_PROP_MODE !='SAT'";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		}
@@ -2152,7 +2152,7 @@ class Logbook_model extends CI_Model {
 
 		if (!empty($logbooks_locations_array)) {
 			$this->db->select('COL_CALL, COL_BAND, COL_FREQ, COL_TIME_ON, COL_RST_RCVD, COL_RST_SENT, COL_MODE, COL_SUBMODE, COL_NAME, COL_COUNTRY, COL_DXCC, COL_PRIMARY_KEY, COL_SAT_NAME, COL_SRX, COL_SRX_STRING, COL_STX, COL_STX_STRING, COL_VUCC_GRIDS, COL_GRIDSQUARE, COL_MY_GRIDSQUARE, COL_OPERATOR, COL_IOTA, COL_WWFF_REF, COL_POTA_REF, COL_STATE, COL_CNTY, COL_DISTANCE, COL_SOTA_REF, COL_CONTEST_ID, COL_DARC_DOK, dxcc_entities.end AS end');
-			$this->db->join('dxcc_entities', $this->config->item('table_name') . '.col_dxcc = dxcc_entities.adif', 'left outer');
+			$this->db->join('dxcc_entities', $this->config->item('table_name') . '.COL_DXCC = dxcc_entities.adif', 'left outer');
 			$this->db->where_in('station_id', $logbooks_locations_array);
 			$this->db->order_by("COL_TIME_ON", "desc");
 			$this->db->order_by("COL_PRIMARY_KEY", "desc");
@@ -2336,8 +2336,8 @@ class Logbook_model extends CI_Model {
 		if ($this->check_qso_is_accessible($id)) {
 			$this->db->where('COL_PRIMARY_KEY', $id);
 			$this->db->join('station_profile', 'station_profile.station_id = ' . $this->config->item('table_name') . '.station_id');
-			$this->db->join('dxcc_entities', $this->config->item('table_name') . '.col_dxcc = dxcc_entities.adif', 'left');
-			$this->db->join('lotw_users', 'lotw_users.callsign = ' . $this->config->item('table_name') . '.col_call', 'left outer');
+			$this->db->join('dxcc_entities', $this->config->item('table_name') . '.COL_DXCC = dxcc_entities.adif', 'left');
+			$this->db->join('lotw_users', 'lotw_users.callsign = ' . $this->config->item('table_name') . '.COL_CALL', 'left outer');
 
 			return $this->db->get($this->config->item('table_name'));
 		} else {
@@ -2528,14 +2528,14 @@ class Logbook_model extends CI_Model {
 		$sql = "SELECT qsos.*, station_profile.*, dxcc_entities.*, lotw_users.callsign, lotw_users.lastupload
 			FROM ".$this->config->item('table_name')." qsos
 			JOIN `station_profile` ON `station_profile`.`station_id` = qsos.`station_id`
-			LEFT JOIN `dxcc_entities` ON qsos.`col_dxcc` = `dxcc_entities`.`adif`
-			LEFT OUTER JOIN `lotw_users` ON `lotw_users`.`callsign` = qsos.`col_call`
+			LEFT JOIN `dxcc_entities` ON qsos.`COL_DXCC` = `dxcc_entities`.`adif`
+			LEFT OUTER JOIN `lotw_users` ON `lotw_users`.`callsign` = qsos.`COL_CALL`
 			WHERE 1=1";
 		if ($band != '') {
 			if ($band == 'SAT') {
-				$sql .= " AND qsos.`col_prop_mode` = 'SAT'";
+				$sql .= " AND qsos.`COL_PROP_MODE` = 'SAT'";
 			} else {
-				$sql .= " AND qsos.`col_prop_mode` != 'SAT' AND qsos.`col_band` = ?";
+				$sql .= " AND qsos.`COL_PROP_MODE` != 'SAT' AND qsos.`COL_BAND` = ?";
 				$binding[] = $band;
 			}
 		}
@@ -2659,9 +2659,9 @@ class Logbook_model extends CI_Model {
 
 		if (($filters['band'] ?? '') !== '') {
 			if ($filters['band'] === 'SAT') {
-				$where .= " AND qsos.`col_prop_mode` = 'SAT'";
+				$where .= " AND qsos.`COL_PROP_MODE` = 'SAT'";
 			} else {
-				$where .= " AND qsos.`col_prop_mode` != 'SAT' AND qsos.`col_band` = ?";
+				$where .= " AND qsos.`COL_PROP_MODE` != 'SAT' AND qsos.`COL_BAND` = ?";
 				$bindings[] = $filters['band'];
 			}
 		}
@@ -2669,7 +2669,7 @@ class Logbook_model extends CI_Model {
 		// Match either the main mode or the submode, so e.g. mode=FT8 finds both
 		// QSOs stored as COL_MODE=FT8 and as COL_MODE=MFSK/COL_SUBMODE=FT8.
 		if (($filters['mode'] ?? '') !== '') {
-			$where .= " AND (qsos.`col_mode` = ? OR qsos.`col_submode` = ?)";
+			$where .= " AND (qsos.`COL_MODE` = ? OR qsos.`COL_SUBMODE` = ?)";
 			$bindings[] = $filters['mode'];
 			$bindings[] = $filters['mode'];
 		}
@@ -2814,8 +2814,8 @@ class Logbook_model extends CI_Model {
 		// The mode key prefers the submode so e.g. FT8 does not vanish into MFSK,
 		// mirroring the double match in _qso_v2_filter_where().
 		$group_exprs = [
-			'band' => "lower(qsos.`col_band`)",
-			'mode' => "coalesce(nullif(qsos.`col_submode`, ''), qsos.`col_mode`)",
+			'band' => "lower(qsos.`COL_BAND`)",
+			'mode' => "coalesce(nullif(qsos.`COL_SUBMODE`, ''), qsos.`COL_MODE`)",
 		];
 		$group_expr = $group_exprs[$group_by] ?? null;
 		if ($group_expr !== null) {
@@ -2949,7 +2949,7 @@ class Logbook_model extends CI_Model {
 		if ($trusted || ($this->check_qso_is_accessible($id))) {
 			$this->db->select($this->config->item('table_name') . '.*, station_profile.*, dxcc_entities.*, coalesce(dxcc_entities_2.name, "- NONE -") as station_country, dxcc_entities_2.end as station_end, eQSL_images.image_file as eqsl_image_file, lotw_users.callsign as lotwuser, lotw_users.lastupload, primary_subdivisions.subdivision, satellite.displayname AS sat_displayname, coalesce(contest.name, COL_CONTEST_ID) AS contestname');
 			$this->db->from($this->config->item('table_name'));
-			$this->db->join('dxcc_entities', $this->config->item('table_name') . '.col_dxcc = dxcc_entities.adif', 'left');
+			$this->db->join('dxcc_entities', $this->config->item('table_name') . '.COL_DXCC = dxcc_entities.adif', 'left');
 			$this->db->join('station_profile', 'station_profile.station_id = ' . $this->config->item('table_name') . '.station_id', 'left');
 			$this->db->join('dxcc_entities as dxcc_entities_2', 'station_profile.station_dxcc = dxcc_entities_2.adif', 'left outer');
 			$this->db->join('eQSL_images', $this->config->item('table_name') . '.COL_PRIMARY_KEY = eQSL_images.qso_id', 'left outer');
@@ -2973,7 +2973,7 @@ class Logbook_model extends CI_Model {
 		$binding = [];
 		$sql = 'select *, dxcc_entities.name as station_country from ' . $this->config->item('table_name') . ' thcv ' .
 			' left join station_profile on thcv.station_id = station_profile.station_id' .
-			' left outer join dxcc_entities on thcv.col_my_dxcc = dxcc_entities.adif' .
+			' left outer join dxcc_entities on thcv.COL_MY_DXCC = dxcc_entities.adif' .
 			' where thcv.station_id = ?' .
 			' and station_profile.hrdlogrealtime>=0
 			  and (COL_HRDLOG_QSO_UPLOAD_STATUS is NULL
@@ -2997,7 +2997,7 @@ class Logbook_model extends CI_Model {
 		}
 		$sql = 'select *, dxcc_entities.name as station_country from ' . $this->config->item('table_name') . ' thcv ' .
 			' left join station_profile on thcv.station_id = station_profile.station_id' .
-			' left outer join dxcc_entities on thcv.col_my_dxcc = dxcc_entities.adif' .
+			' left outer join dxcc_entities on thcv.COL_MY_DXCC = dxcc_entities.adif' .
 			' where thcv.station_id = ?' .
 			' and (COL_QRZCOM_QSO_UPLOAD_STATUS is NULL
 		  or COL_QRZCOM_QSO_UPLOAD_STATUS = ""
@@ -3178,7 +3178,7 @@ class Logbook_model extends CI_Model {
 			SELECT qsos.*, station_profile.*, dxcc_entities.name as station_country
 			FROM " . $this->config->item('table_name') . " qsos
 			INNER JOIN station_profile ON qsos.station_id = station_profile.station_id
-			LEFT JOIN dxcc_entities on qsos.col_my_dxcc = dxcc_entities.adif
+			LEFT JOIN dxcc_entities on qsos.COL_MY_DXCC = dxcc_entities.adif
 			LEFT OUTER JOIN webadif ON qsos.COL_PRIMARY_KEY = webadif.qso_id
 			WHERE qsos.station_id = ?
 			AND qsos.COL_SAT_NAME = 'QO-100'
@@ -3301,11 +3301,11 @@ class Logbook_model extends CI_Model {
 
 			$sql = "SELECT * FROM ( SELECT * FROM " . $this->config->item('table_name') . "
 			    WHERE station_id IN(" . $location_list . ")
-			    ORDER BY col_time_on DESC, col_primary_key DESC
+			    ORDER BY COL_TIME_ON DESC, COL_PRIMARY_KEY DESC
 			    LIMIT ?) hrd
 			    JOIN station_profile ON station_profile.station_id = hrd.station_id
-			    LEFT JOIN dxcc_entities ON hrd.col_dxcc = dxcc_entities.adif
-			    ORDER BY col_time_on DESC, col_primary_key DESC";
+			    LEFT JOIN dxcc_entities ON hrd.COL_DXCC = dxcc_entities.adif
+			    ORDER BY COL_TIME_ON DESC, COL_PRIMARY_KEY DESC";
 			$binding[] = $num * 1;
 			$query = $this->db->query($sql, $binding);
 
@@ -4786,7 +4786,7 @@ class Logbook_model extends CI_Model {
 				SUM(CASE WHEN t.COL_CLUBLOG_QSO_UPLOAD_STATUS = 'Y' AND t.COL_CLUBLOG_QSO_UPLOAD_DATE >= " . $todayStartSql . " AND t.COL_CLUBLOG_QSO_UPLOAD_DATE < " . $tomorrowStartSql . " THEN 1 ELSE 0 END) as ClubLog_Sent_today,
 				SUM(CASE WHEN t.COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' AND t.COL_CLUBLOG_QSO_DOWNLOAD_DATE >= " . $todayStartSql . " AND t.COL_CLUBLOG_QSO_DOWNLOAD_DATE < " . $tomorrowStartSql . " THEN 1 ELSE 0 END) as ClubLog_Received_today
 				FROM " . $this->config->item('table_name') . " t
-				LEFT JOIN dxcc_entities d ON d.adif = t.col_dxcc
+				LEFT JOIN dxcc_entities d ON d.adif = t.COL_DXCC
 				WHERE t.station_id IN (" . $location_list . ")";
 
 			$query = $this->db->query($sql);
@@ -4812,7 +4812,7 @@ class Logbook_model extends CI_Model {
 					COUNT(DISTINCT CASE WHEN (t.COL_QSL_RCVD = 'Y' OR t.COL_LOTW_QSL_RCVD = 'Y') AND t.COL_COUNTRY != 'Invalid' AND d.end IS NULL AND t.COL_DXCC > 0 THEN t.COL_DXCC END) as confirmed,
 					COUNT(DISTINCT CASE WHEN (t.COL_QSL_RCVD = 'Y' OR t.COL_LOTW_QSL_RCVD = 'Y') AND t.COL_COUNTRY != 'Invalid' AND d.end IS NOT NULL AND t.COL_DXCC > 0 THEN t.COL_DXCC END) as deleted_confirmed
 					FROM " . $this->config->item('table_name') . " t
-					LEFT JOIN dxcc_entities d ON d.adif = t.col_dxcc
+					LEFT JOIN dxcc_entities d ON d.adif = t.COL_DXCC
 					LEFT JOIN bands b ON b.band = t.COL_BAND
 					WHERE t.station_id IN (" . $location_list . ")
 					GROUP BY grp
@@ -6216,7 +6216,7 @@ class Logbook_model extends CI_Model {
 		if ($darc_dok != '') {
 		$bindings=[];
 			$sql="select COL_PRIMARY_KEY, COL_DARC_DOK, COL_DCL_QSL_RCVD from ".$this->config->item('table_name')."
-			where col_call=? and col_band=? and col_mode=? and station_id in ?
+			where COL_CALL=? and COL_BAND=? and COL_MODE=? and station_id in ?
 			AND COL_TIME_ON >= DATE_ADD(DATE_FORMAT(?, '%Y-%m-%d %H:%i' ), INTERVAL -15 MINUTE) AND COL_TIME_ON <= DATE_ADD(DATE_FORMAT(?, '%Y-%m-%d %H:%i' ), INTERVAL +15 MINUTE)";
 			$bindings[]=$call;
 			$bindings[]=$band;
@@ -6461,9 +6461,9 @@ class Logbook_model extends CI_Model {
 			$this->db->or_where(array('station_id' => 0));	// 0 is also unassigned, compare mig_185
 			$this->db->group_end();
 			if ($station_callsign == '') {
-				$this->db->where(array('col_station_callsign' => NULL));
+				$this->db->where(array('COL_STATION_CALLSIGN' => NULL));
 			} else {
-				$this->db->where('col_station_callsign', trim($station_callsign));
+				$this->db->where('COL_STATION_CALLSIGN', trim($station_callsign));
 			}
 			$this->db->update($this->config->item('table_name'), $data);
 			if ($this->db->affected_rows() > 0) {
@@ -6509,9 +6509,9 @@ class Logbook_model extends CI_Model {
      * This function returns the whole list of iotas used in various places
      */
 	function fetchIota() {
-		$sql = "select tag, name from iota";
+		$sql = "select Tag, Name from iota";
 
-		$sql .= ' order by tag';
+		$sql .= ' order by Tag';
 		$query = $this->db->query($sql);
 
 		return $query->result();
@@ -6521,7 +6521,7 @@ class Logbook_model extends CI_Model {
 
 		$sql = 'select *, dxcc_entities.name as station_country from ' . $this->config->item('table_name') . ' thcv ' .
 			' left join station_profile on thcv.station_id = station_profile.station_id' .
-			' left outer join dxcc_entities on thcv.col_my_dxcc = dxcc_entities.adif' .
+			' left outer join dxcc_entities on thcv.COL_MY_DXCC = dxcc_entities.adif' .
 			' where thcv.station_id = ?' .
 			' and (COL_DCL_QSL_SENT not in ("Y","I") OR COL_DCL_QSL_SENT is null)'.
 			' and COL_TIME_ON>? and COL_TIME_ON<?';
@@ -6663,8 +6663,8 @@ class Logbook_model extends CI_Model {
 			from $table thcv
 			join station_profile on station_profile.station_id = thcv.station_id
 			left outer join dxcc_entities on dxcc_entities.adif = thcv.COL_DXCC
-			left outer join lotw_users on lotw_users.callsign = thcv.col_call
-			left outer join satellite on thcv.col_prop_mode = 'SAT' and thcv.col_sat_name = COALESCE(NULLIF(satellite.name, ''), NULLIF(satellite.displayname, ''))
+			left outer join lotw_users on lotw_users.callsign = thcv.COL_CALL
+			left outer join satellite on thcv.COL_PROP_MODE = 'SAT' and thcv.COL_SAT_NAME = COALESCE(NULLIF(satellite.name, ''), NULLIF(satellite.displayname, ''))
 			where thcv.station_id in ($station_placeholders)
 			and UPPER(thcv.COL_STATE) = ?
 			and UPPER(TRIM(SUBSTRING_INDEX(thcv.COL_CNTY, ',', -1))) = ?

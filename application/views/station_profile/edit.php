@@ -213,9 +213,9 @@ if ($dxcc_list->result() > 0) {
 							<option value =""></option>
 							<?php
 								foreach($iota_list as $i){
-									echo '<option value=' . $i->tag;
-									if ($my_station_profile->station_iota == $i->tag) { echo ' selected'; }
-									echo '>' . $i->tag . ' - ' . $i->name . '</option>';
+									echo '<option value=' . $i->Tag;
+									if ($my_station_profile->station_iota == $i->Tag) { echo ' selected'; }
+									echo '>' . $i->Tag . ' - ' . $i->Name . '</option>';
 								}
 							?>
 						</select>

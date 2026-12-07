@@ -70,27 +70,27 @@ class WAPC extends CI_Model {
 				$wapcBand = $this->getWapcWorked($this->location_list, $band, $postdata);
 				foreach ($wapcBand as $line) {
 					// B
-					if($line->col_dxcc == '318'){
-						$bandWapc[$line->col_state][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "")\'>W</a></div>';
-						$provinces[$line->col_state]['count']++;
+					if($line->COL_DXCC == '318'){
+						$bandWapc[$line->COL_STATE][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "")\'>W</a></div>';
+						$provinces[$line->COL_STATE]['count']++;
 					}
 					// BS7
-					else if($line->col_dxcc == '506'){
+					else if($line->COL_DXCC == '506'){
 						$bandWapc['HI'][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("HI","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "")\'>W</a></div>';
 						$provinces['HI']['count']++;
 					}
 					// VR
-					else if($line->col_dxcc == '321'){
+					else if($line->COL_DXCC == '321'){
 						$bandWapc['HK'][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("HK","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "")\'>W</a></div>';
 						$provinces['HK']['count']++;
 					}
 					// XX9
-					else if($line->col_dxcc == '152'){
+					else if($line->COL_DXCC == '152'){
 						$bandWapc['MO'][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("MO","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "")\'>W</a></div>';
 						$provinces['MO']['count']++;
 					}
 					// BU-BX/BV9P
-					else if($line->col_dxcc == '386' || $line->col_dxcc == '505'){
+					else if($line->COL_DXCC == '386' || $line->COL_DXCC == '505'){
 						$bandWapc['TW'][$band] = '<div class="bg-danger awardsBgWarning"><a href=\'javascript:displayContacts("TW","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "")\'>W</a></div>';
 						$provinces['TW']['count']++;
 					}
@@ -100,27 +100,27 @@ class WAPC extends CI_Model {
 				$wapcBand = $this->getWapcConfirmed($this->location_list, $band, $postdata);
 				foreach ($wapcBand as $line) {
 					// B
-					if($line->col_dxcc === '318'){
-						$bandWapc[$line->col_state][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->col_state . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "'.$qsl.'")\'>C</a></div>';
-						$provinces[$line->col_state]['count']++;
+					if($line->COL_DXCC === '318'){
+						$bandWapc[$line->COL_STATE][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("' . $line->COL_STATE . '","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "'.$qsl.'")\'>C</a></div>';
+						$provinces[$line->COL_STATE]['count']++;
 					}
 					// BS7
-					else if($line->col_dxcc === '506'){
+					else if($line->COL_DXCC === '506'){
 						$bandWapc['HI'][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("HI","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "'.$qsl.'")\'>C</a></div>';
 						$provinces['HI']['count']++;
 					}
 					// VR
-					else if($line->col_dxcc == '321'){
+					else if($line->COL_DXCC == '321'){
 						$bandWapc['HK'][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("HK","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "'.$qsl.'")\'>C</a></div>';
 						$provinces['HK']['count']++;
 					}
 					// XX9
-					else if($line->col_dxcc == '152'){
+					else if($line->COL_DXCC == '152'){
 						$bandWapc['MO'][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("MO","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "'.$qsl.'")\'>C</a></div>';
 						$provinces['MO']['count']++;
 					}
 					// BU-BX/BV9P
-					else if($line->col_dxcc == '386' || $line->col_dxcc == '505'){
+					else if($line->COL_DXCC == '386' || $line->COL_DXCC == '505'){
 						$bandWapc['TW'][$band] = '<div class="bg-success awardsBgSuccess"><a href=\'javascript:displayContacts("TW","' . $band . '","All","All","'. $postdata['mode'] . '","WAPC", "'.$qsl.'")\'>C</a></div>';
 						$provinces['TW']['count']++;
 					}
@@ -132,7 +132,7 @@ class WAPC extends CI_Model {
 		if ($postdata['worked'] == NULL) {
 			$wapcBand = $this->getWapcWorked($this->location_list, $postdata['band'], $postdata);
 			foreach ($wapcBand as $line) {
-				unset($bandWapc[$line->col_state]);
+				unset($bandWapc[$line->COL_STATE]);
 			}
 		}
 
@@ -140,7 +140,7 @@ class WAPC extends CI_Model {
 		if ($postdata['confirmed'] == NULL) {
 			$wapcBand = $this->getWapcConfirmed($this->location_list, $postdata['band'], $postdata);
 			foreach ($wapcBand as $line) {
-				unset($bandWapc[$line->col_state]);
+				unset($bandWapc[$line->COL_STATE]);
 			}
 		}
 
@@ -165,11 +165,11 @@ class WAPC extends CI_Model {
 	 */
 	function getWapcWorked($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct col_state, col_dxcc FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE, COL_DXCC FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -179,10 +179,10 @@ class WAPC extends CI_Model {
 
 		$sql .= " and not exists (select 1 from ". $this->config->item('table_name') .
 			" where station_id in (". $location_list . ")" .
-			" and (col_state = thcv.col_state and col_dxcc = thcv.col_dxcc)";
+			" and (COL_STATE = thcv.COL_STATE and COL_DXCC = thcv.COL_DXCC)";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -202,11 +202,11 @@ class WAPC extends CI_Model {
 	 */
 	function getWapcConfirmed($location_list, $band, $postdata) {
 		$bindings=[];
-		$sql = "SELECT distinct col_state, col_dxcc FROM " . $this->config->item('table_name') . " thcv
+		$sql = "SELECT distinct COL_STATE, COL_DXCC FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_list . ")";
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -243,18 +243,18 @@ class WAPC extends CI_Model {
 		$bindings=[];
 		$sql = "SELECT count(
 			DISTINCT CASE
-				WHEN thcv.col_dxcc = '318' THEN thcv.col_state
-				WHEN thcv.col_dxcc = '506' THEN 'HI'
-				WHEN thcv.col_dxcc = '321' THEN 'HK'
-				WHEN thcv.col_dxcc = '152' THEN 'MO'
-				WHEN thcv.col_dxcc = '386' THEN 'TW'
-				WHEN thcv.col_dxcc = '505' THEN 'TW'
+				WHEN thcv.COL_DXCC = '318' THEN thcv.COL_STATE
+				WHEN thcv.COL_DXCC = '506' THEN 'HI'
+				WHEN thcv.COL_DXCC = '321' THEN 'HK'
+				WHEN thcv.COL_DXCC = '152' THEN 'MO'
+				WHEN thcv.COL_DXCC = '386' THEN 'TW'
+				WHEN thcv.COL_DXCC = '505' THEN 'TW'
 			END
 		) AS count FROM " . $this->config->item('table_name') . " thcv";
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		} else if ($band == 'All') {
@@ -264,16 +264,16 @@ class WAPC extends CI_Model {
 
 			$bandslots_list = "'".implode("','",$bandslots)."'";
 
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")";
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}
@@ -289,33 +289,33 @@ class WAPC extends CI_Model {
 		$bindings=[];
 		$sql = "SELECT count(
 			DISTINCT CASE
-				WHEN thcv.col_dxcc = '318' THEN thcv.col_state
-				WHEN thcv.col_dxcc = '506' THEN 'HI'
-				WHEN thcv.col_dxcc = '321' THEN 'HK'
-				WHEN thcv.col_dxcc = '152' THEN 'MO'
-				WHEN thcv.col_dxcc = '386' THEN 'TW'
-				WHEN thcv.col_dxcc = '505' THEN 'TW'
+				WHEN thcv.COL_DXCC = '318' THEN thcv.COL_STATE
+				WHEN thcv.COL_DXCC = '506' THEN 'HI'
+				WHEN thcv.COL_DXCC = '321' THEN 'HK'
+				WHEN thcv.COL_DXCC = '152' THEN 'MO'
+				WHEN thcv.COL_DXCC = '386' THEN 'TW'
+				WHEN thcv.COL_DXCC = '505' THEN 'TW'
 			END
 		) AS count FROM " . $this->config->item('table_name') . " thcv";
 		$sql .= " where station_id in (" . $location_list . ")";
 
 		if ($band == 'SAT') {
-			$sql .= " and thcv.col_prop_mode = ?";
+			$sql .= " and thcv.COL_PROP_MODE = ?";
 			$bindings[]=$band;
 		} else if ($band == 'All') {
 			$this->load->model('bands');
 			$bandslots = $this->bands->get_worked_bands('wapc');
 			$bandslots_list = "'".implode("','",$bandslots)."'";
-			$sql .= " and thcv.col_band in (" . $bandslots_list . ")";
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
+			$sql .= " and thcv.COL_BAND in (" . $bandslots_list . ")";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
 		} else {
-			$sql .= " and (thcv.col_prop_mode !='SAT' or thcv.col_prop_mode is NULL)";
-			$sql .= " and thcv.col_band = ?";
+			$sql .= " and (thcv.COL_PROP_MODE !='SAT' or thcv.COL_PROP_MODE is NULL)";
+			$sql .= " and thcv.COL_BAND = ?";
 			$bindings[]=$band;
 		}
 
 		if ($postdata['mode'] != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[]=$postdata['mode'];
 			$bindings[]=$postdata['mode'];
 		}

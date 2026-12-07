@@ -55,17 +55,17 @@
 						<?php
 							// Compact QSL markers
 							$qsl = '';
-							if (($qso->col_qsl_rcvd ?? '') == 'Y') { $qsl .= '<span class="badge text-bg-success" title="' . __("QSL card") . '">Q</span> '; }
-							if (($qso->col_lotw_qsl_rcvd ?? '') == 'Y') { $qsl .= '<span class="badge text-bg-success" title="' . __("LoTW") . '">L</span> '; }
-							if (($qso->col_eqsl_qsl_rcvd ?? '') == 'Y') { $qsl .= '<span class="badge text-bg-success" title="' . __("eQSL") . '">E</span> '; }
+							if (($qso->COL_QSL_RCVD ?? '') == 'Y') { $qsl .= '<span class="badge text-bg-success" title="' . __("QSL card") . '">Q</span> '; }
+							if (($qso->COL_LOTW_QSL_RCVD ?? '') == 'Y') { $qsl .= '<span class="badge text-bg-success" title="' . __("LoTW") . '">L</span> '; }
+							if (($qso->COL_EQSL_QSL_RCVD ?? '') == 'Y') { $qsl .= '<span class="badge text-bg-success" title="' . __("eQSL") . '">E</span> '; }
 							$confirmed = ($qsl !== '');
 						?>
-                        <tr id="qsoID-<?php echo $qso->col_primary_key; ?>"<?php echo $confirmed ? ' data-confirmed="1"' : ''; ?>>
+                        <tr id="qsoID-<?php echo $qso->COL_PRIMARY_KEY; ?>"<?php echo $confirmed ? ' data-confirmed="1"' : ''; ?>>
 							<td><div class="form-check"><input class="row-check form-check-input mt-0" type="checkbox" checked /></div></td>
-                            <td><?php echo '<a id="edit_qso" href="javascript:displayQso(' . (int) $qso->col_primary_key . ')">' . htmlspecialchars($qso->col_call) . '</a>'; ?></td>
-							<td><?php $timestamp = strtotime($qso->col_time_on); echo date($custom_date_format . ' H:i', $timestamp); ?></td>
-                            <td><?php echo html_escape($qso->col_submode ? $qso->col_submode : $qso->col_mode); ?></td>
-                            <td><?php echo html_escape($qso->col_band); ?></td>
+                            <td><?php echo '<a id="edit_qso" href="javascript:displayQso(' . (int) $qso->COL_PRIMARY_KEY . ')">' . htmlspecialchars($qso->COL_CALL) . '</a>'; ?></td>
+							<td><?php $timestamp = strtotime($qso->COL_TIME_ON); echo date($custom_date_format . ' H:i', $timestamp); ?></td>
+                            <td><?php echo html_escape($qso->COL_SUBMODE ? $qso->COL_SUBMODE : $qso->COL_MODE); ?></td>
+                            <td><?php echo html_escape($qso->COL_BAND); ?></td>
                             <td><?php echo html_escape($qso->station_profile_name); ?></td>
 							<td class="text-center"><?php echo $confirmed ? $qsl : '<span class="text-muted">—</span>'; ?></td>
 							<td class="lookupResult"></td>

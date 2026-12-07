@@ -49,13 +49,13 @@ class Jcc_model extends CI_Model {
 	private function qsl_condition($postdata) {
 		$conditions = [];
 		if (($postdata['qsl'] ?? null) == 1) {
-			$conditions[] = "col_qsl_rcvd = 'Y'";
+			$conditions[] = "COL_QSL_RCVD = 'Y'";
 		}
 		if (($postdata['lotw'] ?? null) == 1) {
-			$conditions[] = "col_lotw_qsl_rcvd = 'Y'";
+			$conditions[] = "COL_LOTW_QSL_RCVD = 'Y'";
 		}
 		if (($postdata['eqsl'] ?? null) == 1) {
-			$conditions[] = "col_eqsl_qsl_rcvd = 'Y'";
+			$conditions[] = "COL_EQSL_QSL_RCVD = 'Y'";
 		}
 		if (($postdata['qrz'] ?? null) == 1) {
 			$conditions[] = "COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y'";
@@ -82,7 +82,7 @@ class Jcc_model extends CI_Model {
 	 * numbers down to their first four digits.
 	 */
 	private function entity_expr() {
-		return "case when col_cnty in (" . $this->quoted_in_list(array_keys($this->ja_kus)) . ") then left(col_cnty, 4) else col_cnty end";
+		return "case when COL_CNTY in (" . $this->quoted_in_list(array_keys($this->ja_kus)) . ") then left(COL_CNTY, 4) else COL_CNTY end";
 	}
 
 	/**
@@ -93,30 +93,30 @@ class Jcc_model extends CI_Model {
 	private function matching_where($postdata, &$bindings) {
 		$in_list = $this->quoted_in_list(array_merge(array_keys($this->jcc_cities($postdata)), array_keys($this->ja_kus)));
 
-		$where = "col_dxcc in ('339')
-			and col_cnty in (" . $in_list . ")
+		$where = "COL_DXCC in ('339')
+			and COL_CNTY in (" . $in_list . ")
 			and station_id in (" . $this->location_list . ")";
 
 		$band = $postdata['band'] ?? 'All';
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$where .= " and col_prop_mode = ?";
+				$where .= " and COL_PROP_MODE = ?";
 			} else {
-				$where .= " and col_band = ?";
+				$where .= " and COL_BAND = ?";
 			}
 			$bindings[] = $band;
 		}
 
 		$mode = $postdata['mode'] ?? 'All';
 		if ($mode != 'All') {
-			$where .= " and (col_mode = ? or col_submode = ?)";
+			$where .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$bindings[] = $mode;
 			$bindings[] = $mode;
 		}
 
 		$prop_mode = $postdata['prop_mode'] ?? 'All';
 		if ($prop_mode != 'All') {
-			$where .= " and col_prop_mode = ?";
+			$where .= " and COL_PROP_MODE = ?";
 			$bindings[] = $prop_mode;
 		}
 

@@ -23,21 +23,21 @@ if ($result) { ?>
 			</thead>
 			<tbody>
 				<?php foreach ($result as $qso) {
-					$qsotimestamp = strtotime($qso->col_time_on);
+					$qsotimestamp = strtotime($qso->COL_TIME_ON);
 					$confirmationtimestamp = strtotime($qso->rxdate);
 					?>
 					<tr>
-						<td style="text-align: center; vertical-align: middle;" ><a class="callsign" href="javascript:displayQso(<?php echo (int) $qso->col_primary_key; ?>)"><?php echo html_escape($qso->col_call); ?></a></td>
+						<td style="text-align: center; vertical-align: middle;" ><a class="callsign" href="javascript:displayQso(<?php echo (int) $qso->COL_PRIMARY_KEY; ?>)"><?php echo html_escape($qso->COL_CALL); ?></a></td>
 						<td style="text-align: center; vertical-align: middle;" ><?php echo date($custom_date_format, $qsotimestamp) . ' ' . date('H:i', $qsotimestamp)?></td>
-						<td style="text-align: center; vertical-align: middle;" ><?php echo html_escape($qso->col_submode == null ? $qso->col_mode : $qso->col_submode);?></td>
-						<td style="text-align: center; vertical-align: middle;" ><?php if($qso->col_sat_name != null) { echo html_escape($qso->col_sat_name); } else { echo html_escape(strtolower($qso->col_band)); };?></td>
-						<td style="text-align: center; vertical-align: middle;" ><?php if($qso->col_vucc_grids != null) { echo html_escape($qso->col_vucc_grids); } else { echo html_escape($qso->col_gridsquare); } ;?></td>
+						<td style="text-align: center; vertical-align: middle;" ><?php echo html_escape($qso->COL_SUBMODE == null ? $qso->COL_MODE : $qso->COL_SUBMODE);?></td>
+						<td style="text-align: center; vertical-align: middle;" ><?php if($qso->COL_SAT_NAME != null) { echo html_escape($qso->COL_SAT_NAME); } else { echo html_escape(strtolower($qso->COL_BAND)); };?></td>
+						<td style="text-align: center; vertical-align: middle;" ><?php if($qso->COL_VUCC_GRIDS != null) { echo html_escape($qso->COL_VUCC_GRIDS); } else { echo html_escape($qso->COL_GRIDSQUARE); } ;?></td>
 						<td style="text-align: center; vertical-align: middle;" ><?php echo date($custom_date_format, $confirmationtimestamp)." ".date('H:i', $confirmationtimestamp);
 						if ($qso->qslcount ?? 0 != 0) {
-							echo ' <a href="javascript:displayQsl('.$qso->col_primary_key.');"><i class="fa fa-id-card"></i></a>';
+							echo ' <a href="javascript:displayQsl('.$qso->COL_PRIMARY_KEY.');"><i class="fa fa-id-card"></i></a>';
 						}
 						if ($qso->type == 'eQSL') {
-							echo ' <a href="'.site_url('eqsl/image/'.$qso->col_primary_key).'" data-fancybox="images" data-width="528" data-height="336"><i class="fa fa-id-card"></i></a>';
+							echo ' <a href="'.site_url('eqsl/image/'.$qso->COL_PRIMARY_KEY).'" data-fancybox="images" data-width="528" data-height="336"><i class="fa fa-id-card"></i></a>';
 						}
 						?></td>
 						<td style="text-align: center; vertical-align: middle;" ><?php echo $qso->type;?></td>

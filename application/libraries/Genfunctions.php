@@ -19,13 +19,13 @@ class Genfunctions
 			(($postdata['dcl'] ?? '') != '') ||
 			(($postdata['eqsl'] ?? '') != '') ) {
 			if (($postdata['qsl'] ?? '') != '') {
-				array_push($qsl, "col_qsl_rcvd = 'Y'");
+				array_push($qsl, "COL_QSL_RCVD = 'Y'");
 			}
 			if (($postdata['lotw'] ?? '') != '') {
-				array_push($qsl, "col_lotw_qsl_rcvd = 'Y'");
+				array_push($qsl, "COL_LOTW_QSL_RCVD = 'Y'");
 			}
 			if (($postdata['eqsl'] ?? '') != '') {
-				array_push($qsl, "col_eqsl_qsl_rcvd = 'Y'");
+				array_push($qsl, "COL_EQSL_QSL_RCVD = 'Y'");
 			}
 			if (($postdata['qrz'] ?? '') != '') {
 				array_push($qsl, "COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y'");
@@ -61,28 +61,28 @@ class Genfunctions
 			$sat_selected = in_array('SAT', $band, true);
 			$bands = array_values(array_diff($band, array('SAT')));
 			if ($sat_selected && empty($bands)) {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = 'SAT';
 			} else if ($sat_selected) {
-				$sql .= " and (col_band in (" . implode(',', array_fill(0, count($bands), '?')) . ") or col_prop_mode = ?)";
+				$sql .= " and (COL_BAND in (" . implode(',', array_fill(0, count($bands), '?')) . ") or COL_PROP_MODE = ?)";
 				foreach ($bands as $b) {
 					$binding[] = $b;
 				}
 				$binding[] = 'SAT';
 			} else {
-				$sql .= " and (col_prop_mode !='SAT' or col_prop_mode is NULL)";
-				$sql .= " and col_band in (" . implode(',', array_fill(0, count($bands), '?')) . ")";
+				$sql .= " and (COL_PROP_MODE !='SAT' or COL_PROP_MODE is NULL)";
+				$sql .= " and COL_BAND in (" . implode(',', array_fill(0, count($bands), '?')) . ")";
 				foreach ($bands as $b) {
 					$binding[] = $b;
 				}
 			}
 		} else if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $band;
 			} else {
-				$sql .= " and (col_prop_mode !='SAT' or col_prop_mode is NULL)";
-				$sql .= " and col_band = ?";
+				$sql .= " and (COL_PROP_MODE !='SAT' or COL_PROP_MODE is NULL)";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		}
@@ -105,7 +105,7 @@ class Genfunctions
 		foreach ($mode as $m) {
 			$binding[] = $m;
 			$binding[] = $m;
-			$conditions[] = "(col_mode = ? or col_submode = ?)";
+			$conditions[] = "(COL_MODE = ? or COL_SUBMODE = ?)";
 		}
 		return ' and (' . implode(' or ', $conditions) . ')';
 	}

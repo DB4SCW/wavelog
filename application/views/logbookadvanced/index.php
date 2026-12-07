@@ -505,8 +505,8 @@ $options = json_decode($options);
                                             <option value="">-</option>
                                             <?php
                                             foreach ($iotaarray as $iota) {
-                                                echo '<option value=' . $iota->tag;
-                                                echo '>' . $iota->tag . ' - ' . $iota->name . '</option>';
+                                                echo '<option value=' . $iota->Tag;
+                                                echo '>' . $iota->Tag . ' - ' . $iota->Name . '</option>';
                                             }
                                             ?>
                                         </select>

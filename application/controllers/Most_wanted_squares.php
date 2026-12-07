@@ -60,7 +60,7 @@ class Most_wanted_squares extends CI_Controller {
 			$worked[] = $row['gridsquare'];
 		}
 		foreach ($this->dxatlas_model->get_grids($station_id, $band, 'All', 'All', 'All', 'All', '', '', 'none', 'multi') as $row) {
-			foreach (explode(',', $row['col_vucc_grids']) as $grid) {
+			foreach (explode(',', $row['COL_VUCC_GRIDS']) as $grid) {
 				$worked[] = strtoupper(substr(trim($grid), 0, 4));
 			}
 		}

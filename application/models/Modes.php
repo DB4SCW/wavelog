@@ -51,7 +51,7 @@ class Modes extends CI_Model {
 
 		$query = $this->db->query('select qrgmode from adif_modes where mode = ?', $bindings);
 		if ($query->num_rows() > 0) {
-			return $query->row()->QRGMODE;
+			return $query->row()->qrgmode;
 		} else {
 			return '';
 		}

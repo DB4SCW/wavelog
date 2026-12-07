@@ -9,13 +9,13 @@ class Dbtools_model extends CI_Model {
 		// get all records with no COL_CONT
 		$this->db->trans_start();
 		$sql = "UPDATE " . $this->config->item('table_name') . "
-			JOIN dxcc_entities ON " . $this->config->item('table_name') . ".col_dxcc = dxcc_entities.adif
+			JOIN dxcc_entities ON " . $this->config->item('table_name') . ".COL_DXCC = dxcc_entities.adif
 			JOIN station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
-			SET col_cont = dxcc_entities.cont
-			WHERE (COALESCE(" . $this->config->item('table_name') . ".col_cont, '') = ''  or " . $this->config->item('table_name') . ".col_cont not in ('AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'))
+			SET COL_CONT = dxcc_entities.cont
+			WHERE (COALESCE(" . $this->config->item('table_name') . ".COL_CONT, '') = ''  or " . $this->config->item('table_name') . ".COL_CONT not in ('AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'))
 			AND station_profile.user_id = ?
-			AND col_dxcc REGEXP '^[0-9]+$'
-			AND col_dxcc != '0'";
+			AND COL_DXCC REGEXP '^[0-9]+$'
+			AND COL_DXCC != '0'";
 
 		$bindings[] = $this->session->userdata('user_id');
 
@@ -119,28 +119,28 @@ class Dbtools_model extends CI_Model {
 			return ['status' => 'error', 'message' => __("VuccGrids table is empty. Please import the VUCC grids data first.")];
 		}
 
-		$sql = "select col_primary_key, col_sat_name, col_time_on, col_call, col_band, col_gridsquare, col_dxcc, col_country, station_profile_name, col_lotw_qsl_rcvd, col_mode, col_submode,
+		$sql = "select COL_PRIMARY_KEY, COL_SAT_NAME, COL_TIME_ON, COL_CALL, COL_BAND, COL_GRIDSQUARE, COL_DXCC, COL_COUNTRY, station_profile_name, COL_LOTW_QSL_RCVD, COL_MODE, COL_SUBMODE,
 			(
 			select group_concat(distinct gridsquare order by gridsquare separator ', ')
 			from vuccgrids
-			where adif = thcv.col_dxcc
+			where adif = thcv.COL_DXCC
 				order by gridsquare asc
 			) as correctgridsquare
 		from " . $this->config->item('table_name') . " thcv
 		join station_profile on thcv.station_id = station_profile.station_id
 		join dxcc_entities on dxcc_entities.adif = thcv.COL_DXCC
 		where station_profile.user_id = ?
-		and thcv.col_dxcc > 0
+		and thcv.COL_DXCC > 0
 		and not exists (
 			select 1
 			from vuccgrids
-			where adif = thcv.col_dxcc
-			and gridsquare = substr(thcv.col_gridsquare, 1, 4)
+			where adif = thcv.COL_DXCC
+			and gridsquare = substr(thcv.COL_GRIDSQUARE, 1, 4)
 		)
-		and exists (select 1 from vuccgrids where adif = thcv.col_dxcc)
-		and thcv.col_dxcc > 0
-		and thcv.col_gridsquare is not null
-		and thcv.col_gridsquare <> ''";
+		and exists (select 1 from vuccgrids where adif = thcv.COL_DXCC)
+		and thcv.COL_DXCC > 0
+		and thcv.COL_GRIDSQUARE is not null
+		and thcv.COL_GRIDSQUARE <> ''";
 
 		$bindings[] = [$this->session->userdata('user_id')];
 
@@ -149,7 +149,7 @@ class Dbtools_model extends CI_Model {
 			$bindings[] = $stationid;
 		}
 
-		$sql .= " order by station_profile_name, col_time_on desc";
+		$sql .= " order by station_profile_name, COL_TIME_ON desc";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -159,8 +159,8 @@ class Dbtools_model extends CI_Model {
 		$sql = "select count(*) as count from " . $this->config->item('table_name') . " thcv
 			join station_profile on thcv.station_id = station_profile.station_id
 			where station_profile.user_id = ?
-			and (coalesce(thcv.col_cont, '') = '' or thcv.col_cont not in ('AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'))
-			and thcv.col_dxcc != 0";
+			and (coalesce(thcv.COL_CONT, '') = '' or thcv.COL_CONT not in ('AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'))
+			and thcv.COL_DXCC != 0";
 
 		$bindings[] = [$this->session->userdata('user_id')];
 
@@ -199,12 +199,12 @@ class Dbtools_model extends CI_Model {
 		$supported_dxcc_list = $this->geojson->getSupportedDxccs();
 		$supported_dxcc_array = array_keys($supported_dxcc_list);
 
-		$sql = "select count(*) as count, col_dxcc, dxcc_entities.name as dxcc_name, dxcc_entities.prefix from " . $this->config->item('table_name') . " thcv
+		$sql = "select count(*) as count, COL_DXCC, dxcc_entities.name as dxcc_name, dxcc_entities.prefix from " . $this->config->item('table_name') . " thcv
 		join station_profile on thcv.station_id = station_profile.station_id
-		join dxcc_entities on thcv.col_dxcc = dxcc_entities.adif
-		where station_profile.user_id = ? and coalesce(thcv.col_state, '') = ''
-		and thcv.col_dxcc in (" . implode(',', array_map('intval', $supported_dxcc_array)) . ")
-		and length(thcv.col_gridsquare) >= 6";
+		join dxcc_entities on thcv.COL_DXCC = dxcc_entities.adif
+		where station_profile.user_id = ? and coalesce(thcv.COL_STATE, '') = ''
+		and thcv.COL_DXCC in (" . implode(',', array_map('intval', $supported_dxcc_array)) . ")
+		and length(thcv.COL_GRIDSQUARE) >= 6";
 
 		$bindings[] = [$this->session->userdata('user_id')];
 
@@ -213,7 +213,7 @@ class Dbtools_model extends CI_Model {
 			$bindings[] = $stationid;
 		}
 
-		$sql .= " group by col_dxcc, dxcc_entities.name, dxcc_entities.prefix
+		$sql .= " group by COL_DXCC, dxcc_entities.name, dxcc_entities.prefix
 		order by dxcc_entities.prefix";
 
 
@@ -313,7 +313,7 @@ class Dbtools_model extends CI_Model {
 		$candidates = $this->check_missing_state($stationid);
 
 		foreach ($candidates as $candidate) {
-			$dxcc = $candidate->col_dxcc;
+			$dxcc = $candidate->COL_DXCC;
 			$dxcc_name = isset($candidate->dxcc_name) ? ucwords(strtolower($candidate->dxcc_name), "- (/") : '';
 
 			$result = $this->fixStateBatch($dxcc, $stationid);
@@ -383,7 +383,7 @@ class Dbtools_model extends CI_Model {
 	}
 
 	function getStateListQsos($dxcc, $stationid) {
-		$sql = "SELECT col_primary_key, col_call, col_time_on, col_mode, col_submode, col_band, col_state, col_gridsquare, d.name as dxcc_name, station_profile.station_profile_name FROM " . $this->config->item('table_name') . " qsos
+		$sql = "SELECT COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_MODE, COL_SUBMODE, COL_BAND, COL_STATE, COL_GRIDSQUARE, d.name as dxcc_name, station_profile.station_profile_name FROM " . $this->config->item('table_name') . " qsos
 				JOIN station_profile ON qsos.station_id = station_profile.station_id
 				LEFT JOIN dxcc_entities d ON qsos.COL_DXCC = d.adif
 				WHERE qsos.COL_DXCC = ? AND station_profile.user_id = ?
@@ -413,9 +413,9 @@ class Dbtools_model extends CI_Model {
 		run can be cancelled by the user.
 	*/
 	public function lookup_missing_grid($qsoID) {
-		$sql = "SELECT qsos.col_primary_key, qsos.col_call FROM " . $this->config->item('table_name') . " qsos
+		$sql = "SELECT qsos.COL_PRIMARY_KEY, qsos.COL_CALL FROM " . $this->config->item('table_name') . " qsos
 				JOIN station_profile ON qsos.station_id = station_profile.station_id
-				WHERE qsos.col_primary_key = ? AND station_profile.user_id = ?
+				WHERE qsos.COL_PRIMARY_KEY = ? AND station_profile.user_id = ?
 				AND (qsos.COL_GRIDSQUARE IS NULL OR qsos.COL_GRIDSQUARE = '')
 				AND (qsos.COL_VUCC_GRIDS IS NULL OR qsos.COL_VUCC_GRIDS = '')";
 
@@ -434,7 +434,7 @@ class Dbtools_model extends CI_Model {
 			$this->load->library('callbook');
 		}
 
-		$callbook = $this->callbook->getCallbookData($row->col_call);
+		$callbook = $this->callbook->getCallbookData($row->COL_CALL);
 
 		if (isset($callbook)) {
 			if (!empty($callbook['error'])) {
@@ -458,7 +458,7 @@ class Dbtools_model extends CI_Model {
 	}
 
 	public function getMissingGridQsos($stationid) {
-		$sql = "SELECT col_primary_key, col_call, col_time_on, col_mode, col_submode, col_band, col_state, col_gridsquare, col_qsl_rcvd, col_lotw_qsl_rcvd, col_eqsl_qsl_rcvd, station_profile.station_profile_name FROM " . $this->config->item('table_name') . " qsos
+		$sql = "SELECT COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_MODE, COL_SUBMODE, COL_BAND, COL_STATE, COL_GRIDSQUARE, COL_QSL_RCVD, COL_LOTW_QSL_RCVD, COL_EQSL_QSL_RCVD, station_profile.station_profile_name FROM " . $this->config->item('table_name') . " qsos
 				JOIN station_profile ON qsos.station_id = station_profile.station_id
 				WHERE station_profile.user_id = ?
 				AND (qsos.COL_GRIDSQUARE IS NULL OR qsos.COL_GRIDSQUARE = '')
@@ -496,26 +496,26 @@ class Dbtools_model extends CI_Model {
 		foreach ($callarray->result() as $call) {
 
             $i++;
-			$dxcc = $dxccobj->dxcc_lookup($call->col_call, $call->date);
+			$dxcc = $dxccobj->dxcc_lookup($call->COL_CALL, $call->date);
 
             $dxcc['adif'] = (isset($dxcc['adif'])) ? $dxcc['adif'] : 0;
             $dxcc['entity'] = (isset($dxcc['entity'])) ? $dxcc['entity'] : 'None';
 
-            if (($call->col_dxcc ?? 'Unset') != $dxcc['adif']) {
+            if (($call->COL_DXCC ?? 'Unset') != $dxcc['adif']) {
                 $result[] = array(
-                                'callsign'          => $call->col_call,
+                                'callsign'          => $call->COL_CALL,
 								'qso_date'          => $call->date,
-								'mode'              => isset($call->col_mode) ? $call->col_mode : '',
-								'submode'           => isset($call->col_submode) ? $call->col_submode : '',
-								'band'              => isset($call->col_band) ? $call->col_band : '',
-								'sat_name'          => isset($call->col_sat_name) ? $call->col_sat_name : '',
-								'lotw_qsl_rcvd'     => isset($call->col_lotw_qsl_rcvd) ? $call->col_lotw_qsl_rcvd : '',
+								'mode'              => isset($call->COL_MODE) ? $call->COL_MODE : '',
+								'submode'           => isset($call->COL_SUBMODE) ? $call->COL_SUBMODE : '',
+								'band'              => isset($call->COL_BAND) ? $call->COL_BAND : '',
+								'sat_name'          => isset($call->COL_SAT_NAME) ? $call->COL_SAT_NAME : '',
+								'lotw_qsl_rcvd'     => isset($call->COL_LOTW_QSL_RCVD) ? $call->COL_LOTW_QSL_RCVD : '',
 								'station_profile'   => $call->station_profile_name,
-                                'existing_dxcc'     => $call->col_country,
-                                'existing_adif'     => $call->col_dxcc,
+                                'existing_dxcc'     => $call->COL_COUNTRY,
+                                'existing_adif'     => $call->COL_DXCC,
                                 'result_country'    => ucwords(strtolower($dxcc['entity']), "- (/"),
                                 'result_adif'       => $dxcc['adif'],
-								'id' 			    => $call->col_primary_key,
+								'id' 			    => $call->COL_PRIMARY_KEY,
                             );
             }
         }
@@ -534,7 +534,7 @@ class Dbtools_model extends CI_Model {
 	}
 
 	function getQsos($stationid) {
-		$sql = 'select distinct col_country, col_sat_name, col_call, col_dxcc, date(col_time_on) date, col_mode, col_submode, col_band, col_lotw_qsl_rcvd, station_profile.station_profile_name, col_primary_key
+		$sql = 'select distinct COL_COUNTRY, COL_SAT_NAME, COL_CALL, COL_DXCC, date(COL_TIME_ON) date, COL_MODE, COL_SUBMODE, COL_BAND, COL_LOTW_QSL_RCVD, station_profile.station_profile_name, COL_PRIMARY_KEY
 			from ' . $this->config->item('table_name') . '
 			join station_profile on ' . $this->config->item('table_name') . '.station_id = station_profile.station_id
 			where station_profile.user_id = ?';
@@ -556,7 +556,7 @@ class Dbtools_model extends CI_Model {
 	function fixDxccSelected($ids) {
 		$sql = "select COL_PRIMARY_KEY, COL_CALL, COL_TIME_ON, COL_TIME_OFF, station_profile.station_profile_name from " . $this->config->item('table_name') .
 		" join station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
-		where station_profile.user_id = ? and " . $this->config->item('table_name') . ".col_primary_key in ?";
+		where station_profile.user_id = ? and " . $this->config->item('table_name') . ".COL_PRIMARY_KEY in ?";
 
 		$r = $this->db->query($sql, array($this->session->userdata('user_id'), json_decode($ids, true)));
 
@@ -586,11 +586,11 @@ class Dbtools_model extends CI_Model {
 	function getIncorrectCqZones($stationid) {
 		if(!clubaccess_check(9)) return;
 
-		$sql = "select *, (select group_concat(distinct cqzone order by cqzone separator ', ') from dxcc_master where countrycode = thcv.col_dxcc and cqzone <> '' order by cqzone asc) as correctcqzone
+		$sql = "select *, (select group_concat(distinct CQZone order by CQZone separator ', ') from dxcc_master where CountryCode = thcv.COL_DXCC and CQZone <> '' order by CQZone asc) as correctcqzone
 		from " . $this->config->item('table_name') . " thcv
 		join station_profile on thcv.station_id = station_profile.station_id
 		where station_profile.user_id = ?
-		and not exists (select 1 from dxcc_master where countrycode = thcv.col_dxcc and cqzone = col_cqz) and col_dxcc > 0
+		and not exists (select 1 from dxcc_master where CountryCode = thcv.COL_DXCC and CQZone = COL_CQZ) and COL_DXCC > 0
 		";
 
 		$params[] = $this->session->userdata('user_id');
@@ -600,7 +600,7 @@ class Dbtools_model extends CI_Model {
 			$params[] = $stationid;
 		}
 
-		$sql .= " order by station_profile.station_profile_name, thcv.col_time_on desc
+		$sql .= " order by station_profile.station_profile_name, thcv.COL_TIME_ON desc
 		limit 5000";
 
 		$query = $this->db->query($sql, $params);
@@ -611,11 +611,11 @@ class Dbtools_model extends CI_Model {
 	function getIncorrectItuZones($stationid) {
 		if(!clubaccess_check(9)) return;
 
-		$sql = "select *, (select group_concat(distinct ituzone order by ituzone separator ', ') from dxcc_master where countrycode = thcv.col_dxcc and ituzone <> '' order by ituzone asc) as correctituzone
+		$sql = "select *, (select group_concat(distinct ITUZone order by ITUZone separator ', ') from dxcc_master where CountryCode = thcv.COL_DXCC and ITUZone <> '' order by ITUZone asc) as correctituzone
 		from " . $this->config->item('table_name') . " thcv
 		join station_profile on thcv.station_id = station_profile.station_id
 		where station_profile.user_id = ?
-		and not exists (select 1 from dxcc_master where countrycode = thcv.col_dxcc and ituzone = col_ituz) and col_dxcc > 0
+		and not exists (select 1 from dxcc_master where CountryCode = thcv.COL_DXCC and ITUZone = COL_ITUZ) and COL_DXCC > 0
 		";
 
 		$params[] = $this->session->userdata('user_id');
@@ -625,7 +625,7 @@ class Dbtools_model extends CI_Model {
 			$params[] = $stationid;
 		}
 
-		$sql .= " order by station_profile.station_profile_name, thcv.col_time_on desc
+		$sql .= " order by station_profile.station_profile_name, thcv.COL_TIME_ON desc
 		limit 5000";
 
 		$query = $this->db->query($sql, $params);
@@ -646,7 +646,7 @@ class Dbtools_model extends CI_Model {
 				return $stationCompare;
 			}
 			// If same station, sort by time_on descending (newest first)
-			return strtotime($b->col_time_on) - strtotime($a->col_time_on);
+			return strtotime($b->COL_TIME_ON) - strtotime($a->COL_TIME_ON);
 		});
 
 		return $merged;
@@ -660,16 +660,16 @@ class Dbtools_model extends CI_Model {
 	 *
 	 */
 	public function checkSingleIota($stationid) {
-		$sql = "select col_primary_key, col_time_on, col_call, col_sat_name, col_band, col_gridsquare, col_dxcc, col_country, station_profile_name, col_lotw_qsl_rcvd, col_mode, col_submode, col_iota, iotadxcc.name as correctdxcc
+		$sql = "select COL_PRIMARY_KEY, COL_TIME_ON, COL_CALL, COL_SAT_NAME, COL_BAND, COL_GRIDSQUARE, COL_DXCC, COL_COUNTRY, station_profile_name, COL_LOTW_QSL_RCVD, COL_MODE, COL_SUBMODE, COL_IOTA, iotadxcc.name as correctdxcc
 		FROM  " . $this->config->item('table_name') . "  thcv
 		JOIN station_profile on thcv.station_id = station_profile.station_id
 		JOIN dxcc_entities on dxcc_entities.adif = thcv.COL_DXCC
-		JOIN iota on thcv.col_iota = iota.tag
-		JOIN dxcc_entities iotadxcc on iota.dxccid = iotadxcc.adif
+		JOIN iota on thcv.COL_IOTA = iota.Tag
+		JOIN dxcc_entities iotadxcc on iota.DXCCID = iotadxcc.adif
 		WHERE station_profile.user_id = ?
-		AND thcv.col_dxcc > 0
-		AND thcv.col_dxcc <> iota.dxccid
-		AND iota.dxccid > 0";
+		AND thcv.COL_DXCC > 0
+		AND thcv.COL_DXCC <> iota.DXCCID
+		AND iota.DXCCID > 0";
 
 		$bindings[] = $this->session->userdata('user_id');
 
@@ -678,7 +678,7 @@ class Dbtools_model extends CI_Model {
 			$bindings[] = $stationid;
 		}
 
-		$sql .= " order by station_profile_name, col_time_on desc";
+		$sql .= " order by station_profile_name, COL_TIME_ON desc";
 
 		$query = $this->db->query($sql, $bindings);
 		return $query->result();
@@ -715,9 +715,9 @@ class Dbtools_model extends CI_Model {
 			// Build IN clause for SQL
 			$adifListStr = implode(',', $adifList);
 
-			$sql = "SELECT thcv.col_primary_key, thcv.col_sat_name, thcv.col_time_on, thcv.col_call, thcv.col_band, thcv.col_gridsquare,
-					thcv.col_dxcc, thcv.col_country, station_profile.station_profile_name, thcv.col_lotw_qsl_rcvd,
-					thcv.col_mode, thcv.col_submode, thcv.col_iota,
+			$sql = "SELECT thcv.COL_PRIMARY_KEY, thcv.COL_SAT_NAME, thcv.COL_TIME_ON, thcv.COL_CALL, thcv.COL_BAND, thcv.COL_GRIDSQUARE,
+					thcv.COL_DXCC, thcv.COL_COUNTRY, station_profile.station_profile_name, thcv.COL_LOTW_QSL_RCVD,
+					thcv.COL_MODE, thcv.COL_SUBMODE, thcv.COL_IOTA,
 					(
 						SELECT GROUP_CONCAT(DISTINCT d.name ORDER BY d.name SEPARATOR ', ')
 						FROM dxcc_entities d
@@ -726,9 +726,9 @@ class Dbtools_model extends CI_Model {
 					FROM " . $this->config->item('table_name') . " thcv
 					JOIN station_profile ON thcv.station_id = station_profile.station_id
 					JOIN dxcc_entities ON dxcc_entities.adif = thcv.COL_DXCC
-					JOIN iota ON thcv.col_iota = iota.tag
+					JOIN iota ON thcv.COL_IOTA = iota.Tag
 					WHERE station_profile.user_id = ?
-					AND thcv.col_iota = ?
+					AND thcv.COL_IOTA = ?
 					AND dxcc_entities.adif NOT IN ($adifListStr)";
 
 			$bindings[] = $this->session->userdata('user_id');
@@ -739,7 +739,7 @@ class Dbtools_model extends CI_Model {
 				$bindings[] = $stationid;
 			}
 
-			$sql .= " ORDER BY station_profile_name, col_time_on DESC";
+			$sql .= " ORDER BY station_profile_name, COL_TIME_ON DESC";
 
 			$query = $this->db->query($sql, $bindings);
 			$results = $query->result();
@@ -756,7 +756,7 @@ class Dbtools_model extends CI_Model {
 				return $stationCompare;
 			}
 			// If same station, sort by time_on descending (newest first)
-			return strtotime($b->col_time_on) - strtotime($a->col_time_on);
+			return strtotime($b->COL_TIME_ON) - strtotime($a->COL_TIME_ON);
 		});
 
 		return $allResults;

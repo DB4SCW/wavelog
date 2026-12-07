@@ -24,7 +24,7 @@ class Logbookadvanced_model extends CI_Model {
 	 */
 	public function dupeSearchQuery($searchCriteria, $binding) {
 		$this->dupe_later_ids = [];
-		$order_by = ' ORDER BY col_call';
+		$order_by = ' ORDER BY COL_CALL';
 
 		// Build dynamic PARTITION BY
 		$partition_by = "COL_CALL";
@@ -41,7 +41,7 @@ class Logbookadvanced_model extends CI_Model {
 			$conditions[] = "COL_PROP_MODE = 'SAT' AND COL_SAT_NAME <> '' AND COL_SAT_NAME IS NOT NULL";
 		}
 		if (isset($searchCriteria['dupedate']) && $searchCriteria['dupedate'] === 'Y') {
-			$order_by = ' ORDER BY col_call, col_time_on DESC';
+			$order_by = ' ORDER BY COL_CALL, COL_TIME_ON DESC';
 		}
 
 		if (isset($searchCriteria['de']) && $searchCriteria['de'] == '') {
@@ -74,23 +74,23 @@ class Logbookadvanced_model extends CI_Model {
 
 		// Build the dupedate HAVING condition
 		$having_condition = isset($searchCriteria['dupedate']) && $searchCriteria['dupedate'] === 'Y'
-			? "AND TIMESTAMPDIFF(SECOND, prev_time_on, col_time_on) <= $dupe_time"
+			? "AND TIMESTAMPDIFF(SECOND, prev_time_on, COL_TIME_ON) <= $dupe_time"
 			: "";
 
 		$id_sql = "
 			WITH ranked AS (
 				SELECT
-					q.col_primary_key,
+					q.COL_PRIMARY_KEY,
 					q.COL_CALL,
-					q.col_time_on,
+					q.COL_TIME_ON,
 					q.station_id,
-					LAG(q.col_time_on) OVER (
+					LAG(q.COL_TIME_ON) OVER (
 						PARTITION BY $partition_by
-						ORDER BY q.col_time_on
+						ORDER BY q.COL_TIME_ON
 					) as prev_time_on,
-					LAG(q.col_primary_key) OVER (
+					LAG(q.COL_PRIMARY_KEY) OVER (
 						PARTITION BY $partition_by
-						ORDER BY q.col_time_on
+						ORDER BY q.COL_TIME_ON
 					) as prev_primary_key
 				FROM " . $this->config->item('table_name') . " q
 				JOIN station_profile sp ON q.station_id = sp.station_id
@@ -99,7 +99,7 @@ class Logbookadvanced_model extends CI_Model {
 					$where_conditions
 			)
 			SELECT
-				col_primary_key,
+				COL_PRIMARY_KEY,
 				prev_primary_key
 			FROM ranked
 			WHERE prev_time_on IS NOT NULL
@@ -110,8 +110,8 @@ class Logbookadvanced_model extends CI_Model {
 
 		$ids2fetch = [];
 		foreach ($id_query->result() as $id) {
-			$this->dupe_later_ids[] = (int)$id->col_primary_key;
-			$ids2fetch[] = $id->col_primary_key;
+			$this->dupe_later_ids[] = (int)$id->COL_PRIMARY_KEY;
+			$ids2fetch[] = $id->COL_PRIMARY_KEY;
 			if ($id->prev_primary_key) {
 				$ids2fetch[] = $id->prev_primary_key;
 			}
@@ -154,14 +154,14 @@ class Logbookadvanced_model extends CI_Model {
 		}
 
 		$sql = "
-			SELECT qsos.*, qsos.last_modified AS qso_last_modified, dxcc_entities.*, lotw_users.*, station_profile.*, satellite.*, dxcc_entities.name as dxccname, mydxcc.name AS station_country, exists(select 1 from qsl_images where qsoid = qsos.COL_PRIMARY_KEY) as qslcount, coalesce(contest.name, qsos.col_contest_id) as contestname
+			SELECT qsos.*, qsos.last_modified AS qso_last_modified, dxcc_entities.*, lotw_users.*, station_profile.*, satellite.*, dxcc_entities.name as dxccname, mydxcc.name AS station_country, exists(select 1 from qsl_images where qsoid = qsos.COL_PRIMARY_KEY) as qslcount, coalesce(contest.name, qsos.COL_CONTEST_ID) as contestname
 			FROM " . $this->config->item('table_name') . " qsos
 			INNER JOIN station_profile ON qsos.station_id=station_profile.station_id
-			LEFT OUTER JOIN satellite ON qsos.col_prop_mode='SAT' and qsos.COL_SAT_NAME = COALESCE(NULLIF(satellite.name, ''), NULLIF(satellite.displayname, ''))
-			LEFT OUTER JOIN dxcc_entities ON qsos.col_dxcc = dxcc_entities.adif
-			left outer join dxcc_entities mydxcc on qsos.col_my_dxcc = mydxcc.adif
-			LEFT OUTER JOIN lotw_users ON qsos.col_call = lotw_users.callsign
-			LEFT OUTER JOIN contest ON qsos.col_contest_id = contest.adifname
+			LEFT OUTER JOIN satellite ON qsos.COL_PROP_MODE='SAT' and qsos.COL_SAT_NAME = COALESCE(NULLIF(satellite.name, ''), NULLIF(satellite.displayname, ''))
+			LEFT OUTER JOIN dxcc_entities ON qsos.COL_DXCC = dxcc_entities.adif
+			left outer join dxcc_entities mydxcc on qsos.COL_MY_DXCC = mydxcc.adif
+			LEFT OUTER JOIN lotw_users ON qsos.COL_CALL = lotw_users.callsign
+			LEFT OUTER JOIN contest ON qsos.COL_CONTEST_ID = contest.adifname
 			WHERE station_profile.user_id =  ?
 			$where
 			$order_by
@@ -235,40 +235,40 @@ class Logbookadvanced_model extends CI_Model {
 
 		if ((isset($searchCriteria['invalid'])) && ($searchCriteria['invalid'] !== '')) {
 			$id_sql="
-				select GROUP_CONCAT(col_primary_key separator ',') as qsoids from (
-					select col_primary_key from " . $this->config->item('table_name') . "
+				select GROUP_CONCAT(COL_PRIMARY_KEY separator ',') as qsoids from (
+					select COL_PRIMARY_KEY from " . $this->config->item('table_name') . "
 					join station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
 					where station_profile.user_id = ?
-					and (coalesce(col_mode, '') = '' or col_mode = '0')
+					and (coalesce(COL_MODE, '') = '' or COL_MODE = '0')
 
 					union all
 
-					select col_primary_key from " . $this->config->item('table_name') . "
+					select COL_PRIMARY_KEY from " . $this->config->item('table_name') . "
 					join station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
 					where station_profile.user_id = ?
-					and coalesce(col_band, '') = ''
+					and coalesce(COL_BAND, '') = ''
 
 					union all
 
-					select col_primary_key from " . $this->config->item('table_name') . "
+					select COL_PRIMARY_KEY from " . $this->config->item('table_name') . "
 					join station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
 					where station_profile.user_id = ?
-					and coalesce(col_call, '') = ''
+					and coalesce(COL_CALL, '') = ''
 
 					union all
 
-					select col_primary_key from " . $this->config->item('table_name') . "
+					select COL_PRIMARY_KEY from " . $this->config->item('table_name') . "
 					join station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
 					where station_profile.user_id = ?
-					and (col_time_on is null or cast(col_time_on as date) = '1970-01-01')
+					and (COL_TIME_ON is null or cast(COL_TIME_ON as date) = '1970-01-01')
 
 					union all
 
-					select col_primary_key from " . $this->config->item('table_name') . "
+					select COL_PRIMARY_KEY from " . $this->config->item('table_name') . "
 					join station_profile on " . $this->config->item('table_name') . ".station_id = station_profile.station_id
 					where station_profile.user_id = ?
-					and coalesce(col_cont, '') <> ''
-					and col_cont NOT IN ('AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA')
+					and coalesce(COL_CONT, '') <> ''
+					and COL_CONT NOT IN ('AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA')
 				) as x";
 
 			$id_query = $this->db->query($id_sql, [$searchCriteria['user_id'], $searchCriteria['user_id'], $searchCriteria['user_id'], $searchCriteria['user_id'], $searchCriteria['user_id']]);
@@ -757,13 +757,13 @@ class Logbookadvanced_model extends CI_Model {
 		}
 
 		$sql = "
-			SELECT qsos.*, qsos.last_modified AS qso_last_modified, dxcc_entities.*, lotw_users.*, station_profile.*, dxcc_entities.name as dxccname, mydxcc.name AS station_country, exists(select 1 from qsl_images where qsoid = qsos.COL_PRIMARY_KEY) as qslcount, coalesce(contest.name, qsos.col_contest_id) as contestname
+			SELECT qsos.*, qsos.last_modified AS qso_last_modified, dxcc_entities.*, lotw_users.*, station_profile.*, dxcc_entities.name as dxccname, mydxcc.name AS station_country, exists(select 1 from qsl_images where qsoid = qsos.COL_PRIMARY_KEY) as qslcount, coalesce(contest.name, qsos.COL_CONTEST_ID) as contestname
 			FROM " . $this->config->item('table_name') . " qsos
 			INNER JOIN station_profile ON qsos.station_id=station_profile.station_id
-			LEFT OUTER JOIN dxcc_entities ON qsos.col_dxcc = dxcc_entities.adif
-			left outer join dxcc_entities mydxcc on qsos.col_my_dxcc = mydxcc.adif
-			LEFT OUTER JOIN lotw_users ON qsos.col_call = lotw_users.callsign
-			LEFT OUTER JOIN contest ON qsos.col_contest_id = contest.adifname
+			LEFT OUTER JOIN dxcc_entities ON qsos.COL_DXCC = dxcc_entities.adif
+			left outer join dxcc_entities mydxcc on qsos.COL_MY_DXCC = mydxcc.adif
+			LEFT OUTER JOIN lotw_users ON qsos.COL_CALL = lotw_users.callsign
+			LEFT OUTER JOIN contest ON qsos.COL_CONTEST_ID = contest.adifname
 			WHERE station_profile.user_id =  ?
 			$where
 			$where2
@@ -879,13 +879,13 @@ class Logbookadvanced_model extends CI_Model {
 		}
 
 		$sql = "
-			SELECT qsos.*, qsos.last_modified AS qso_last_modified, lotw_users.*, station_profile.*, dxcc_entities.name AS station_country, d2.adif as adif, d2.name as dxccname, exists(select 1 from qsl_images where qsoid = qsos.COL_PRIMARY_KEY) as qslcount, coalesce(contest.name, qsos.col_contest_id) as contestname
+			SELECT qsos.*, qsos.last_modified AS qso_last_modified, lotw_users.*, station_profile.*, dxcc_entities.name AS station_country, d2.adif as adif, d2.name as dxccname, exists(select 1 from qsl_images where qsoid = qsos.COL_PRIMARY_KEY) as qslcount, coalesce(contest.name, qsos.COL_CONTEST_ID) as contestname
 			FROM " . $this->config->item('table_name') . " qsos
 			INNER JOIN station_profile ON qsos.station_id = station_profile.station_id
 			LEFT OUTER JOIN dxcc_entities ON qsos.COL_MY_DXCC = dxcc_entities.adif
 			LEFT OUTER JOIN dxcc_entities d2 ON qsos.COL_DXCC = d2.adif
-			LEFT OUTER JOIN lotw_users ON qsos.col_call=lotw_users.callsign
-			LEFT OUTER JOIN contest ON qsos.col_contest_id = contest.adifname
+			LEFT OUTER JOIN lotw_users ON qsos.COL_CALL=lotw_users.callsign
+			LEFT OUTER JOIN contest ON qsos.COL_CONTEST_ID = contest.adifname
 			WHERE station_profile.user_id =  ?
 			$where
 			$sortorder
@@ -1103,16 +1103,16 @@ class Logbookadvanced_model extends CI_Model {
 
 		$modes = array();
 
-		$sql = "SELECT distinct col_mode, col_submode FROM " . $this->config->item('table_name') . " thcv
-		JOIN station_profile on thcv.station_id = station_profile.station_id WHERE station_profile.user_id = ? ORDER BY col_mode, col_submode";
+		$sql = "SELECT distinct COL_MODE, COL_SUBMODE FROM " . $this->config->item('table_name') . " thcv
+		JOIN station_profile on thcv.station_id = station_profile.station_id WHERE station_profile.user_id = ? ORDER BY COL_MODE, COL_SUBMODE";
 
 		$query = $this->db->query($sql, array($this->session->userdata('user_id')));
 
 		foreach($query->result() as $mode){
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				$newMode = $mode->col_mode;
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				$newMode = $mode->COL_MODE;
 			} else {
-				$newMode = $mode->col_submode;
+				$newMode = $mode->COL_SUBMODE;
 			}
 
 			// Skip rows where both mode and submode are empty/null
@@ -1132,7 +1132,7 @@ class Logbookadvanced_model extends CI_Model {
 	function get_worked_bands() {
 		// get all worked slots from database
 		$sql = "SELECT distinct `COL_BAND` as `COL_BAND` FROM `".$this->config->item('table_name')."` thcv
-			JOIN station_profile on thcv.station_id = station_profile.station_id WHERE station_profile.user_id = ? AND (COL_PROP_MODE != \"SAT\" OR COL_PROP_MODE IS NULL) ORDER BY col_band";
+			JOIN station_profile on thcv.station_id = station_profile.station_id WHERE station_profile.user_id = ? AND (COL_PROP_MODE != \"SAT\" OR COL_PROP_MODE IS NULL) ORDER BY COL_BAND";
 
 		$data = $this->db->query($sql, array($this->session->userdata('user_id')));
 
@@ -1167,14 +1167,14 @@ class Logbookadvanced_model extends CI_Model {
 
 	function get_worked_sats() {
 		// get all worked sats from database
-		$sql = "SELECT distinct col_sat_name FROM ".$this->config->item('table_name')." thcv
-		JOIN station_profile on thcv.station_id = station_profile.station_id WHERE station_profile.user_id = ? AND col_sat_name IS NOT NULL AND col_sat_name != '' ORDER BY col_sat_name";
+		$sql = "SELECT distinct COL_SAT_NAME FROM ".$this->config->item('table_name')." thcv
+		JOIN station_profile on thcv.station_id = station_profile.station_id WHERE station_profile.user_id = ? AND COL_SAT_NAME IS NOT NULL AND COL_SAT_NAME != '' ORDER BY COL_SAT_NAME";
 
 		$data = $this->db->query($sql, array($this->session->userdata('user_id')));
 
 		$worked_sats = array();
 		foreach($data->result() as $row){
-			array_push($worked_sats, $row->col_sat_name);
+			array_push($worked_sats, $row->COL_SAT_NAME);
 		}
 
 		return $worked_sats;
@@ -1183,7 +1183,7 @@ class Logbookadvanced_model extends CI_Model {
 	function getQslsForQsoIds($ids) {
         $this->db->select('*');
 		$this->db->from($this->config->item('table_name'));
-        $this->db->join('qsl_images', 'qsl_images.qsoid = ' . $this->config->item('table_name') . '.col_primary_key');
+        $this->db->join('qsl_images', 'qsl_images.qsoid = ' . $this->config->item('table_name') . '.COL_PRIMARY_KEY');
 		$this->db->join('station_profile', 'station_profile.station_id = '.$this->config->item('table_name').'.station_id');
 		$this->db->where('station_profile.user_id', $this->session->userdata('user_id'));
         $this->db->where_in('qsoid', $ids);
@@ -1295,7 +1295,7 @@ class Logbookadvanced_model extends CI_Model {
 			", " . $this->config->item('table_name') . ".COL_STATION_CALLSIGN = ?" .
 			", " . $this->config->item('table_name') . ".COL_MY_GRIDSQUARE = ?" .
 			", " . $this->config->item('table_name') . ".COL_MY_VUCC_GRIDS = ?" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($stationid, $iotaRef, $sotaRef, $wwffRef, $potaRef, $sig, $sigInfo, $stationCallsign, $gridsquare, $vuccGrids, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_BAND') {
@@ -1308,7 +1308,7 @@ class Logbookadvanced_model extends CI_Model {
 			", " . $this->config->item('table_name').".COL_BAND_RX = ?" .
 			", " . $this->config->item('table_name').".COL_FREQ = ?" .
 			", " . $this->config->item('table_name').".COL_FREQ_RX = ?" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$frequencyBand = $this->frequency->defaultFrequencies[$value]['CW'];
 			$frequencyBandRx = $bandrx == '' ? null : $this->frequency->defaultFrequencies[$bandrx]['CW'];
@@ -1325,7 +1325,7 @@ class Logbookadvanced_model extends CI_Model {
 			", " . $this->config->item('table_name').".COL_FREQ_RX = ?" .
 			", " . $this->config->item('table_name').".COL_BAND = ?" .
 			", " . $this->config->item('table_name').".COL_BAND_RX = ?" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$band = $this->frequency->GetBand($value);
 			$bandRx = $value2 == null ? null : $this->frequency->GetBand($value2);
@@ -1353,7 +1353,7 @@ class Logbookadvanced_model extends CI_Model {
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 				" SET " . $this->config->item('table_name').".COL_GRIDSQUARE = ?" .
 				", " . $this->config->item('table_name').".COL_VUCC_GRIDS = ?" .
-				" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+				" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 			$query = $this->db->query($sql, array($grid_value, $vucc_value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_MODE') {
 
@@ -1370,21 +1370,21 @@ class Logbookadvanced_model extends CI_Model {
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_MODE = ?" .
 			", " . $this->config->item('table_name').".COL_SUBMODE = ?" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($col_mode, $col_submode, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_QSL_VIA') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_QSL_VIA = ?" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array(mb_convert_encoding($value ?? '', 'UTF-8', 'UTF-8') ?: NULL, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_TIME_ON') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
-			" SET " . $this->config->item('table_name').".col_time_on = TIMESTAMP(CONCAT(DATE_FORMAT(?, '%Y-%m-%d'), ' ', cast(col_time_on as time)))" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" SET " . $this->config->item('table_name').".COL_TIME_ON = TIMESTAMP(CONCAT(DATE_FORMAT(?, '%Y-%m-%d'), ' ', cast(COL_TIME_ON as time)))" .
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 
@@ -1424,7 +1424,7 @@ class Logbookadvanced_model extends CI_Model {
 				$bindings[] = $frequencyBandRx;
 			}
 
-			$sql .= " WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			$sql .= " WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$bindings[] = json_decode($ids, true);
 			$bindings[] = $this->session->userdata('user_id');
@@ -1434,14 +1434,14 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_LOTW_QSL_SENT = ?, " . $this->config->item('table_name').".COL_LOTW_QSLSDATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_LOTW_QSL_RCVD') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_LOTW_QSL_RCVD = ?, " . $this->config->item('table_name').".COL_LOTW_QSLRDATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_DCL_QSL_SENT') {
@@ -1449,7 +1449,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_DCL_QSL_SENT = ?, " . $this->config->item('table_name').".COL_DCL_QSLSDATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_DCL_QSL_RCVD') {
@@ -1457,7 +1457,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_DCL_QSL_RCVD = ?, " . $this->config->item('table_name').".COL_DCL_QSLRDATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 
@@ -1466,7 +1466,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_QRZCOM_QSO_UPLOAD_STATUS = ?, " . $this->config->item('table_name').".COL_QRZCOM_QSO_UPLOAD_DATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_QRZCOM_QSO_DOWNLOAD_STATUS') {
@@ -1474,7 +1474,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_QRZCOM_QSO_DOWNLOAD_STATUS = ?, " . $this->config->item('table_name').".COL_QRZCOM_QSO_DOWNLOAD_DATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 
@@ -1483,7 +1483,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_EQSL_QSL_SENT = ?, " . $this->config->item('table_name').".COL_EQSL_QSLSDATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_EQSL_QSL_RCVD') {
@@ -1491,7 +1491,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_EQSL_QSL_RCVD = ?, " . $this->config->item('table_name').".COL_EQSL_QSLRDATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 
@@ -1500,7 +1500,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_CLUBLOG_QSO_DOWNLOAD_STATUS = ?, " . $this->config->item('table_name').".COL_CLUBLOG_QSO_DOWNLOAD_DATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 
@@ -1509,7 +1509,7 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_CLUBLOG_QSO_UPLOAD_STATUS = ?, " . $this->config->item('table_name').".COL_CLUBLOG_QSO_UPLOAD_DATE = now()" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 
@@ -1517,14 +1517,14 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_QSLMSG = ? " .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_CONT') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_CONT = ? " .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_TX_PWR') {
@@ -1533,28 +1533,28 @@ class Logbookadvanced_model extends CI_Model {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_TX_PWR = ? " .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_REGION') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_REGION = ? " .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_QSL_SENT_VIA') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_QSL_SENT_VIA = ? " .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_QSL_RCVD_VIA') {
 
 			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_QSL_RCVD_VIA = ? " .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		} else if ($column == 'COL_DISTANCE' && $value == '') {
@@ -1575,7 +1575,7 @@ class Logbookadvanced_model extends CI_Model {
 					$sql .= $this->config->item('table_name').".COL_SIG_INFO = ?";
 					$args[] = ($value4 == "true" ? '' : $value3);
 				}
-				$sql .= " WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+				$sql .= " WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 				$args[] = json_decode($ids, true);
 				$args[] = $this->session->userdata('user_id');
 				$query = $this->db->query($sql, $args);
@@ -1586,13 +1586,13 @@ class Logbookadvanced_model extends CI_Model {
 				$value = null;
 			}
 
-			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ".$this->config->item('table_name').".station_id = station_profile.station_id SET " . $this->config->item('table_name').".".$column . " = ? WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ".$this->config->item('table_name').".station_id = station_profile.station_id SET " . $this->config->item('table_name').".".$column . " = ? WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 			$query = $this->db->query($sql, array($value, json_decode($ids, true), $this->session->userdata('user_id')));
 		}
 
 		if (!$skipqrzupdate) {
-			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ".$this->config->item('table_name').".station_id = station_profile.station_id SET " . $this->config->item('table_name').".COL_QRZCOM_QSO_UPLOAD_STATUS = 'M' WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ? and col_qrzcom_qso_upload_status = 'Y'";
+			$sql = "UPDATE ".$this->config->item('table_name')." JOIN station_profile ON ".$this->config->item('table_name').".station_id = station_profile.station_id SET " . $this->config->item('table_name').".COL_QRZCOM_QSO_UPLOAD_STATUS = 'M' WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ? and COL_QRZCOM_QSO_UPLOAD_STATUS = 'Y'";
 			$query = $this->db->query($sql, array(json_decode($ids, true), $this->session->userdata('user_id')));
 		}
 
@@ -1636,7 +1636,7 @@ class Logbookadvanced_model extends CI_Model {
 	function deleteQsos($ids) {
 		$this->db->trans_start();
 
-		$sql = "delete from " . $this->config->item('table_name') . " WHERE col_primary_key in ? and station_id in (select station_id from station_profile where user_id = ?)";
+		$sql = "delete from " . $this->config->item('table_name') . " WHERE COL_PRIMARY_KEY in ? and station_id in (select station_id from station_profile where user_id = ?)";
 
 		$query = $this->db->query($sql, array(json_decode($ids, true), $this->session->userdata('user_id')));
 		$this->db->trans_complete();
@@ -1661,16 +1661,16 @@ class Logbookadvanced_model extends CI_Model {
 
 	function fixCqZones($ids = null) {
 		if ($ids == null) {
-			$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".col_dxcc = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
+			$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".COL_DXCC = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 					" SET " . $this->config->item('table_name').".COL_CQZ = dxcc_entities.cqz" .
 					" WHERE station_profile.user_id = ? and " . $this->config->item('table_name') . ".COL_CQZ IS NULL";
 
 			$query = $this->db->query($sql, array($this->session->userdata('user_id')));
 			return $this->db->affected_rows();
 		}
-		$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".col_dxcc = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
+		$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".COL_DXCC = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_CQZ = dxcc_entities.cqz" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 		$query = $this->db->query($sql, array(json_decode($ids, true), $this->session->userdata('user_id')));
 		return $this->db->affected_rows();
@@ -1679,15 +1679,15 @@ class Logbookadvanced_model extends CI_Model {
 
 	function fixItuZones($ids = null) {
 		if ($ids == null) {
-			$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".col_dxcc = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
+			$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".COL_DXCC = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 					" SET " . $this->config->item('table_name').".COL_ITUZ = dxcc_entities.ituz" .
 					" WHERE station_profile.user_id = ? and " . $this->config->item('table_name') . ".COL_ITUZ IS NULL";
 			$query = $this->db->query($sql, array($this->session->userdata('user_id')));
 			return $this->db->affected_rows();
 		}
-		$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".col_dxcc = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
+		$sql = "UPDATE ".$this->config->item('table_name')." JOIN dxcc_entities ON ". $this->config->item('table_name').".COL_DXCC = dxcc_entities.adif JOIN station_profile ON ". $this->config->item('table_name').".station_id = station_profile.station_id" .
 			" SET " . $this->config->item('table_name').".COL_ITUZ = dxcc_entities.ituz" .
-			" WHERE " . $this->config->item('table_name').".col_primary_key in ? and station_profile.user_id = ?";
+			" WHERE " . $this->config->item('table_name').".COL_PRIMARY_KEY in ? and station_profile.user_id = ?";
 
 		$query = $this->db->query($sql, array(json_decode($ids, true), $this->session->userdata('user_id')));
 		return $this->db->affected_rows();

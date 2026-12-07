@@ -24,12 +24,12 @@ class Migration_tag_2_2_2 extends CI_Migration {
         $this->db->where('option_value', 'custom_text');
         $this->db->update('options', array('option_value' => 'both'));
 
-		$this->dbtry("UPDATE dxcc_master set ituzone = '63' where countrycode = 234;"); // E5/s
-		$this->dbtry("UPDATE dxcc_master set ituzone = '47' where countrycode in (57, 244);"); // FQ8 and ST0/d
-		$this->dbtry("UPDATE dxcc_master set ituzone = '12' where countrycode = 37;"); // TI9
+		$this->dbtry("UPDATE dxcc_master set ITUZone = '63' where CountryCode = 234;"); // E5/s
+		$this->dbtry("UPDATE dxcc_master set ITUZone = '47' where CountryCode in (57, 244);"); // FQ8 and ST0/d
+		$this->dbtry("UPDATE dxcc_master set ITUZone = '12' where CountryCode = 37;"); // TI9
 
 		$this->dbtry("INSERT INTO dxcc_temp (prefix,name,adif,cont,cqz,ituz,`long`,lat)
-			select prefix, name, adif, cont, cqz, (select ituzone from dxcc_master where countrycode = dxcc_entities.adif) ituzone, `long`, lat
+			select prefix, name, adif, cont, cqz, (select ITUZone from dxcc_master where CountryCode = dxcc_entities.adif) ituzone, `long`, lat
 			from dxcc_entities
 			where not exists (select 1 from dxcc_temp where adif = dxcc_entities.adif)
 			and dxcc_entities.adif > 0;");

@@ -38,22 +38,22 @@ class Activators_model extends CI_Model
 			if ($band == 'SAT') {
 				switch ($leogeo) {
 					case 'both':
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					break;
 					case 'leo':
-					$sql .= " and col_prop_mode = ?";
-					$sql .= " and col_sat_name != 'QO-100'";
+					$sql .= " and COL_PROP_MODE = ?";
+					$sql .= " and COL_SAT_NAME != 'QO-100'";
 					break;
 					case 'geo':
-					$sql .= " and col_prop_mode = ?";
-					$sql .= " and col_sat_name = 'QO-100'";
+					$sql .= " and COL_PROP_MODE = ?";
+					$sql .= " and COL_SAT_NAME = 'QO-100'";
 					break;
 					default:
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					break;
 				}
 			} else {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 				$sql .= " and COL_BAND = ?";
 			}
 		}
@@ -61,7 +61,7 @@ class Activators_model extends CI_Model
 		$sql .= " union
 				select distinct COL_CALL as `call`, substr(grid, 1,4) as grid
 					from (
-						select TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(COL_VUCC_GRIDS, ',', x.x), ',',-1)) as grid, col_call from " . $this->config->item('table_name') . "
+						select TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(COL_VUCC_GRIDS, ',', x.x), ',',-1)) as grid, COL_CALL from " . $this->config->item('table_name') . "
 					cross join (
 						select 1 as x
 						union all
@@ -79,22 +79,22 @@ class Activators_model extends CI_Model
 			if ($band == 'SAT') {
 				switch ($leogeo) {
 					case 'both':
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					break;
 					case 'leo':
-					$sql .= " and col_prop_mode = ?";
-					$sql .= " and col_sat_name != 'QO-100'";
+					$sql .= " and COL_PROP_MODE = ?";
+					$sql .= " and COL_SAT_NAME != 'QO-100'";
 					break;
 					case 'geo':
-					$sql .= " and col_prop_mode = ?";
-					$sql .= " and col_sat_name = 'QO-100'";
+					$sql .= " and COL_PROP_MODE = ?";
+					$sql .= " and COL_SAT_NAME = 'QO-100'";
 					break;
 					default:
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					break;
 				}
 			} else {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 				$sql .= " and COL_BAND = ?";
 			}
 		}
@@ -128,14 +128,14 @@ class Activators_model extends CI_Model
       // Get max no of activated grids of single operator
 	  $sql = "
 		select count(distinct(grid)) as `count` from (
-			select distinct(SUBSTR(COL_GRIDSQUARE, 1, 4)) as grid, col_call
+			select distinct(SUBSTR(COL_GRIDSQUARE, 1, 4)) as grid, COL_CALL
 			from " . $this->config->item('table_name') . "
 			where station_id in (" . $location_list . ")
 				and `COL_GRIDSQUARE` != ''
 			union
 			select distinct substr(grid, 1,4) as grid, COL_CALL
 					from (
-						select TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(COL_VUCC_GRIDS, ',', x.x), ',',-1)) as grid, col_call from " . $this->config->item('table_name') . "
+						select TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(COL_VUCC_GRIDS, ',', x.x), ',',-1)) as grid, COL_CALL from " . $this->config->item('table_name') . "
 					cross join (
 						select 1 as x
 						union all
@@ -150,7 +150,7 @@ class Activators_model extends CI_Model
 						GROUP BY 1, COL_CALL
 					) as z
 		) as x
-		group by col_call
+		group by COL_CALL
 		order by `count` desc
 		limit 1
 		";

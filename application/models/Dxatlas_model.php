@@ -32,7 +32,7 @@ class Dxatlas_model extends CI_Model
 		$col_vucc_grids_worked = $this->get_grids($station_id, $band, $mode, $dxcc, $cqz, $propagation, $fromdate, $todate, 'none', 'multi');
 
 		foreach ($col_vucc_grids_worked as $gridSplit) {
-			$grids = explode(",", $gridSplit['col_vucc_grids']);
+			$grids = explode(",", $gridSplit['COL_VUCC_GRIDS']);
 			foreach($grids as $key) {
 				$grid_four = strtoupper(substr(trim($key),0,4));
 
@@ -57,7 +57,7 @@ class Dxatlas_model extends CI_Model
 		$col_vucc_grids_confirmed = $this->get_grids($station_id, $band, $mode, $dxcc, $cqz, $propagation, $fromdate, $todate, 'both', 'multi');
 
 		foreach ($col_vucc_grids_confirmed as $gridSplit) {
-			$grids = explode(",", $gridSplit['col_vucc_grids']);
+			$grids = explode(",", $gridSplit['COL_VUCC_GRIDS']);
 			foreach($grids as $key) {
 				$grid_four = strtoupper(substr(trim($key),0,4));
 
@@ -97,15 +97,15 @@ class Dxatlas_model extends CI_Model
 		$bindings = [];
 
 		if ($column == 'single') {
-			$sql = "select distinct upper(substring(col_gridsquare, 1, 4)) gridsquare
+			$sql = "select distinct upper(substring(COL_GRIDSQUARE, 1, 4)) gridsquare
 					from " . $this->config->item('table_name') .
 					' join station_profile on station_profile.station_id = ' . $this->config->item('table_name').'.station_id' .
-				" where col_gridsquare <> ''";
+				" where COL_GRIDSQUARE <> ''";
 		} else if ($column == 'multi') {
-			$sql = "select col_vucc_grids
+			$sql = "select COL_VUCC_GRIDS
             	 from " . $this->config->item('table_name') .
 				 ' join station_profile on station_profile.station_id = ' . $this->config->item('table_name').'.station_id' .
-				" where col_vucc_grids <> '' ";
+				" where COL_VUCC_GRIDS <> '' ";
 		} else {
 			return [];
 		}
@@ -116,23 +116,23 @@ class Dxatlas_model extends CI_Model
 		}
 
 		if ($confirmationMethod == 'both') {
-			$sql .= " and (col_qsl_rcvd='Y' or col_lotw_qsl_rcvd='Y')";
+			$sql .= " and (COL_QSL_RCVD='Y' or COL_LOTW_QSL_RCVD='Y')";
 		}
 		else if ($confirmationMethod == 'qsl') {
-			$sql .= " and col_qsl_rcvd='Y'";
+			$sql .= " and COL_QSL_RCVD='Y'";
 		}
 		else if ($confirmationMethod == 'lotw') {
-			$sql .= " and col_lotw_qsl_rcvd='Y'";
+			$sql .= " and COL_LOTW_QSL_RCVD='Y'";
 		}
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$bindings[] = $band;
 			} else {
-				$sql .= " and col_prop_mode != ?";
+				$sql .= " and COL_PROP_MODE != ?";
 				$bindings[] = 'SAT';
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$bindings[] = $band;
 			}
 		}

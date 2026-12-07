@@ -25,17 +25,17 @@ if ($intials_array) {
                 <tbody>';
 		$i = 1;
 	foreach ($intials_array as $line) {
-        $date_as_timestamp = strtotime($line->col_time_on ?? '1970-01-01 00:00:00');
+        $date_as_timestamp = strtotime($line->COL_TIME_ON ?? '1970-01-01 00:00:00');
         echo '<tr>
                 <td>' . $i++ . '</td>
                 <td>' . date($custom_date_format, $date_as_timestamp) . '</td>
                 <td>' . date('H:i', $date_as_timestamp) . '</td>
-                <td class="callsign"><a href=javascript:displayQso(' . $line->col_primary_key . ')>' . $line->col_call . '</a></td>
-                <td>' . $line->col_band . '</td>
-                <td>' . (empty($line->col_submode) ? ($line->col_mode ?? '') : $line->col_submode) . '</td>
-				<td>' . (empty($line->col_vucc_grids) ? ($line->col_gridsquare ?? '') : $line->col_vucc_grids) . '</td>
-				<td>' . $line->col_state . '</td>
-                <td style="text-align: right">'.sprintf("%.01f", (floatval($line->col_distance) * $factor)); echo ' '.$unit.'</td>
+                <td class="callsign"><a href=javascript:displayQso(' . $line->COL_PRIMARY_KEY . ')>' . $line->COL_CALL . '</a></td>
+                <td>' . $line->COL_BAND . '</td>
+                <td>' . (empty($line->COL_SUBMODE) ? ($line->COL_MODE ?? '') : $line->COL_SUBMODE) . '</td>
+				<td>' . (empty($line->COL_VUCC_GRIDS) ? ($line->COL_GRIDSQUARE ?? '') : $line->COL_VUCC_GRIDS) . '</td>
+				<td>' . $line->COL_STATE . '</td>
+                <td style="text-align: right">'.sprintf("%.01f", (floatval($line->COL_DISTANCE) * $factor)); echo ' '.$unit.'</td>
 		</tr>';
 	}
 

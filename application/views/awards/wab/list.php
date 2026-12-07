@@ -14,26 +14,26 @@
 			</thead>
 			<tbody>
 				<?php foreach ($qsos as $qso) {
-					$ts = strtotime($qso->col_time_on);
+					$ts = strtotime($qso->COL_TIME_ON);
 					$letters = '';
-					if ($qso->col_qsl_rcvd == 'Y') { $letters .= 'Q'; }
-					if ($qso->col_lotw_qsl_rcvd == 'Y') { $letters .= 'L'; }
-					if ($qso->col_eqsl_qsl_rcvd == 'Y') { $letters .= 'E'; }
+					if ($qso->COL_QSL_RCVD == 'Y') { $letters .= 'Q'; }
+					if ($qso->COL_LOTW_QSL_RCVD == 'Y') { $letters .= 'L'; }
+					if ($qso->COL_EQSL_QSL_RCVD == 'Y') { $letters .= 'E'; }
 					if ($qso->qrz == 'Y') { $letters .= 'Z'; }
 					if ($qso->clublog == 'Y') { $letters .= 'C'; }
 				?>
 				<tr>
 					<td data-order="<?= html_escape($qso->dxcc); ?>"><?= $qso->dxcc != '' ? html_escape($dxcc_names[$qso->dxcc] ?? $qso->dxcc) . ' (' . html_escape($qso->dxcc) . ')' : '&mdash;'; ?></td>
-					<td><?php echo '<a href=\'javascript:displayContacts(' . js_escape($qso->col_sig_info) . ',' . js_escape($postdata['band']) . ',' . js_escape($postdata['sat']) . ',' . js_escape($postdata['orbit']) . ',' . js_escape($postdata['mode']) . ',"WAB")\'>' . html_escape($qso->col_sig_info) . '</a>'; ?></td>
-					<td><?= $qso->col_gridsquare != '' ? html_escape($qso->col_gridsquare) : '&mdash;'; ?></td>
-					<td><a class="callsign" href="javascript:displayQso(<?= (int) $qso->col_primary_key; ?>)"><?= html_escape($qso->col_call); ?></a></td>
-					<td data-order="<?= html_escape($qso->col_time_on); ?>"><?= html_escape(date($date_format, $ts) . ' ' . date('H:i', $ts)); ?></td>
-					<td><?php if (($qso->col_sat_name ?? '') != '') { // sat QSOs: show the satellite instead of the bare 'SAT' band
-						echo '<a href="https://db.satnogs.org/search/?q=' . html_escape($qso->col_sat_name) . '" target="_blank">' . html_escape($qso->col_sat_name) . '</a>';
+					<td><?php echo '<a href=\'javascript:displayContacts(' . js_escape($qso->COL_SIG_INFO) . ',' . js_escape($postdata['band']) . ',' . js_escape($postdata['sat']) . ',' . js_escape($postdata['orbit']) . ',' . js_escape($postdata['mode']) . ',"WAB")\'>' . html_escape($qso->COL_SIG_INFO) . '</a>'; ?></td>
+					<td><?= $qso->COL_GRIDSQUARE != '' ? html_escape($qso->COL_GRIDSQUARE) : '&mdash;'; ?></td>
+					<td><a class="callsign" href="javascript:displayQso(<?= (int) $qso->COL_PRIMARY_KEY; ?>)"><?= html_escape($qso->COL_CALL); ?></a></td>
+					<td data-order="<?= html_escape($qso->COL_TIME_ON); ?>"><?= html_escape(date($date_format, $ts) . ' ' . date('H:i', $ts)); ?></td>
+					<td><?php if (($qso->COL_SAT_NAME ?? '') != '') { // sat QSOs: show the satellite instead of the bare 'SAT' band
+						echo '<a href="https://db.satnogs.org/search/?q=' . html_escape($qso->COL_SAT_NAME) . '" target="_blank">' . html_escape($qso->COL_SAT_NAME) . '</a>';
 					} else {
-						echo html_escape($qso->col_band);
+						echo html_escape($qso->COL_BAND);
 					} ?></td>
-					<td><?= html_escape(strtoupper($qso->col_submode ?: $qso->col_mode)); ?></td>
+					<td><?= html_escape(strtoupper($qso->COL_SUBMODE ?: $qso->COL_MODE)); ?></td>
 					<td title="<?= __("Q = QSL card, L = LoTW, E = eQSL, Z = QRZ.com, C = Clublog"); ?>"><?php echo $letters != '' ? implode(' ', array_map(function ($l) { return '<span class="badge bg-success">' . html_escape($l) . '</span>'; }, str_split($letters))) : __("No"); ?></td>
 				</tr>
 				<?php } ?>

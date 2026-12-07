@@ -24,46 +24,46 @@ class Callstats_model extends CI_Model {
 		$binding = array();
 
 		$sql = "select
-			`col_call` as `call`,
+			`COL_CALL` as `call`,
 			COUNT(*) as `count`,
-			min(col_time_on) as first_qso,
-			max(col_time_on) as last_qso
+			min(COL_TIME_ON) as first_qso,
+			max(COL_TIME_ON) as last_qso
 				from " . $this->config->item('table_name') . "
 				left outer join satellite on ".$this->config->item('table_name').".COL_PROP_MODE = 'SAT' and (".$this->config->item('table_name').".COL_SAT_NAME = satellite.name OR (satellite.displayname != '' AND ".$this->config->item('table_name').".COL_SAT_NAME = satellite.displayname))
 				where station_id in (" . $location_list . ")";
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ? ";
+				$sql .= " and COL_PROP_MODE = ? ";
 				$binding[] = $band;
 				if ($sat != 'All' && $sat != '') {
-					$sql .= " and col_sat_name = ?";
+					$sql .= " and COL_SAT_NAME = ?";
 					$binding[] = $sat;
 				}
 			} else {
 				if ($propagation == 'None') {
-					$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+					$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 				} elseif ($propagation == 'NoSAT') {
-					$sql .= " and col_prop_mode != 'SAT'";
+					$sql .= " and COL_PROP_MODE != 'SAT'";
 				} elseif ($propagation != '') {
-					$sql .= " and col_prop_mode = ?";
+					$sql .= " and COL_PROP_MODE = ?";
 					$binding[] = $propagation;
 				}
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_BAND = ?";
 				$binding[] = $band;
 			}
 		} else {
 			if ($propagation == 'None') {
-				$sql .= " and (trim(col_prop_mode) = '' or col_prop_mode is null)";
+				$sql .= " and (trim(COL_PROP_MODE) = '' or COL_PROP_MODE is null)";
 			} elseif ($propagation == 'NoSAT') {
-				$sql .= " and col_prop_mode != 'SAT'";
+				$sql .= " and COL_PROP_MODE != 'SAT'";
 			} elseif ($propagation != '') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binding[] = $propagation;
 			}
 		}
 
 		if ($mode != 'All') {
-			$sql .= " and (col_mode = ? or col_submode = ?)";
+			$sql .= " and (COL_MODE = ? or COL_SUBMODE = ?)";
 			$binding[] = $mode;
 			$binding[] = $mode;
 		}
@@ -74,7 +74,7 @@ class Callstats_model extends CI_Model {
 		}
 
 		$sql .= "
-			group by `col_call`
+			group by `COL_CALL`
 			having `count` >= ?
 			order by `count` desc";
 
@@ -95,10 +95,10 @@ class Callstats_model extends CI_Model {
 		$location_list = "'" . implode("','", $this->logbooks_locations_array) . "'";
 
 		$sql = "select max(count) as count from (
-			select count(*) count, col_call
+			select count(*) count, COL_CALL
 			from " . $this->config->item('table_name') . "
 			where station_id in (" . $location_list . ")
-			group by col_call
+			group by COL_CALL
 			order by count(*) desc
 			) as x;";
 
@@ -117,17 +117,17 @@ class Callstats_model extends CI_Model {
 
 		$modes = array();
 
-		$this->db->select('distinct col_mode, coalesce(col_submode, "") col_submode', FALSE);
+		$this->db->select('distinct COL_MODE, coalesce(COL_SUBMODE, "") COL_SUBMODE', FALSE);
 		$this->db->where_in('station_id', $this->logbooks_locations_array);
-		$this->db->order_by('col_mode, col_submode', 'ASC');
+		$this->db->order_by('COL_MODE, COL_SUBMODE', 'ASC');
 
 		$query = $this->db->get($this->config->item('table_name'));
 
 		foreach($query->result() as $mode){
-			if ($mode->col_submode == null || $mode->col_submode == "") {
-				array_push($modes, $mode->col_mode);
+			if ($mode->COL_SUBMODE == null || $mode->COL_SUBMODE == "") {
+				array_push($modes, $mode->COL_MODE);
 			} else {
-				array_push($modes, $mode->col_submode);
+				array_push($modes, $mode->COL_SUBMODE);
 			}
 		}
 
@@ -148,7 +148,7 @@ class Callstats_model extends CI_Model {
 			FROM $table
 			JOIN station_profile ON station_profile.station_id = $table.station_id
 			LEFT OUTER JOIN dxcc_entities ON dxcc_entities.adif = $table.COL_DXCC
-			LEFT OUTER JOIN lotw_users ON lotw_users.callsign = $table.col_call
+			LEFT OUTER JOIN lotw_users ON lotw_users.callsign = $table.COL_CALL
 		";
 
 		if (isset($sat) || strtoupper($band) == 'ALL' || $band == 'SAT') {

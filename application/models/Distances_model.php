@@ -30,28 +30,28 @@ class Distances_model extends CI_Model
 
 				$table = $this->config->item('table_name');
 				$sql = "
-					SELECT COL_PRIMARY_KEY, COL_DISTANCE, COL_ANT_PATH, COL_ANT_AZ, COL_PROP_MODE, col_call callsign, col_gridsquare grid
+					SELECT COL_PRIMARY_KEY, COL_DISTANCE, COL_ANT_PATH, COL_ANT_AZ, COL_PROP_MODE, COL_CALL callsign, COL_GRIDSQUARE grid
 					FROM $table
 					LEFT OUTER JOIN satellite
 						ON $table.COL_PROP_MODE = 'SAT'
 						AND ($table.COL_SAT_NAME = satellite.name
 							OR (satellite.displayname != '' AND $table.COL_SAT_NAME = satellite.displayname))
-					WHERE LENGTH(col_gridsquare) > 0 AND station_id = ?
+					WHERE LENGTH(COL_GRIDSQUARE) > 0 AND station_id = ?
 				";
 
 				$params = array($station_id);
 
 				if ($clean_postdata['band'] != 'All') {
 					if ($clean_postdata['band'] == 'sat') {
-						$sql .= " AND col_prop_mode = ?";
+						$sql .= " AND COL_PROP_MODE = ?";
 						$params[] = $clean_postdata['band'];
 						if ($clean_postdata['sat'] != 'All') {
-							$sql .= " AND col_sat_name = ?";
+							$sql .= " AND COL_SAT_NAME = ?";
 							$params[] = $clean_postdata['sat'];
 						}
 					}
 					else {
-						$sql .= " AND col_band = ?";
+						$sql .= " AND COL_BAND = ?";
 						$params[] = $clean_postdata['band'];
 					}
 				}
@@ -62,18 +62,18 @@ class Distances_model extends CI_Model
 				}
 
 				if ( $clean_postdata['propagation'] == 'NoSAT' ) {		// All without SAT
-					$sql .= " AND col_prop_mode != 'SAT'";
+					$sql .= " AND COL_PROP_MODE != 'SAT'";
 				} elseif ($clean_postdata['propagation'] == 'None') {	// Empty Propmode
-					$sql .= " AND (TRIM(col_prop_mode) = '' OR col_prop_mode IS NULL)";
+					$sql .= " AND (TRIM(COL_PROP_MODE) = '' OR COL_PROP_MODE IS NULL)";
 				} elseif ($clean_postdata['propagation'] == 'All') {		// Dont care for propmode
 					; // No Prop-Filter
 				} else {				// Propmode set, take care of it
-					$sql .= " AND col_prop_mode = ?";
+					$sql .= " AND COL_PROP_MODE = ?";
 					$params[] = $clean_postdata['propagation'];
 				}
 
 				if (!empty($clean_postdata['mode']) && $clean_postdata['mode'] != 'All') {
-					$sql .= " AND (col_mode = ? OR col_submode = ?)";
+					$sql .= " AND (COL_MODE = ? OR COL_SUBMODE = ?)";
 					$params[] = $clean_postdata['mode'];
 					$params[] = $clean_postdata['mode'];
 				}
@@ -358,9 +358,9 @@ class Distances_model extends CI_Model
 			}
 
 			$sql = "
-				SELECT COL_PRIMARY_KEY, COL_DISTANCE, COL_ANT_PATH, COL_ANT_AZ, COL_PROP_MODE, col_gridsquare grid
+				SELECT COL_PRIMARY_KEY, COL_DISTANCE, COL_ANT_PATH, COL_ANT_AZ, COL_PROP_MODE, COL_GRIDSQUARE grid
 				FROM $table
-				WHERE LENGTH(col_gridsquare) > 0
+				WHERE LENGTH(COL_GRIDSQUARE) > 0
 					AND station_id = ?
 					AND (
 						COL_DISTANCE IS NULL
@@ -418,12 +418,12 @@ class Distances_model extends CI_Model
 			FROM $table
 			INNER JOIN station_profile ON station_profile.station_id = $table.station_id
 			LEFT OUTER JOIN dxcc_entities ON dxcc_entities.adif = $table.COL_DXCC
-			LEFT OUTER JOIN lotw_users ON lotw_users.callsign = $table.col_call
+			LEFT OUTER JOIN lotw_users ON lotw_users.callsign = $table.COL_CALL
 			LEFT OUTER JOIN satellite
 				ON $table.COL_PROP_MODE = 'SAT'
 				AND ($table.COL_SAT_NAME = satellite.name
 					OR (satellite.displayname != '' AND $table.COL_SAT_NAME = satellite.displayname))
-			WHERE COL_DISTANCE >= ? AND COL_DISTANCE <= ? AND LENGTH(col_gridsquare) > 0
+			WHERE COL_DISTANCE >= ? AND COL_DISTANCE <= ? AND LENGTH(COL_GRIDSQUARE) > 0
 		";
 
 		$params = array($distarray[0], $distarray[1]);
@@ -450,18 +450,18 @@ class Distances_model extends CI_Model
 		}
 
 		if ($propagation == 'NoSAT' ) {		// All without SAT
-			$sql .= " AND col_prop_mode != 'SAT'";
+			$sql .= " AND COL_PROP_MODE != 'SAT'";
 		} elseif ($propagation == 'None') {	// Empty Propmode
-			$sql .= " AND (TRIM(col_prop_mode) = '' OR col_prop_mode IS NULL)";
+			$sql .= " AND (TRIM(COL_PROP_MODE) = '' OR COL_PROP_MODE IS NULL)";
 		} elseif ($propagation == 'All') {		// Dont care for propmode
 			; // No Prop-Filter
 		} else {				// Propmode set, take care of it
-			$sql .= " AND col_prop_mode = ?";
+			$sql .= " AND COL_PROP_MODE = ?";
 			$params[] = $propagation;
 		}
 
 		if ($mode != 'All' && $mode != '') {
-			$sql .= " AND (col_mode = ? OR col_submode = ?)";
+			$sql .= " AND (COL_MODE = ? OR COL_SUBMODE = ?)";
 			$params[] = $mode;
 			$params[] = $mode;
 		}

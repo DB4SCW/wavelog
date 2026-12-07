@@ -26,16 +26,16 @@ if ($this->session->userdata('user_date_format')) {
         </thead>
         <tbody>
         <?php foreach ($results as $qso):
-					$qsotimestamp = strtotime($qso->col_time_on);
+					$qsotimestamp = strtotime($qso->COL_TIME_ON);
 			?>
             <tr>
 				<td><?php echo $i++; ?></td>
 			<td class="callsign"><?php echo html_escape($qso->wpx_prefix); ?></td>
-			<td><a class="callsign" href="javascript:displayQso(<?php echo (int) $qso->col_primary_key; ?>)"><?php echo html_escape($qso->col_call); ?></a></td>
+			<td><a class="callsign" href="javascript:displayQso(<?php echo (int) $qso->COL_PRIMARY_KEY; ?>)"><?php echo html_escape($qso->COL_CALL); ?></a></td>
 				<td><?php echo date($custom_date_format, $qsotimestamp) . ' ' . date('H:i', $qsotimestamp); ?></td>
-<td><?php echo html_escape(getFormattedBand($qso->col_band, $qso->col_sat_name)); ?></td>
-			<td><?php echo html_escape((($qso->col_submode ?? '') == '') ? $qso->col_mode : $qso->col_submode); ?></td>
-				<td><?php echo cf_type($qso->col_qsl_rcvd, $qso->col_lotw_qsl_rcvd, $qso->col_eqsl_qsl_rcvd, $qso->COL_QRZCOM_QSO_DOWNLOAD_STATUS, $qso->COL_CLUBLOG_QSO_DOWNLOAD_STATUS); ?></td>
+<td><?php echo html_escape(getFormattedBand($qso->COL_BAND, $qso->COL_SAT_NAME)); ?></td>
+			<td><?php echo html_escape((($qso->COL_SUBMODE ?? '') == '') ? $qso->COL_MODE : $qso->COL_SUBMODE); ?></td>
+				<td><?php echo cf_type($qso->COL_QSL_RCVD, $qso->COL_LOTW_QSL_RCVD, $qso->COL_EQSL_QSL_RCVD, $qso->COL_QRZCOM_QSO_DOWNLOAD_STATUS, $qso->COL_CLUBLOG_QSO_DOWNLOAD_STATUS); ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

@@ -8,11 +8,11 @@ class Lookup_model extends CI_Model{
 			$resultArray[$sat] = '-';
 		}
 		$sql = "SELECT COL_SAT_NAME,
-			MAX(case when col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when col_lotw_qsl_rcvd = 'Y' then 1 else 0 end) as lotw,
-			MAX(case when col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
-			MAX(case when col_qrzcom_qso_download_status = 'Y' then 1 else 0 end) as qrz,
-			MAX(case when col_clublog_qso_download_status = 'Y' then 1 else 0 end) as clublog
+			MAX(case when COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when COL_LOTW_QSL_RCVD = 'Y' then 1 else 0 end) as lotw,
+			MAX(case when COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
+			MAX(case when COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as qrz,
+			MAX(case when COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 			FROM ".$this->config->item('table_name')." WHERE COL_PROP_MODE = 'SAT' AND COL_CALL = ?
 			GROUP BY COL_SAT_NAME";
 		$query = $this->db->query($sql, [$queryinfo['callsign']]);
@@ -89,9 +89,9 @@ class Lookup_model extends CI_Model{
 
 		// Populating array with worked/confirmed band/mode combinations (Q/L/E/Z/C letters like the DXCC award table)
 		foreach ($this->getQueryData($queryinfo) as $r) {
-			if (in_array($r->col_band, $queryinfo['bands'])) {
+			if (in_array($r->COL_BAND, $queryinfo['bands'])) {
 				$letters = $this->confirmation_letters($r);
-				$resultArray[$r->col_mode][$r->col_band] = $letters ?: 'W';
+				$resultArray[$r->COL_MODE][$r->COL_BAND] = $letters ?: 'W';
 			}
 		}
 
@@ -113,48 +113,48 @@ class Lookup_model extends CI_Model{
 
 		switch ($queryinfo['type']) {
 		case 'dxcc':
-			$sqlquerytypestring .= " and col_dxcc = ?";
+			$sqlquerytypestring .= " and COL_DXCC = ?";
 			$binds[] = $queryinfo['dxcc'];
 			break;
 		case 'iota':
-			$sqlquerytypestring .= " and col_iota = ?";
+			$sqlquerytypestring .= " and COL_IOTA = ?";
 			$binds[] = $queryinfo['iota'];
 			break;
 		case 'vucc':
-			$sqlquerytypestring .= " and (col_gridsquare like ? or col_vucc_grids like ?)";
+			$sqlquerytypestring .= " and (COL_GRIDSQUARE like ? or COL_VUCC_GRIDS like ?)";
 			$binds[] = '%'.$fixedgrid.'%';
 			$binds[] = '%'.$fixedgrid.'%';
 			break;
 		case 'cq':
-			$sqlquerytypestring .= " and col_cqz = ?";
+			$sqlquerytypestring .= " and COL_CQZ = ?";
 			$binds[] = $queryinfo['cqz'];
 			break;
 		case 'was':
-			$sqlquerytypestring .= " and col_state = ? and COL_DXCC in ('291', '6', '110')";
+			$sqlquerytypestring .= " and COL_STATE = ? and COL_DXCC in ('291', '6', '110')";
 			$binds[] = $queryinfo['was'];
 			break;
 		case 'sota':
-			$sqlquerytypestring .= " and col_sota_ref = ?";
+			$sqlquerytypestring .= " and COL_SOTA_REF = ?";
 			$binds[] = $queryinfo['sota'];
 			break;
 		case 'pota':
-			$sqlquerytypestring .= " and col_pota_ref = ?";
+			$sqlquerytypestring .= " and COL_POTA_REF = ?";
 			$binds[] = $queryinfo['pota'];
 			break;
 		case 'wwff':
-			$sqlquerytypestring .= " and col_wwff_ref = ?";
+			$sqlquerytypestring .= " and COL_WWFF_REF = ?";
 			$binds[] = $queryinfo['wwff'];
 			break;
 		case 'itu':
-			$sqlquerytypestring .= " and col_ituz = ?";
+			$sqlquerytypestring .= " and COL_ITUZ = ?";
 			$binds[] = $queryinfo['ituz'];
 			break;
 		case 'continent':
-			$sqlquerytypestring .= " and col_cont = ?";
+			$sqlquerytypestring .= " and COL_CONT = ?";
 			$binds[] = $queryinfo['continent'];
 			break;
 		case 'dok':
-			$sqlquerytypestring .= " and col_darc_dok = ?";
+			$sqlquerytypestring .= " and COL_DARC_DOK = ?";
 			$binds[] = $queryinfo['dok'];
 			break;
 		default: break;
@@ -169,13 +169,13 @@ class Lookup_model extends CI_Model{
 	function getQueryData($queryinfo) {
 		$binds = [];
 
-		$sql = "SELECT CASE WHEN col_prop_mode = 'SAT' THEN 'SAT' ELSE col_band END as col_band,
-			LOWER(COALESCE(NULLIF(col_submode, ''), col_mode)) as col_mode,
-			MAX(case when col_qsl_rcvd = 'Y' then 1 else 0 end) as qsl,
-			MAX(case when col_lotw_qsl_rcvd = 'Y' then 1 else 0 end) as lotw,
-			MAX(case when col_eqsl_qsl_rcvd = 'Y' then 1 else 0 end) as eqsl,
-			MAX(case when col_qrzcom_qso_download_status = 'Y' then 1 else 0 end) as qrz,
-			MAX(case when col_clublog_qso_download_status = 'Y' then 1 else 0 end) as clublog
+		$sql = "SELECT CASE WHEN COL_PROP_MODE = 'SAT' THEN 'SAT' ELSE COL_BAND END as COL_BAND,
+			LOWER(COALESCE(NULLIF(COL_SUBMODE, ''), COL_MODE)) as COL_MODE,
+			MAX(case when COL_QSL_RCVD = 'Y' then 1 else 0 end) as qsl,
+			MAX(case when COL_LOTW_QSL_RCVD = 'Y' then 1 else 0 end) as lotw,
+			MAX(case when COL_EQSL_QSL_RCVD = 'Y' then 1 else 0 end) as eqsl,
+			MAX(case when COL_QRZCOM_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as qrz,
+			MAX(case when COL_CLUBLOG_QSO_DOWNLOAD_STATUS = 'Y' then 1 else 0 end) as clublog
 			FROM " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $queryinfo['location_list'] . ")";
 

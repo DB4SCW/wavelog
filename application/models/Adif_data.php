@@ -28,7 +28,7 @@ class adif_data extends CI_Model {
 			$this->db->where($this->config->item('table_name').".COL_TIME_ON <= ", $to . ' 23:59:59');
 		}
 		if ($onlyop) {
-			$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+			$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 		}
 		if ($exportLotw) {
 			$this->db->group_start();
@@ -72,7 +72,7 @@ class adif_data extends CI_Model {
 			$this->db->where($this->config->item('table_name').".COL_TIME_ON <= ", $to . ' 23:59:59');
 		}
 		if ($onlyop) {
-			$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+			$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 		}
 		if ($exportLotw) {
 			$this->db->group_start();
@@ -141,7 +141,7 @@ class adif_data extends CI_Model {
 		$this->db->where($this->config->item('table_name').'.COL_PROP_MODE', 'SAT');
 
 		if ($onlyop) {
-			$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+			$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 		}
 
 		$this->db->order_by($this->config->item('table_name').".COL_TIME_ON", "ASC");
@@ -162,7 +162,7 @@ class adif_data extends CI_Model {
 		$this->db->where($this->config->item('table_name').'.COL_PROP_MODE', 'SAT');
 
 		if ($onlyop) {
-			$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+			$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 		}
 
 		$where = $this->config->item('table_name').".COL_LOTW_QSLRDATE IS NOT NULL";
@@ -203,7 +203,7 @@ class adif_data extends CI_Model {
 			$this->db->where($this->config->item('table_name').".COL_TIME_ON <= ", $to . ' 23:59:59');
 		}
 		if ($onlyop) {
-			$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+			$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 		}
 		if ($exportLotw) {
 			$this->db->group_start();
@@ -245,7 +245,7 @@ class adif_data extends CI_Model {
 				$this->db->where($this->config->item('table_name').".COL_TIME_ON <= ", $to . ' 23:59:59');
 			}
 			if ($onlyop) {
-				$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+				$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 			}
 			if ($exportLotw) {
 				$this->db->group_start();
@@ -287,7 +287,7 @@ class adif_data extends CI_Model {
 		$bindings = array_merge($station_ids, [$fetchfromid]);
 
 		if ($onlyop) {
-			$sql .= " AND UPPER({$tbl}.col_operator) = ?";
+			$sql .= " AND UPPER({$tbl}.COL_OPERATOR) = ?";
 			$bindings[] = $onlyop;
 		}
 
@@ -331,7 +331,7 @@ class adif_data extends CI_Model {
 		$this->db->from($this->config->item('table_name'));
 		$this->db->where($this->config->item('table_name').'.station_id', $active_station_id);
 		if ($onlyop) {
-			$this->db->where("upper(".$this->config->item('table_name').".col_operator)",$onlyop);
+			$this->db->where("upper(".$this->config->item('table_name').".COL_OPERATOR)",$onlyop);
 		}
 		$this->db->group_start();
 		$this->db->where($this->config->item('table_name').".COL_LOTW_QSL_SENT != 'Y'");

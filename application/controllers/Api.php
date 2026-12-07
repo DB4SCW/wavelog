@@ -1618,7 +1618,13 @@ class API extends CI_Controller {
 		// Get QSO data (from database)
 		$data['totalalltime'] = $this->api_model->get_qsos_total($station_id)->result();
 		$data['totalthisyear'] = $this->api_model->get_qsos_this_year($station_id)->result();
-		$data['totalgroupedmodes'] = $this->api_model->get_qsos_grouped_by_mode($station_id)->result();
+		$data['totalgroupedmodes'] = array_map(static function ($row) {
+			return (object) [
+				'count' => $row->count,
+				'col_mode' => $row->COL_MODE,
+				'col_submode' => $row->COL_SUBMODE,
+			];
+		}, $this->api_model->get_qsos_grouped_by_mode($station_id)->result());
 
 		// Store in cache for 5 minutes
 		$this->cache->save($cache_key, $data, 600); // 10 minutes

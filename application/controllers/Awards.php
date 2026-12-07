@@ -2530,17 +2530,17 @@ class Awards extends CI_Controller {
 
 		$newiota = [];
 	    foreach ($iotalist as $iota) {
-		    $newiota[$i]['tag'] = $iota->tag;
-		    $newiota[$i]['prefix'] = $iota->prefix;
-		    $newiota[$i]['name'] = ucwords(strtolower($iota->name), "- (/");
-		    if ($iota->status == 'D') {
+		    $newiota[$i]['tag'] = $iota->Tag;
+		    $newiota[$i]['prefix'] = $iota->Prefix;
+		    $newiota[$i]['name'] = ucwords(strtolower($iota->Name), "- (/");
+		    if ($iota->Status == 'D') {
 			    $newiota[$i]['name'] .= ' (deleted)';
 		    }
-		    $newiota[$i]['lat1'] = $iota->lat1;
-		    $newiota[$i]['lon1'] = $iota->lon1;
-		    $newiota[$i]['lat2'] = $iota->lat2;
-		    $newiota[$i]['lon2'] = $iota->lon2;
-		    $newiota[$i++]['status'] = isset($iota_array[$iota->tag]) ? $this->returnStatus($iota_array[$iota->tag]) : 'x';
+		    $newiota[$i]['lat1'] = $iota->Lat1;
+		    $newiota[$i]['lon1'] = $iota->Lon1;
+		    $newiota[$i]['lat2'] = $iota->Lat2;
+		    $newiota[$i]['lon2'] = $iota->Lon2;
+		    $newiota[$i++]['status'] = isset($iota_array[$iota->Tag]) ? $this->returnStatus($iota_array[$iota->Tag]) : 'x';
 	    }
 
 	    header('Content-Type: application/json');
@@ -2655,7 +2655,7 @@ class Awards extends CI_Controller {
 		    $dxcc_map = json_decode(file_get_contents($dxcc_file), true) ?: array();
 	    }
 	    foreach ($qsos as $qso) {
-		    $qso->dxcc = $dxcc_map[strtoupper($qso->col_sig_info)] ?? '';
+		    $qso->dxcc = $dxcc_map[strtoupper($qso->COL_SIG_INFO)] ?? '';
 	    }
 
 	    // Order by DXCC, then WAB square, then QSO date
@@ -2668,11 +2668,11 @@ class Awards extends CI_Controller {
 		    if ($oa !== $ob) {
 			    return $oa <=> $ob;
 		    }
-		    $cmp = strcmp($a->col_sig_info, $b->col_sig_info);
+		    $cmp = strcmp($a->COL_SIG_INFO, $b->COL_SIG_INFO);
 		    if ($cmp !== 0) {
 			    return $cmp;
 		    }
-		    return strcmp($a->col_time_on, $b->col_time_on);
+		    return strcmp($a->COL_TIME_ON, $b->COL_TIME_ON);
 	    });
 
 	    // Date format from user settings, falling back to the global config

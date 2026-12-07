@@ -86,7 +86,7 @@
 
 			<?php
 			foreach ($iota as $i) {
-				echo '<option value=' . $i->tag . '>' . $i->tag . ' - ' . $i->name . '</option>';
+				echo '<option value=' . $i->Tag . '>' . $i->Tag . ' - ' . $i->Name . '</option>';
 			}
 			?>
 

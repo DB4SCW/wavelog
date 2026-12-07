@@ -33,11 +33,11 @@ class Csv_model extends CI_Model
 
 		if ($band != 'All') {
 			if ($band == 'SAT') {
-				$sql .= " and col_prop_mode = ?";
+				$sql .= " and COL_PROP_MODE = ?";
 				$binds[]=$band;
 			} else {
-				$sql .= " and col_prop_mode !='SAT'";
-				$sql .= " and col_band = ?";
+				$sql .= " and COL_PROP_MODE !='SAT'";
+				$sql .= " and COL_BAND = ?";
 				$binds[]=$band;
 			}
 		}

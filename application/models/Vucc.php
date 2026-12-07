@@ -44,7 +44,7 @@ class VUCC extends CI_Model
         if (!empty($combinedData['gridsquare'])) {
             foreach ($combinedData['gridsquare'] as $row) {
                 $grid = $row['gridsquare'];
-                $band = $row['col_band'];
+                $band = $row['COL_BAND'];
 
                 // Skip if this band is not in our requested bands list
                 if (!isset($validBands[$band])) {
@@ -70,8 +70,8 @@ class VUCC extends CI_Model
         // Process col_vucc_grids data
         if (!empty($combinedData['vucc_grids'])) {
             foreach ($combinedData['vucc_grids'] as $row) {
-                $grids = explode(",", $row['col_vucc_grids']);
-                $band = $row['col_band'];
+                $grids = explode(",", $row['COL_VUCC_GRIDS']);
+                $band = $row['COL_BAND'];
 
                 // Skip if this band is not in our requested bands list
                 if (!isset($validBands[$band])) {
@@ -102,7 +102,7 @@ class VUCC extends CI_Model
         if (!empty($combinedData2['gridsquare'])) {
             foreach ($combinedData2['gridsquare'] as $row) {
                 $grid = $row['gridsquare'];
-                $band = $row['col_band'];
+                $band = $row['COL_BAND'];
 
                 // Skip if this band is not in our requested bands list
                 if (!isset($validBands[$band])) {
@@ -128,8 +128,8 @@ class VUCC extends CI_Model
         // Process col_vucc_grids data
         if (!empty($combinedData2['vucc_grids'])) {
             foreach ($combinedData2['vucc_grids'] as $row) {
-                $grids = explode(",", $row['col_vucc_grids']);
-                $band = $row['col_band'];
+                $grids = explode(",", $row['COL_VUCC_GRIDS']);
+                $band = $row['COL_BAND'];
 
                 // Skip if this band is not in our requested bands list
                 if (!isset($validBands[$band])) {
@@ -215,7 +215,7 @@ class VUCC extends CI_Model
 
         // Process col_vucc_grids data
         foreach ($bandData['vucc_grids'] as $row) {
-            $grids = explode(",", $row['col_vucc_grids']);
+            $grids = explode(",", $row['COL_VUCC_GRIDS']);
             $qsl = $row['qsl_confirmed'] ? 'Y' : '';
             $lotw = $row['lotw_confirmed'] ? 'Y' : '';
             $confirmed = $row['confirmed'];
@@ -278,18 +278,18 @@ class VUCC extends CI_Model
 
         // Build band condition
         if ($band == 'SAT') {
-            $bandCondition = " and col_prop_mode = 'SAT'";
+            $bandCondition = " and COL_PROP_MODE = 'SAT'";
         } else {
-            $bandCondition = " and col_prop_mode != 'SAT' and col_band = ?";
+            $bandCondition = " and COL_PROP_MODE != 'SAT' and COL_BAND = ?";
             $bindings[] = $band;
         }
 
         // Fetch all QSOs for this band - we'll filter by grids in PHP
         // This is much more efficient than one query per grid
-        $sql = "SELECT COL_CALL, col_gridsquare, col_vucc_grids
+        $sql = "SELECT COL_CALL, COL_GRIDSQUARE, COL_VUCC_GRIDS
             FROM " . $this->config->item('table_name') . "
             WHERE station_id IN (" . $location_list . ")
-                AND (col_gridsquare <> '' OR col_vucc_grids <> '')"
+                AND (COL_GRIDSQUARE <> '' OR COL_VUCC_GRIDS <> '')"
             . $bandCondition;
 
         $query = $this->db->query($sql, $bindings);
@@ -301,8 +301,8 @@ class VUCC extends CI_Model
 
         foreach ($result as $row) {
             // Process col_gridsquare
-            if (!empty($row['col_gridsquare'])) {
-                $grid_four = strtoupper(substr($row['col_gridsquare'], 0, 4));
+            if (!empty($row['COL_GRIDSQUARE'])) {
+                $grid_four = strtoupper(substr($row['COL_GRIDSQUARE'], 0, 4));
                 if (isset($gridsLookup[$grid_four])) {
                     if (!isset($gridCallsigns[$grid_four])) {
                         $gridCallsigns[$grid_four] = [];
@@ -315,8 +315,8 @@ class VUCC extends CI_Model
             }
 
             // Process col_vucc_grids (comma-separated list)
-            if (!empty($row['col_vucc_grids'])) {
-                $vuccGrids = explode(",", $row['col_vucc_grids']);
+            if (!empty($row['COL_VUCC_GRIDS'])) {
+                $vuccGrids = explode(",", $row['COL_VUCC_GRIDS']);
                 foreach ($vuccGrids as $vuccGrid) {
                     $grid_four = strtoupper(substr(trim($vuccGrid), 0, 4));
                     if (isset($gridsLookup[$grid_four])) {
@@ -351,22 +351,22 @@ class VUCC extends CI_Model
 		$bindings1 = array();
 
         if ($band == 'SAT') {
-            $bandCondition1 = " and log.col_prop_mode = 'SAT'";
+            $bandCondition1 = " and log.COL_PROP_MODE = 'SAT'";
         } else {
-            $bandCondition1 = " and log.col_prop_mode != 'SAT' and log.col_band = ?";
+            $bandCondition1 = " and log.COL_PROP_MODE != 'SAT' and log.COL_BAND = ?";
             $bindings1[] = $band;
         }
 
         $sql1 = "SELECT
-            DISTINCT UPPER(SUBSTRING(col_gridsquare, 1, 4)) as gridsquare,
-            MAX(CASE WHEN col_qsl_rcvd='Y' THEN 1 ELSE 0 END) as qsl_confirmed,
-            MAX(CASE WHEN col_lotw_qsl_rcvd='Y' THEN 1 ELSE 0 END) as lotw_confirmed,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4)) as gridsquare,
+            MAX(CASE WHEN COL_QSL_RCVD='Y' THEN 1 ELSE 0 END) as qsl_confirmed,
+            MAX(CASE WHEN COL_LOTW_QSL_RCVD='Y' THEN 1 ELSE 0 END) as lotw_confirmed,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . " log
             WHERE log.station_id IN (" . $location_list . ")
-                AND log.col_gridsquare <> ''"
+                AND log.COL_GRIDSQUARE <> ''"
             . $bandCondition1 . "
-            GROUP BY UPPER(SUBSTRING(col_gridsquare, 1, 4))";
+            GROUP BY UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4))";
 
         $query1 = $this->db->query($sql1, $bindings1);
         if ($query1->num_rows() > 0) {
@@ -374,24 +374,24 @@ class VUCC extends CI_Model
         }
 
         if ($band == 'SAT') {
-            $bandCondition2 = " and col_prop_mode = ?";
+            $bandCondition2 = " and COL_PROP_MODE = ?";
             $bindings2[] = $band;
         } else {
-            $bandCondition2 = " and col_prop_mode != ? and col_band = ?";
+            $bandCondition2 = " and COL_PROP_MODE != ? and COL_BAND = ?";
             $bindings2[] = 'SAT';
             $bindings2[] = $band;
         }
 
         $sql2 = "SELECT
-            DISTINCT col_vucc_grids,
-            MAX(CASE WHEN col_qsl_rcvd='Y' THEN 1 ELSE 0 END) as qsl_confirmed,
-            MAX(CASE WHEN col_lotw_qsl_rcvd='Y' THEN 1 ELSE 0 END) as lotw_confirmed,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT COL_VUCC_GRIDS,
+            MAX(CASE WHEN COL_QSL_RCVD='Y' THEN 1 ELSE 0 END) as qsl_confirmed,
+            MAX(CASE WHEN COL_LOTW_QSL_RCVD='Y' THEN 1 ELSE 0 END) as lotw_confirmed,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . "
             WHERE station_id IN (" . $location_list . ")
-                AND col_vucc_grids <> ''"
+                AND COL_VUCC_GRIDS <> ''"
             . $bandCondition2 . "
-            GROUP BY col_vucc_grids";
+            GROUP BY COL_VUCC_GRIDS";
 
         $query2 = $this->db->query($sql2, $bindings2);
         if ($query2->num_rows() > 0) {
@@ -418,14 +418,14 @@ class VUCC extends CI_Model
 		$location_list = "'" . implode("','", $this->logbooks_locations_array) . "'";
 
         $sql1 = "SELECT
-            DISTINCT UPPER(SUBSTRING(col_gridsquare, 1, 4)) as gridsquare,
-            col_band,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4)) as gridsquare,
+            COL_BAND,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . " log
             WHERE log.station_id IN (" . $location_list . ")
-                AND log.col_gridsquare <> ''
-                AND log.col_prop_mode != 'SAT'
-            GROUP BY UPPER(SUBSTRING(col_gridsquare, 1, 4)), col_band";
+                AND log.COL_GRIDSQUARE <> ''
+                AND log.COL_PROP_MODE != 'SAT'
+            GROUP BY UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4)), COL_BAND";
 
         $query1 = $this->db->query($sql1);
         if ($query1->num_rows() > 0) {
@@ -435,14 +435,14 @@ class VUCC extends CI_Model
         // Query 2: Get col_vucc_grids data for ALL bands with worked/confirmed status
 
         $sql2 = "SELECT
-            DISTINCT col_vucc_grids,
-            col_band,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT COL_VUCC_GRIDS,
+            COL_BAND,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . "
             WHERE station_id IN (" . $location_list . ")
-                AND col_vucc_grids <> ''
-                AND col_prop_mode != 'SAT'
-            GROUP BY col_vucc_grids, col_band";
+                AND COL_VUCC_GRIDS <> ''
+                AND COL_PROP_MODE != 'SAT'
+            GROUP BY COL_VUCC_GRIDS, COL_BAND";
 
         $query2 = $this->db->query($sql2);
         if ($query2->num_rows() > 0) {
@@ -469,14 +469,14 @@ class VUCC extends CI_Model
 		$location_list = "'" . implode("','", $this->logbooks_locations_array) . "'";
 
         $sql1 = "SELECT
-            DISTINCT UPPER(SUBSTRING(col_gridsquare, 1, 4)) as gridsquare,
-            col_prop_mode as col_band,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4)) as gridsquare,
+            COL_PROP_MODE as COL_BAND,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . " log
             WHERE log.station_id IN (" . $location_list . ")
-                AND log.col_gridsquare <> ''
-                AND log.col_prop_mode = 'SAT'
-            GROUP BY UPPER(SUBSTRING(col_gridsquare, 1, 4)), col_prop_mode";
+                AND log.COL_GRIDSQUARE <> ''
+                AND log.COL_PROP_MODE = 'SAT'
+            GROUP BY UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4)), COL_PROP_MODE";
 
         $query1 = $this->db->query($sql1);
         if ($query1->num_rows() > 0) {
@@ -486,14 +486,14 @@ class VUCC extends CI_Model
         // Query 2: Get col_vucc_grids data for ALL bands with worked/confirmed status
 
         $sql2 = "SELECT
-            DISTINCT col_vucc_grids,
-            col_prop_mode as col_band,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT COL_VUCC_GRIDS,
+            COL_PROP_MODE as COL_BAND,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . "
             WHERE station_id IN (" . $location_list . ")
-                AND col_vucc_grids <> ''
-                AND col_prop_mode = 'SAT'
-            GROUP BY col_vucc_grids, col_prop_mode";
+                AND COL_VUCC_GRIDS <> ''
+                AND COL_PROP_MODE = 'SAT'
+            GROUP BY COL_VUCC_GRIDS, COL_PROP_MODE";
 
         $query2 = $this->db->query($sql2);
         if ($query2->num_rows() > 0) {
@@ -530,7 +530,7 @@ class VUCC extends CI_Model
         // Process col_vucc_grids data
         if (!empty($data['vucc_grids'])) {
             foreach ($data['vucc_grids'] as $row) {
-                $grids = explode(",", $row['col_vucc_grids']);
+                $grids = explode(",", $row['COL_VUCC_GRIDS']);
                 foreach ($grids as $key) {
                     $grid_four = strtoupper(substr(trim($key), 0, 4));
                     // Always add to worked
@@ -564,25 +564,25 @@ class VUCC extends CI_Model
 
         if ($band != 'All') {
             if ($band == 'SAT') {
-                $bandCondition1 = " and log.col_prop_mode = 'SAT'";
+                $bandCondition1 = " and log.COL_PROP_MODE = 'SAT'";
             } else {
-                $bandCondition1 = " and log.col_prop_mode != 'SAT' and log.col_band = ?";
+                $bandCondition1 = " and log.COL_PROP_MODE != 'SAT' and log.COL_BAND = ?";
                 $bindings1[] = $band;
             }
         } else {
-            $bandCondition1 = " and log.col_prop_mode != 'SAT'";
+            $bandCondition1 = " and log.COL_PROP_MODE != 'SAT'";
         }
 
         $sql1 = "SELECT
-            DISTINCT UPPER(SUBSTRING(col_gridsquare, 1, 4)) as gridsquare,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4)) as gridsquare,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . " log
-            INNER JOIN bands b ON (b.band = log.col_band)
+            INNER JOIN bands b ON (b.band = log.COL_BAND)
             WHERE log.station_id IN (" . $location_list . ")
-                AND log.col_gridsquare <> ''
+                AND log.COL_GRIDSQUARE <> ''
                 AND b.bandgroup IN ('vhf','uhf','shf','sat')"
             . $bandCondition1 . "
-            GROUP BY UPPER(SUBSTRING(col_gridsquare, 1, 4))";
+            GROUP BY UPPER(SUBSTRING(COL_GRIDSQUARE, 1, 4))";
 
         $query1 = $this->db->query($sql1, $bindings1);
         if ($query1->num_rows() > 0) {
@@ -597,22 +597,22 @@ class VUCC extends CI_Model
 
         if ($band != 'All') {
             if ($band == 'SAT') {
-                $bandCondition2 = " and col_prop_mode = 'SAT'";
+                $bandCondition2 = " and COL_PROP_MODE = 'SAT'";
             } else {
-                $bandCondition2 = " and col_prop_mode != 'SAT' and col_band = ?";
+                $bandCondition2 = " and COL_PROP_MODE != 'SAT' and COL_BAND = ?";
                 $bindings2[] = $band;
             }
         }
         // When band='All', NO band filter is added (includes all prop_mode including SAT)
 
         $sql2 = "SELECT
-            DISTINCT col_vucc_grids,
-            MAX(CASE WHEN (col_qsl_rcvd='Y' OR col_lotw_qsl_rcvd='Y') THEN 1 ELSE 0 END) as confirmed
+            DISTINCT COL_VUCC_GRIDS,
+            MAX(CASE WHEN (COL_QSL_RCVD='Y' OR COL_LOTW_QSL_RCVD='Y') THEN 1 ELSE 0 END) as confirmed
             FROM " . $this->config->item('table_name') . "
             WHERE station_id IN (" . $location_list . ")
-                AND col_vucc_grids <> ''"
+                AND COL_VUCC_GRIDS <> ''"
             . $bandCondition2 . "
-            GROUP BY col_vucc_grids";
+            GROUP BY COL_VUCC_GRIDS";
 
         $query2 = $this->db->query($sql2, $bindings2);
         if ($query2->num_rows() > 0) {

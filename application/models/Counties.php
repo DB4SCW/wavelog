@@ -20,7 +20,7 @@ class Counties extends CI_Model
         $condition = $this->genfunctions->addBandToQuery($bands, $binding);
 
         if ($condition == '' && !in_array('SAT', (array)$bands, true)) {
-            $condition = " and (col_prop_mode != 'SAT' or col_prop_mode is NULL)";
+            $condition = " and (COL_PROP_MODE != 'SAT' or COL_PROP_MODE is NULL)";
         }
 
         return $condition;
@@ -106,7 +106,7 @@ class Counties extends CI_Model
         $sql = "select distinct COL_CNTY, COL_STATE
 		from " . $this->config->item('table_name') . " thcv
 		where station_id in (" . $location_placeholders . ")" .
-		" and col_band in (" . $bandslots_placeholders . ")" .
+		" and COL_BAND in (" . $bandslots_placeholders . ")" .
 		" and COL_DXCC in ('291', '6', '110')
 		and coalesce(TRIM(SUBSTRING_INDEX(COL_CNTY, ',', -1)), '') <> ''
 		" . $band_condition . "
@@ -165,7 +165,7 @@ class Counties extends CI_Model
 			sum(case when " . $confirmed_condition . " then 1 else 0 end) as confirmed
 		from " . $this->config->item('table_name') . " thcv
 		where station_id in (" . $location_placeholders . ")" .
-		" and col_band in (" . $bandslots_placeholders . ")" .
+		" and COL_BAND in (" . $bandslots_placeholders . ")" .
 		" and COL_DXCC in ('291', '6', '110')
 		and coalesce(TRIM(SUBSTRING_INDEX(COL_CNTY, ',', -1)), '') <> ''
 		" . $band_condition . "
@@ -245,7 +245,7 @@ class Counties extends CI_Model
 				sum(case when " . $confirmed_condition . " then 1 else 0 end) as confirmed
 			from " . $this->config->item('table_name') . " thcv
 			where station_id in (" . $location_placeholders . ")" .
-			" and col_band in (" . $bandslots_placeholders . ")" .
+			" and COL_BAND in (" . $bandslots_placeholders . ")" .
 			" and COL_DXCC in ('291', '6', '110')
 			and coalesce(TRIM(SUBSTRING_INDEX(COL_CNTY, ',', -1)), '') <> ''
 			" . $band_condition . "

@@ -10,7 +10,7 @@ class Publicsearch extends CI_Model {
 					JOIN station_profile ON station_profile.station_id = ".$this->config->item('table_name').".station_id
 					JOIN station_logbooks_relationship ON station_logbooks_relationship.station_location_id = station_profile.station_id
 					JOIN station_logbooks ON station_logbooks.logbook_id = station_logbooks_relationship.station_logbook_id
-					LEFT OUTER JOIN lotw_users ON lotw_users.callsign = ".$this->config->item('table_name').".col_call
+					LEFT OUTER JOIN lotw_users ON lotw_users.callsign = ".$this->config->item('table_name').".COL_CALL
 					WHERE station_logbooks.public_search = 1
 					AND station_profile.user_id = ?
 					AND station_logbooks.public_slug = ?
